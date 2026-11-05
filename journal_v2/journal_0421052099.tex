@@ -18,7 +18,10 @@
 % LAYOUT     : type sizes follow two model papers in
 %              thesis_templates/references/. See preamble.tex.
 %
-% BUILD      : latexmk -pdf journal_0421052099.tex
+% BUILD      : latexmk -pdf journal_0421052099.tex, with pdfLaTeX. The folder
+%              builds on its own and reproduces journal_0421052099.pdf byte
+%              for byte under TeX Live 2026. README.md says how, and
+%              verify_build.py checks it.
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \documentclass[10pt,twocolumn,a4paper]{article}
@@ -31,6 +34,20 @@
   pdfauthor={Md. Sakif Khan, Sadia Sharmin},
   pdfkeywords={Knowledge graphs, question answering, large language models,
     retrieval-augmented generation, hallucination, claim verification, agents}}
+
+% The PDF's dates and ID. pdfTeX takes /CreationDate and /ModDate from the
+% clock, and seeds the trailer /ID with that date and the output file's name.
+% So no two builds would match byte for byte. These lines pin all three to
+% the values of the build kept in this folder, made on 31 October 2026 at
+% 00:48:28, UTC+6. Any build of these sources then reproduces that file
+% exactly, and so does Overleaf's, which names its output output.pdf. The
+% dates are added at the end of the run so that they follow hyperref's
+% entries, where pdfTeX writes its own. ^^J is the line feed between them.
+\ifdefined\pdftrailerid
+  \pdftrailerid{D:20261031004828+06'00'journal_0421052099.pdf}
+  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261031004828+06'00')^^J%
+    /ModDate (D:20261031004828+06'00')}}
+\fi
 
 \title{Knowledge Graph Navigation and Structural Claim Verification\\
 for Multi-Hop Question Answering}
