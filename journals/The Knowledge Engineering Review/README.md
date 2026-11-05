@@ -19,6 +19,8 @@ building it reproduces `journal_0421052099.pdf` byte for byte.
 | `journal_0421052099.pdf` | The built paper. |
 | `texlive-files.txt` | The 260 TeX Live files the build reads, with their SHA-256. |
 | `verify_build.py` | Rebuilds the paper elsewhere and compares it with the PDF. |
+| `templates/` | The journal's templates. These are Maximum Academic Press's manuscript template in Word and LaTeX, and KER's back-matter statements. The build does not read them. |
+| `CHECKLIST.md` | What must change before the paper goes to the journal, kept as a running checklist. |
 
 ## Building
 
