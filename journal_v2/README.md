@@ -42,13 +42,13 @@ the sources do no harm. `latexmk -c` removes them first and keeps the PDF.
 pdfTeX stamps every PDF with the time of the build. It writes that time as the
 creation and modification dates, and it seeds the file's ID with it and the
 output file's name. The main file pins all three to the values of the build
-kept here, made on 31 October 2026 at 00:48:28, UTC+6. A build at any time, in
+kept here, made on 6 November 2026 at 01:01:17, UTC+6. A build at any time, in
 any folder and under any output name then gives the same file. Overleaf names
 its output `output.pdf`, and that file is the same too.
 
 The SHA-256 of `journal_0421052099.pdf` is
 
-    9f404fad397bcce01e17a237ab4d298bd83da5d81d0f46c1c965add4c360352b
+    230f1789f7bcc96395ae20ec887bd562dcf7d3a4a471fd0cf5512d3a465a4dc5
 
 To check a build, compare its hash with that one. Use `sha256sum` on Linux,
 `shasum -a 256` on macOS, or `certutil -hashfile output.pdf SHA256` on

@@ -38,15 +38,15 @@
 % The PDF's dates and ID. pdfTeX takes /CreationDate and /ModDate from the
 % clock, and seeds the trailer /ID with that date and the output file's name.
 % So no two builds would match byte for byte. These lines pin all three to
-% the values of the build kept in this folder, made on 31 October 2026 at
-% 00:48:28, UTC+6. Any build of these sources then reproduces that file
+% the values of the build kept in this folder, made on 6 November 2026 at
+% 01:01:17, UTC+6. Any build of these sources then reproduces that file
 % exactly, and so does Overleaf's, which names its output output.pdf. The
 % dates are added at the end of the run so that they follow hyperref's
 % entries, where pdfTeX writes its own. ^^J is the line feed between them.
 \ifdefined\pdftrailerid
-  \pdftrailerid{D:20261031004828+06'00'journal_0421052099.pdf}
-  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261031004828+06'00')^^J%
-    /ModDate (D:20261031004828+06'00')}}
+  \pdftrailerid{D:20261106010117+06'00'journal_0421052099.pdf}
+  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106010117+06'00')^^J%
+    /ModDate (D:20261106010117+06'00')}}
 \fi
 
 \title{Knowledge Graph Navigation and Structural Claim Verification\\
@@ -80,15 +80,11 @@ Layer splits the draft into atomic claims and checks each one against the
 triples the agent traversed. We evaluate AGR on $400$ certified questions from
 each of WebQSP and ComplexWebQuestions, against four baselines sharing one
 frozen backbone and one call budget. AGR reaches a Hits@1 of $0.755$ on WebQSP
-and $0.522$ on ComplexWebQuestions, beating every baseline at half the calls of
-the agentic baseline. That baseline leads on the questions it finishes, so the
-margin is affordability under a fixed budget. On ComplexWebQuestions, AGR is
-the only system whose accuracy rises with hop count. An ablation finds one
-detectable effect, opposite to what we expected. Removing the planner improves
-WebQSP accuracy. The verification layer does not change how often AGR is right.
-It makes answers auditable. A hand reading of all $256$ remaining failures
-names the \emph{echo attractor}, a grounded entity next to the answer that
-several systems fall into together.
+and $0.522$ on ComplexWebQuestions, beating every baseline at half the agentic
+baseline's calls. The verification layer does not change how often AGR is right.
+It makes answers auditable. A hand reading of all $256$ remaining failures names
+the \emph{echo attractor}, a grounded entity next to the answer that several
+systems fall into together.
 \end{abstract}
 
 \keywords{Knowledge graphs, question answering, large language models,
@@ -104,6 +100,16 @@ retrieval-augmented generation, hallucination, claim verification, agents.}
 \input{sections/discussion}
 \input{sections/conclusion}
 
+% The four statements The Knowledge Engineering Review requires, in the order
+% and the wording of its template (Template-Ker.docx).
+\section*{Author Contributions}
+
+The authors confirm contribution to the paper as follows: Study conception and
+design: M.~S.~Khan, S.~Sharmin; data collection: M.~S.~Khan; analysis and
+interpretation of results: M.~S.~Khan, S.~Sharmin; draft manuscript
+preparation: M.~S.~Khan. All authors reviewed the results and approved the final
+version of the manuscript.
+
 \section*{Data Availability}
 
 Code, prompts, per-question run records, and the scripts that produce every
@@ -112,7 +118,7 @@ table and figure in this paper are available at
 licence. The questions and the Freebase-derived subgraphs come from the public
 Reasoning-on-Graphs distribution~\cite{luo2024reasoning}, used unmodified.
 
-\section*{Acknowledgment}
+\section*{Acknowledgments}
 
 This research received no specific grant from any funding agency in the public,
 commercial, or not-for-profit sectors. During the preparation of this manuscript
@@ -120,6 +126,10 @@ the authors used Claude (Anthropic) to draft and revise its prose from the
 completed thesis on which it is based. The study design, the experiments, the
 analysis, and the findings are the authors' own and predate the manuscript. The
 authors reviewed and edited the content and take full responsibility for it.
+
+\section*{Conflict of Interest}
+
+The authors declare that they have no conflict of interest.
 
 \bibliographystyle{IEEEtran}
 \bibliography{references}
