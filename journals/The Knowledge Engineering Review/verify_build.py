@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Rebuild the journal and check that it matches the PDF in this folder.
+"""Rebuild the paper and its supplement and check them against the PDFs here.
 
     python verify_build.py
 
-Copies the sources to a temporary folder, builds them there with latexmk and
-pdfLaTeX, and compares the new PDF with journal_0421052099.pdf byte for byte.
-Nothing in this folder is written to.
+Copies the sources to a temporary folder, builds journal_0421052099.tex and
+supplement_0421052099.tex there with latexmk and pdfLaTeX, and compares each
+new PDF with the one in this folder byte for byte. It also checks that
+supplement-refs.tex and main-refs.tex, the numbers each document prints for
+the other, match the fresh build. Nothing in this folder is written to.
 
-If the two differ, the cause is the TeX installation, since the sources pin
+If a PDF differs, the cause is the TeX installation, since the sources pin
 everything else. The script then names the engine it used and lists the files
 from texlive-files.txt that this installation lacks or holds in another
 version.
@@ -22,7 +24,7 @@ import sys
 import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAIN = "journal_0421052099"
+DOCUMENTS = ("journal_0421052099", "supplement_0421052099")
 OUTPUTS = (".aux", ".bbl", ".blg", ".fdb_latexmk", ".fls", ".log", ".out",
            ".synctex.gz", ".pdf")
 
@@ -65,40 +67,48 @@ def installation_differences():
 
 
 def main():
-    kept = os.path.join(HERE, MAIN + ".pdf")
-    if not os.path.exists(kept):
-        sys.exit(f"{MAIN}.pdf is not in {HERE}")
+    for doc in DOCUMENTS:
+        if not os.path.exists(os.path.join(HERE, doc + ".pdf")):
+            sys.exit(f"{doc}.pdf is not in {HERE}")
+    differ = []
     with tempfile.TemporaryDirectory() as tmp:
         copy_sources(tmp)
         print("Building in", tmp)
-        build = run(["latexmk", "-pdf", "-interaction=nonstopmode", MAIN + ".tex"],
-                    cwd=tmp)
-        built = os.path.join(tmp, MAIN + ".pdf")
-        if build.returncode != 0 or not os.path.exists(built):
-            print(build.stdout[-4000:])
-            print("The build failed. The log above says why.")
-            return 2
-        with open(os.path.join(tmp, MAIN + ".log"), encoding="latin-1") as f:
+        for doc in DOCUMENTS:
+            build = run(["latexmk", "-pdf", "-interaction=nonstopmode",
+                         doc + ".tex"], cwd=tmp)
+            built = os.path.join(tmp, doc + ".pdf")
+            if build.returncode != 0 or not os.path.exists(built):
+                print(build.stdout[-4000:])
+                print(f"The build of {doc}.tex failed. The log above says why.")
+                return 2
+            a, b = sha256(os.path.join(HERE, doc + ".pdf")), sha256(built)
+            print(f"{doc}.pdf")
+            print("  kept  ", a)
+            print("  built ", b)
+            if a != b:
+                differ.append(doc)
+        with open(os.path.join(tmp, DOCUMENTS[0] + ".log"), encoding="latin-1") as f:
             engine = f.readline().strip()
-        a, b = sha256(kept), sha256(built)
-        print("kept  ", a)
-        print("built ", b)
-        if a == b:
-            print("Identical. This build reproduces the PDF byte for byte.")
-            return 0
-        print("Different. This build used")
-        print("  " + engine)
-        print("The PDF here was made with pdfTeX 1.40.29 from TeX Live 2026.")
-        diffs = installation_differences()
-        if diffs:
-            print(f"{len(diffs)} of the files in texlive-files.txt are missing "
-                  "or differ here:")
-            for kind, rel in diffs:
-                print(f"  {kind:8} {rel}")
-        else:
-            print("Every file in texlive-files.txt matches, so the engine or "
-                  "the format differs.")
-        return 1
+        refs = run([sys.executable, os.path.join(HERE, "crossrefs.py"),
+                    "--check", "--aux-dir", tmp])
+    print(refs.stdout.strip())
+    if not differ:
+        print("Identical. This build reproduces both PDFs byte for byte.")
+        return 0 if refs.returncode == 0 else 1
+    print("Different:", ", ".join(d + ".pdf" for d in differ) + ". This build used")
+    print("  " + engine)
+    print("The PDFs here were made with pdfTeX 1.40.29 from TeX Live 2026.")
+    diffs = installation_differences()
+    if diffs:
+        print(f"{len(diffs)} of the files in texlive-files.txt are missing "
+              "or differ here:")
+        for kind, rel in diffs:
+            print(f"  {kind:8} {rel}")
+    else:
+        print("Every file in texlive-files.txt matches, so the engine or "
+              "the format differs.")
+    return 1
 
 
 if __name__ == "__main__":

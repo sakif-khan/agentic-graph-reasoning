@@ -1,0 +1,32 @@
+% !TEX root = ../journal_0421052099.tex
+%
+% Condensed from thesis_book/chapters/conclusion.tex. The full list of repairs
+% and directions is in the supplement.
+\section{Conclusions}\label{sec:conclusions}
+
+This paper asked what an agent gains by navigating a knowledge graph rather than
+retrieving from it. It also asked what a claim-level check against the traversed
+subgraph adds on top. AGR leads every accuracy column on WebQSP and CWQ, at half
+the language-model calls of the agentic baseline. Its margin over that baseline
+is affordability under a fixed budget rather than better resolution. On CWQ it
+is the only system whose accuracy rises with hop count. Structural hallucination
+is eliminated by navigation itself. The verification layer contributes
+auditability rather than accuracy, and decomposition helps or hurts depending on
+the structure of the question.
+
+The failure census specifies the next steps. A decomposition step should be
+gated on whether its rewrite keeps the question's interrogative and its
+constraints. A set-intersection operator would serve the composite-claim
+failures, and ordinal and literal-value support would serve the knowledge-graph
+gaps. Persisting each accepted claim with the triples that matched it would turn
+wrongful acceptance into a rate with a denominator.
+
+The result we would most want carried forward is not the accuracy margin. It is
+the shape of the gap that remains. A system that traverses a real graph and
+copies its answers out of real triples can be made to assert nothing ungrounded.
+What remains is an answer that is grounded, connected, and true, and is still
+not the answer to the question that was asked. Fact verification against a
+knowledge graph turns out to be the easier half of the problem. \emph{Relevance}
+verification is the half still open.
+
+\endinput

@@ -1,0 +1,97 @@
+% !TEX root = ../supplement_0421052099.tex
+%
+% The related-work detail behind the paper's Introduction. From
+% thesis_book/chapters/background.tex.
+\section{Related Systems}\label{sec:s-related}
+
+The paper's Introduction reviews the closest systems in brief. This section adds
+the mechanisms that set them apart and the accuracies their papers publish.
+
+Think-on-Graph~\cite{sun2024think} performs iterative beam search over the
+graph, with beam width and depth both set to three, and prunes relations and
+entities itself. Plan-on-Graph~\cite{chen2024plan} is the one surveyed system
+with genuine backtracking. Its reflection step decides both whether to
+self-correct and which entity to backtrack to. The plan of
+RoG~\cite{luo2024reasoning} is generated once, with no mechanism to revise it
+when it fails to instantiate. KG-Agent~\cite{jiang2024kgagent} drives a toolbox
+with an instruction-tuned model. StructGPT~\cite{jiang2023structgpt} reads
+structured data through specialised interfaces.
+Generate-on-Graph~\cite{xu2024generate} admits model-generated triples when the
+graph is incomplete, whereas AGR admits only graph triples.
+
+KBQA-o1~\cite{luo2025kbqao1} is the system closest to genuine tree search. It
+wraps a ReAct-style~\cite{yao2023react} agent in full Monte Carlo Tree Search,
+with policy and reward models, rollouts, and value backpropagation. AGR has none
+of these. Its search is guided best-first search with a bounded beam and
+backtracking~\cite{pearl1984heuristics}, and each candidate is scored once.
+KBQA-o1 also shows what an ablation can attribute. Removing its tree search
+drops its F1 on GrailQA~\cite{gu2021beyond} from $78.5$ to
+$48.5$~\cite{luo2025kbqao1}. That attribution was possible only because its
+authors removed one component at a time.
+
+\Cref{tab:s-mechanisms} compares the closest systems on the mechanisms that
+matter here. Decomposition is well established. Backtracking exists in
+Plan-on-Graph, and RoG is faithful by construction. But no surveyed system
+decomposes its draft answer into atomic claims and checks each one against the
+retrieved triples before responding. That slot is the one AGR fills.
+
+\begin{table*}[!t]
+\caption{Mechanisms of the closest prior systems. No surveyed system checks the
+  claims of its final answer against retrieved triples before responding.}
+\label{tab:s-mechanisms}
+\centering
+\small
+\begin{tabular}{@{}lllll@{}}
+\toprule
+System & Exploration & Decomposes & Backtracks & Verifies before answering \\
+\midrule
+Think-on-Graph & Model-pruned beam search & No & No & No \\
+Plan-on-Graph & Adaptive planning with reflection & Yes & Yes & The search, not the answer \\
+RoG & Fine-tuned relation-path plans & Partly & No & Faithful by construction \\
+KG-Agent & Fine-tuned tool selection & Implicitly & No & No \\
+GoG & Search with generated triples & Yes & No & No \\
+StructGPT & Interfaces read in turn & No & No & No \\
+KBQA-o1 & Tree search over an agent & Implicitly & By tree revisits & No \\
+\midrule
+AGR (ours) & Guided best-first beam search & Yes & Yes & Yes, claim by claim \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Published accuracies are not used to rank systems in this paper, and
+\Cref{tab:s-reported} lists them for orientation only. Backbones differ across
+papers, some papers evaluate on sampled subsets, and answer-matching conventions
+vary. The same methods drop sharply when run on smaller open-weight backbones,
+and RoG and KG-Agent are fine-tuned on these benchmarks. Think-on-Graph's own
+paper reports two variants that differ by $1.8$ and $1.9$ points on CWQ with the
+same two backbones~\cite{sun2024think}. That gap is the order of many claimed
+improvements in this literature. So the agentic baseline here is reimplemented
+and run under controlled conditions (\Mref{sec:baselines}). The one published
+comparison is reported with its differences stated (\Cref{sec:s-rog}).
+
+\begin{table}[!t]
+\caption{Hits@1 as each paper publishes it. These figures are not comparable
+  with one another or with this paper. Backbones and protocols differ, and two
+  of the systems are fine-tuned.}
+\label{tab:s-reported}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+System & Backbone & WebQSP & CWQ \\
+\midrule
+Think-on-Graph~\cite{sun2024think} & GPT-3.5 & $76.2$ & $57.1$ \\
+& GPT-4 & $82.6$ & $67.6$ \\
+Plan-on-Graph~\cite{chen2024plan} & GPT-3.5 & $82.0$ & $63.2$ \\
+& GPT-4 & $87.3$ & $75.0$ \\
+RoG~\cite{luo2024reasoning} & Fine-tuned LLaMA2-7B & $85.7$ & $62.6$ \\
+KG-Agent~\cite{jiang2024kgagent} & Fine-tuned 7B & $83.3$ & $72.2$ \\
+GoG~\cite{xu2024generate} & GPT-3.5 & $78.7$ & $55.7$ \\
+& GPT-4 & $84.4$ & $75.2$ \\
+StructGPT~\cite{jiang2023structgpt} & GPT-3.5 & $72.6$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\endinput

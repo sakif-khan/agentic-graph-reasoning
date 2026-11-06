@@ -1,77 +1,26 @@
-% !TEX root = ../journal_0421052099.tex
+% !TEX root = ../supplement_0421052099.tex
 %
-% Condensed from the error-analysis half of thesis_book/chapters/evaluation.tex.
-% The histogram is the book's tables/tab_failure_histogram.tex, which
-% scripts/build_figures.py generates from results/phase4/thesis_numbers.json.
-\section{Error Analysis}\label{sec:errors}
+% The failure census behind the failure analysis of the paper. From the
+% error-analysis half and the discussion of thesis_book/chapters/evaluation.tex,
+% and from thesis_book/chapters/conclusion.tex.
+\section{The Failure Census in Detail}\label{sec:s-census}
 
-\Cref{sec:results} measured how often each system fails. This section reads the
-failures and names the mechanism of each one. The census is a population, not a
-sample. Every question the full system did not answer correctly was read and
-labelled by hand, after the confirmed benchmark defects were removed, for $256$
-failures in all. The reading surfaced $16$ more benchmark defects inside the
-census. They are filed as gold noise or ambiguous questions, so those two rows
-of \Cref{tab:census} count the benchmark's failures rather than the system's.
-Each failure packet holds the question, the gold answer, the answer given, the
-plan, the explored relations with their scores, the backtrack reasons, and the
-verifier outcome. The protocol was fixed before reading began. For each packet,
-find where the trajectory first left the correct path, and label that point
-rather than the last visible symptom. Without that rule, a run that
-mis-decomposes, then explores the wrong relation, then hedges would be counted
-three times.
+\Mref{sec:results} of the paper measured how often each system fails. This
+section reads the failures and names the mechanism of each one. The census is a
+population, not a sample. Every question the full system did not answer
+correctly was read and labelled by hand, after the confirmed benchmark defects
+were removed, for $256$ failures in all. The reading surfaced $16$ more
+benchmark defects inside the census. They are filed as gold noise or ambiguous
+questions, so those two rows of \Mref{tab:census} count the benchmark's failures
+rather than the system's. Each failure packet holds the question, the gold
+answer, the answer given, the plan, the explored relations with their scores,
+the backtrack reasons, and the verifier outcome. The protocol was fixed before
+reading began. For each packet, find where the trajectory first left the correct
+path, and label that point rather than the last visible symptom. Without that
+rule, a run that mis-decomposes, then explores the wrong relation, then hedges
+would be counted three times.
 
-\subsection{The Shape of the Failures}
-
-\begin{table}[!t]
-\caption{The failure census of AGR, $n = 256$. Each failure is labelled at the
-  point where its trajectory first left the correct path. Wrong answers and
-  hedges are kept separate.}
-\label{tab:census}
-\centering
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-& \multicolumn{2}{c}{WebQSP} & \multicolumn{2}{c}{CWQ} & \\
-\cmidrule(lr){2-3} \cmidrule(lr){4-5}
-Category & Wrong & Hedge & Wrong & Hedge & Total \\
-\midrule
-Relation selection & $19$ & $6$ & $20$ & $19$ & $64$ \\
-Composite claim & $1$ & --- & $23$ & $23$ & $47$ \\
-Knowledge-graph gap & $8$ & $4$ & $7$ & $24$ & $43$ \\
-Decomposition error & $15$ & $11$ & $10$ & $2$ & $38$ \\
-Answer selection & $1$ & $1$ & $8$ & $5$ & $15$ \\
-Echo attractor & $5$ & $2$ & $4$ & $2$ & $13$ \\
-Ambiguous question & $1$ & $1$ & $3$ & $5$ & $10$ \\
-Premature termination & $1$ & $4$ & $1$ & $2$ & $8$ \\
-Gold noise & $1$ & --- & $2$ & $3$ & $6$ \\
-Other & --- & $1$ & --- & $5$ & $6$ \\
-Verifier, wrongly rejected & --- & $3$ & $1$ & $1$ & $5$ \\
-Verifier, wrongly accepted & --- & --- & --- & $1$ & $1$ \\
-\midrule
-Total & $52$ & $33$ & $79$ & $92$ & $256$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\Cref{tab:census} gives the histogram. Relation selection sits at or near the
-top on both datasets, with $25$ of WebQSP's $85$ failures and $39$ of CWQ's
-$171$. Picking the wrong edge is the base rate of graph navigation. What
-distinguishes the datasets is a pair of categories that are nearly absent from
-one and dominant in the other. Composite claims account for $1$ failure on
-WebQSP and $46$ on CWQ, and knowledge-graph gaps for $12$ and $31$.
-Decomposition errors run the other way, at $26$ against $12$.
-
-Both asymmetries follow from how the datasets were built. WebQSP is $64\%$
-one-hop, so it presents the planner with exactly the questions that do not need
-decomposing. That mismatch is the significant ablation result of
-\Cref{sec:ablations}, appearing here as a category count. CWQ's templates invoke
-dates, numbers, and ordinals constantly, and the environment can express none of
-them (\Cref{sec:gate}). When those gaps make a CWQ question unanswerable, AGR
-more often declines than errs, with $24$ hedges against $7$ wrong answers in
-that category.
-
-\subsection{Failures inside the Agent}
+\subsection{Failures inside the Agent}\label{sec:s-agent}
 
 \textbf{The entity-extraction bug.} Nine decomposition errors share one
 mechanism, and they are the most actionable finding in the census. Asked ``who
@@ -151,14 +100,14 @@ events whose edges are real, since the environment holds no dates. The
 structural check passed correctly while the answer is wrong. A check of whether
 a claim is \emph{in} the graph cannot check whether it is \emph{the answer}.
 
-\subsection{Knowledge-Graph Gaps}
+\subsection{Knowledge-Graph Gaps}\label{sec:s-kg-gaps}
 
 Knowledge-graph gaps are the third-largest category, at $43$ failures, and CWQ's
-largest hedge category. They are the unanswerable class of \Cref{sec:gate} seen
-in the census, and five subtypes account for $39$ of them. Ordinal questions
-($9$) ask for a first, last, or smallest member. The relevant relation is
-explored and the candidates come back, but no component compares them. Asked for
-the year of the first Miss America pageant, the system answers $1925$, then
+largest hedge category. They are the unanswerable class of \Cref{sec:s-gate}
+seen in the census, and five subtypes account for $39$ of them. Ordinal
+questions ($9$) ask for a first, last, or smallest member. The relevant relation
+is explored and the candidates come back, but no component compares them. Asked
+for the year of the first Miss America pageant, the system answers $1925$, then
 $1980$, then $1929$ across successive rounds, because nothing sorts and takes
 the extreme. Numeric literals ($16$) are internal identifiers and codes that
 CWQ's templates invoke and that no explored relation exposes. Date literals
@@ -169,7 +118,7 @@ the last subtype, data errors ($6$), is a gap in this particular import. The
 other four are gaps in what a triple-and-traversal architecture can express at
 all. No larger graph fixes them, since they need an operator.
 
-\subsection{The Echo Attractor}\label{sec:echo}
+\subsection{The Echo Attractor and the Consensus Pass}\label{sec:s-echo}
 
 Thirteen failures name a mechanism that recurs independently of any component.
 The system resolves a real, well-grounded entity that sits near the correct
@@ -182,8 +131,8 @@ second, it finds the right entity family at the wrong level. It answers
 Harvard College to Harvard University. None of these are cases where the system
 knew nothing. The right edge exists, is used, and lands one node away.
 
-The echo attractor is also why the consensus pass of \Cref{sec:gold} flagged far
-more questions than adjudication confirmed. All five systems answer ``rick
+The echo attractor is also why the consensus pass of \Cref{sec:s-gold} flagged
+far more questions than adjudication confirmed. All five systems answer ``rick
 scott'' where the gold answer lists his professions, and ``thor heyerdahl''
 where it lists his occupations. Each returns the topic entity. All five answer
 ``belgium'' where the gold answer is the containing region, and ``maryland''
@@ -197,5 +146,65 @@ CWQ defects, and both are properties of template generation rather than of
 annotation care. One is a gold list flattened from a relation that has several
 values, with the pipeline keeping a marginal one. The other is an annotation
 query that traversed one relation too far.
+
+\subsection{Verification at Case Level}
+
+The layer's contribution is auditability, and its cost is recall. Both
+directions show up at case level, which is where they are established, since the
+aggregate effect of removing the layer is indistinguishable from zero. The layer
+helps when a draft asserts something the traversal never supported. It rejected
+the fabricated Brando claim of \Cref{sec:s-agent} before it could be emitted. A
+pair of sibling questions about the battle of Vicksburg shows the other kind of
+help. One asks who was president during the battle, and its gold answer is
+Ulysses S.~Grant, who took office six years later. AGR answered that the claim
+could not be verified, and its verifier flagged the draft. The ablated system
+without a planner asserted Grant with confidence and was scored a hit for
+restating a gold value that answers a different question. The system that hedged
+was the more correct one, and the metric scored it as a loss.
+
+The layer over-hedges when a true claim has no single edge stating it in the
+drafted phrasing. The five wrongly rejected cases of \Cref{sec:s-agent} show
+that, and four of them were retries that ran and lost the answer. So the claim
+is narrow. Verification does not make this system more accurate. It makes the
+answers it does give attributable, at a small and measurable cost in recall. And
+it provides no protection against an answer that is grounded, connected, true,
+and not what was asked.
+
+\subsection{What the Census Specifies}\label{sec:s-repairs}
+
+The failure census earns three small repairs, each backed by a repeated
+mechanism. The claim decomposer should be told which argument of the drafted
+sentence is the answer. The evaluator's decisions should be logged beside the
+scores of the relations it abandons. And the drafter should commit to a value
+that the evaluator resolved and the verifier grounded. One logging change has
+the highest value for its cost. Persisting each accepted claim with the triples
+that matched it would turn wrongful acceptance into a rate with a denominator.
+It would also make the output contract checkable after the run. Three further
+additions are specified by the failure categories. A decomposition step should
+be gated on whether its rewrite keeps the question's interrogative and its
+constraints. A set-intersection operator would serve the $47$ composite-claim
+failures, and ordinal and literal-value support would serve the knowledge-graph
+gaps. A semantic check that accepts a bounded relation chain would recover the
+claims wrongly rejected for lacking a single edge. Finally, re-running the
+agentic baseline at AGR's candidate widths, and the static baseline at a wider
+and ordered radius, would lift the two baseline bounds.
+
+Four directions extend the work rather than repairing it. A knowledge graph
+constructed by a language model, used as a controlled comparison, would separate
+what the framework contributes from what a curated environment contributes.
+Rollout-based value estimation would supply what the scorer lacks, since it
+scores each candidate once and never revises that score. Temporal and
+multi-source environments would address the questions with a time qualifier that
+recur through the census. And high-stakes domains are where auditability matters
+more than accuracy.
+
+\subsection{An Unreported Criterion}\label{sec:s-limits}
+
+Path fidelity asks whether a system reaches the answer by the relation chain
+that the benchmark's own query specifies. It needs the gold SPARQL chains, and
+the distribution used here publishes triples without them. Reconstructing the
+chains would measure whether the right answer came by the right path. The
+groundedness metrics can only approximate that question, and it bears directly
+on the echo attractor.
 
 \endinput

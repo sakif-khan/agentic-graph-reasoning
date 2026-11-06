@@ -1,0 +1,297 @@
+% !TEX root = ../journal_0421052099.tex
+%
+% Condensed from thesis_book/chapters/environment.tex, framework.tex, and the
+% setup half of evaluation.tex. Checked against the code in agr/ (nodes.py,
+% scorer.py, planner.py, budget.py, kg_tools.py). The detail behind each
+% subsection is in the supplement.
+\section{Materials and Methods}\label{sec:methods}
+
+\subsection{The Knowledge Environment}\label{sec:environment}
+
+Freebase~\cite{bollacker2008freebase}, frozen since 2016, is the substrate of
+the standard benchmarks. A \emph{mediator node} is an unnamed node standing for
+one fact with more than two participants, with one edge to each participant. So
+a relationship a user would describe as one hop is two edges in the graph.
+Distances in this paper are in \emph{raw} hops, which count graph edges.
+
+The environment is the union of every per-question subgraph that the
+Reasoning-on-Graphs distribution~\cite{luo2024reasoning} publishes for WebQSP
+and ComplexWebQuestions, across all splits. Each subgraph was extracted to
+contain its own answer, so an agent searching one alone meets almost no
+distractors. Merging every question's neighbourhood into one graph brings the
+distractors back. The result holds $2{,}592{,}892$ entities and $8{,}309{,}194$
+triples (\Sref{tab:s-environment}). Mediators make up $63.7\%$ of its nodes.
+Embeddings link question phrases to entities and pre-rank relation candidates.
+They never establish that a fact is true, a role that belongs to the triples
+alone.
+
+No experiment ran until the environment was certified. For every test question
+we computed whether a gold answer is reachable from a topic entity within four
+raw hops. Reachability is $97.3\%$ on WebQSP and $99.7\%$ on CWQ. It is the
+accuracy ceiling, since no navigating system can find an answer it cannot reach.
+Two properties bound every absolute number (\Sref{sec:s-environment}). The
+subgraphs were pre-extracted to guarantee that answers are reachable, which
+makes the environment friendlier than raw Freebase. And the distribution keys
+entities by name rather than by Freebase identifier. So distinct entities that
+share a surface form are merged into one node. Certifying reachability says
+nothing about answers that are not entities. The import gives every node a
+single label, with no typed literal. And the tool layer exposes no sorting or
+comparison operator. So questions whose answer is a date, a measured quantity,
+or a superlative selection are \emph{unanswerable in this environment}.
+
+\subsection{The AGR Framework}\label{sec:agr}
+
+Unlike a ReAct-style agent~\cite{yao2023react}, AGR does not let the model drive
+its own loop. The \emph{program} orchestrates the loop, calls the graph tools
+deterministically, and consults the model only at decision points, through
+constrained prompts that must return JSON. The agency in AGR lives in the
+decision policy. That policy decides which sub-objectives to pursue, which edges
+look promising, whether a path is a dead end, and whether the draft answer is
+supported.
+
+AGR is a state machine of six nodes over a shared typed state, built with
+LangGraph (\Cref{fig:statemachine}). The topology has cycles. Exploration loops
+until the evaluator is satisfied, and verification can send the agent back to
+explore. There is no path from the evaluator to the answerer that does not pass
+through verification.
+
+\begin{figure}[!t]
+\centering
+\input{figures/fig_statemachine}
+\caption{The AGR state machine. The dashed region is the explorer--evaluator
+  search loop. The backtracker restores an earlier frontier, and the verifier's
+  retry edge is verification-driven re-exploration. All three cycles are bounded
+  by the budgets of \Sref{tab:s-budget}. Every path from the evaluator to the
+  answerer passes through the verifier.}
+\label{fig:statemachine}
+\end{figure}
+
+\textbf{Graph tools.} The model never writes graph queries. The tools are
+parameterised Cypher templates, written once and unit-tested.
+\textsf{search\_entity} links a mention to candidate nodes.
+\textsf{get\_relations} returns the relation types incident to an entity in both
+directions, each with its fanout count. \textsf{get\_neighbors} expands an
+entity along one relation. When it reaches a mediator, it hops through it and
+returns the entities on the far side. \textsf{verify\_connection} asks whether
+two entities are adjacent in the full graph, directly or through one mediator.
+It ignores the relation and the direction.
+
+\textbf{Planning and exploration.} The planner makes one model call. It turns
+the question into an ordered chain of at most four sub-objectives, in which
+later objectives refer back to earlier results. Search is seeded from the
+dataset's annotated topic entities, the standard protocol in this
+literature~\cite{sun2024think,luo2024reasoning}. The explorer performs one
+expansion of the frontier. It scores the relations of every anchor in one pass,
+expands the best three edges per anchor, and keeps the five best new entities as
+the next frontier. Each candidate edge $c$ receives the hybrid score
+\begin{equation}\label{eq:score}
+\mathrm{score}(c) = \alpha \cos\big(\mathbf{v}_{\mathrm{rel}(c)},
+\mathbf{v}_{\mathrm{obj}}\big) + (1-\alpha)\,\mathrm{LLM}(c),
+\end{equation}
+where $\mathbf{v}_{\mathrm{rel}(c)}$ embeds the candidate's relation and
+$\mathbf{v}_{\mathrm{obj}}$ embeds the active sub-objective. $\mathrm{LLM}(c)
+\in [0,1]$ is the model's rating of how likely following the edge is to advance
+that objective. The objective is embedded, not the question, with any
+back-reference replaced by the resolved entity's name. That substitution is the
+mechanism by which decomposition is supposed to help. The model rates only the
+twenty candidates that the embedding ranks highest, in one batched call.
+
+\textbf{Evaluation and backtracking.} The evaluator makes one model call per
+expansion. It sees the active sub-objective and the thirty traversed facts most
+relevant to it. It decides whether to continue, backtrack, or answer, and it
+names the entities that satisfy the objective. Those names are not taken on
+trust. Any name that is not the tail of a traversed triple is discarded. This
+\emph{groundedness filter} refuses to let recall from training pass as evidence.
+Backtracking fires on the first of three triggers. Either the last expansion
+produced no new triples, or the frontier's signal fell below a threshold $\tau$,
+or the evaluator judged the direction a dead end. The backtracker restores the
+highest-scoring snapshot on the stack. It also bans the (anchor, relation,
+direction) combinations of the last pass. A restored frontier then cannot select
+them again. \Sref{alg:s-nav} states the whole navigation loop.
+
+\textbf{Budgets.} The agent may make four explorer expansions, three backtracks,
+two repair iterations, and $25$ model calls per question (\Sref{tab:s-budget}).
+The budgets are enforced in the routers between nodes and in the model client,
+never in prompts. Every model call is cached, so a rerun replays the original
+run exactly. A smoke set of twenty questions from the training and validation
+splits was used once to check the assembled framework's mechanics. The failures
+of its first run motivated several of the mechanisms above
+(\Sref{tab:s-rootcauses}).
+
+\subsection{The Structural Verification Layer}\label{sec:svl}
+
+The navigation loop ends with a set of traversed triples and a list of candidate
+entities. Nothing in it constrains what the final answer \emph{asserts}. On the
+smoke set, two currency questions produced a confident ``United States Dollar''
+that no retrieved triple supported. So the layer checks the draft inside the
+loop, before it is emitted. A rejected claim can then trigger more exploration
+while budget remains. And the judge of whether a fact holds is the environment,
+not a second opinion from the model that wrote the draft.
+
+\textbf{Claim decomposition.} One model call produces a prose draft, the
+entities the draft asserts as the answer, and a decomposition of the draft into
+atomic claims $\langle h, r, t \rangle$ over entity names. The call sees at most
+sixty traversed triples, ranked by relevance to the question. The prompt
+requires names to be copied exactly from the facts, and it requires a hedged
+draft to carry no claims. The relation slot $r$ is free text, since the model
+has no reliable way to name a Freebase predicate.
+
+\textbf{Two-stage checking.} \Cref{fig:claim} draws one claim's path through the
+layer, and \Sref{alg:s-verify} gives the procedure. The structural check first
+maps a claim's names back to nodes through the traversed triples alone. A claim
+naming an entity the agent never traversed cannot reach either structural route.
+It falls to the entailment check. The first structural route is \emph{traversed
+adjacency}. The claim is supported if a traversed triple joins its endpoints,
+and every such triple is attached to the answer as evidence. The second route
+asks \textsf{verify\_connection} whether the endpoints are adjacent in the full
+graph. It records no evidence. This second route is rare. On the test sets it
+was consulted for $100$ of the $2{,}110$ claims and accepted $39$. Claims that
+fail both routes go to the \emph{entailment check}, one batched model call that
+judges each claim against the same fact window.
+
+\begin{figure*}[!t]
+\centering
+\input{figures/fig_claim_path}
+\caption{The path of one atomic claim through the verification layer, mirroring
+  \Sref{alg:s-verify}. A claim leaves at the first test that settles it. Only the
+  first structural route adds to the evidence, which is why some grounded
+  answers carry supporting triples and others do not. A claim that names an
+  entity the agent never traversed skips both structural routes, because the
+  name map is built from traversed triples alone.}
+\label{fig:claim}
+\end{figure*}
+
+\textbf{Repair.} The router after the verifier has three outcomes. With no
+unsupported claim it routes to \textsf{grounded}, and the draft is emitted with
+no further model call. With unsupported claims and budget remaining it routes to
+\textsf{retry}, with a repair objective for the first unsupported claim.
+Anything else routes to \textsf{give\_up}. On that path the final entity list is
+computed deterministically. An entity is kept if it appears in a supported claim
+or in no unsupported claim. One rewrite call then restates the prose around the
+kept list. Repair is capped at two iterations. On the development set the layer
+raised mean tokens per question by about $1.4\%$.
+
+So AGR returns each answer paired with the triples that support it. That
+coverage is narrower than the phrase suggests, since only traversed adjacency
+records evidence. Both structural routes ignore the relation and the direction.
+So any edge between two entities certifies any claimed relation between them.
+That is the price of free-text relations, and it is the layer's main acceptance
+risk. \Sref{sec:s-failure-modes} lists every way the layer can wrongly reject or
+wrongly accept a claim.
+
+\subsection{Datasets and Test Samples}\label{sec:datasets}
+
+WebQSP~\cite{yih2016value} holds natural questions from search logs, mostly one
+or two hops from the topic entity, and multi-valued answers are common.
+ComplexWebQuestions (CWQ)~\cite{talmor2018web} composes WebQSP questions into
+deeper chains through SPARQL templates, with conjunctions, superlatives, and
+comparisons. Each test split was sampled to $400$ questions, stratified by hop
+count at seed $42$, as pre-specified (\Sref{tab:s-testsets}). The stratification
+variable is the length of the shortest path from any topic entity to any gold
+answer, capped at four raw hops. WebQSP is $64\%$ one-hop, and its stratum of
+three or more hops holds four questions. CWQ is mostly two-hop, with a deep tail
+of $49$ questions. The Hits@1 ceilings, the shares of questions with a reachable
+gold answer, are $97.0\%$ and $99.2\%$.
+
+Both benchmarks carry label defects. When at least three of the five systems
+assert the same non-gold answer, the label is worth examining. That consensus
+pass flagged $58$ WebQSP and $47$ CWQ questions. Adjudication confirmed $22$ and
+$19$ of them as a wrong gold label or an underdetermined question
+(\Sref{tab:s-gold}). The confirmed defects are removed from the failure census.
+The accuracy tables are not rescored. Recomputing every cell without them moves
+each system by between $+0.001$ and $+0.020$ Hits@1 and changes no ranking.
+
+\subsection{Baselines}\label{sec:baselines}
+
+Four baselines span the space between no retrieval and agentic navigation. The
+\textbf{no-retrieval} control makes a single call with no facts. WebQSP and CWQ
+predate current models and may sit in their training data. So this control
+measures the floor that every retrieval result is read against.
+\textbf{Vector-RAG} verbalises every triple as a sentence, embeds it, and
+answers from the top $30$ sentences in one call. \textbf{Static
+GraphRAG}~\cite{edge2024local} expands a one-logical-hop neighbourhood around
+the topic entities, reranks it by similarity to the question, and answers from
+the top $30$ facts. \textbf{Think-on-Graph}~\cite{sun2024think} is the agentic
+baseline, reimplemented on this environment's tools. It uses beam width $3$,
+depth $3$, and model-based pruning of relations and entities.
+
+Every system shares the backbone, the environment, the entity resolver, the
+question files, the $25$-call budget, and the output schema. Two things are not
+shared. The baselines get a plain answering prompt, while AGR's drafting prompt
+carries the provisions of \Cref{sec:svl}. And Think-on-Graph keeps the first
+$40$ relations per entity and $20$ neighbours per relation, its own algorithm's
+pruning widths, against AGR's $300$ and $200$. \Sref{sec:s-baselines} states the
+remaining asymmetries and how each baseline was certified before testing.
+
+\subsection{Backbone and Models}\label{sec:backbone}
+
+Every system runs on the same frozen backbone, OpenAI's
+\textsf{gpt-5.4-mini-2026-03-17}, at temperature $0$, with reasoning effort set
+to \textsf{none} and the response cache enabled. The groundedness judge of
+\Cref{sec:metrics} runs on the same model. Entity names, the relation
+vocabulary, and Vector-RAG's verbalised triples are embedded with
+\textsf{all-MiniLM-L6-v2}, a 384-dimensional sentence encoder from the
+Sentence-Transformers project~\cite{reimers2019sentence}. Temperature zero on a
+hosted API is greedy rather than deterministic. So reproducibility rests on the
+cache. Every table comes from one recorded run per condition, which replays
+exactly from the cache.
+
+\subsection{Metrics}\label{sec:metrics}
+
+Both accuracy metrics are computed over entity sets after Unicode NFKC
+normalisation, case folding, and whitespace stripping, with no fuzzy matching.
+\emph{Hits@1} is $1$ if any predicted entity matches any gold entity, which is
+the convention in this literature. \emph{F1} is computed per question between
+the predicted set $A$ and the gold set $A^{*}$ and averaged over questions, with
+precision $P = |A \cap A^{*}| / |A|$ and recall $R = |A \cap A^{*}| / |A^{*}|$.
+A \emph{hedge} is an empty answer set. It scores zero on both metrics, and the
+hedge rate gets its own column. \emph{Assertion precision} is the share of the
+questions a system commits on that it answers correctly.
+
+Hallucination is defined relative to the environment. An \emph{asserted} entity
+is one the system names in its answer. It is \emph{ungrounded} if it does not
+exist in the graph, or exists but lies more than four hops from every topic
+entity of the question. Groundedness is measured in two tiers. \textbf{Tier~1}
+applies that structural test to every asserted entity in all $4{,}000$ records.
+\textbf{Tier~2} asks whether the entity is supported \emph{as the answer}. For
+$60$ asserted answers per system per dataset, the judge decides whether any of
+the three shortest graph paths between topic and answer expresses the
+relationship the question asks about. The first author labelled $100$ judged
+items blind, and the two agreed on $85\%$ of them (\Sref{sec:s-metrics}).
+
+\subsection{Pre-Specification and Ablations}\label{sec:ablation-setup}
+
+Nothing was tuned after the test files were built. Four decisions were fixed in
+writing before the measurements they govern. They were the frozen configuration
+($\alpha = 0.7$, $\tau = 0.20$, claim verification on), the sample size of $400$
+questions per dataset, a certification threshold for the retrieval baselines,
+and a judge-agreement threshold of Cohen's $\kappa \geq 0.7$. The two free
+parameters were set on $80$ development questions, disjoint from both test
+samples (\Sref{tab:s-sweep}).
+
+Four ablation conditions each remove one mechanism. \textbf{No-planner} installs
+the whole question as the only sub-objective. \textbf{No-backtrack} sets the
+backtrack budget to zero. \textbf{No-verifier} emits the draft without checking
+any claim, with the drafting call unchanged. \textbf{Embedding-only} sets
+$\alpha = 1$, which removes the model term from the scorer. The ablations run on
+stratified halves of $200$ WebQSP and $198$ CWQ questions. The reference row is
+the unmodified system restricted to the same questions.
+
+\subsection{Statistical Analysis}\label{sec:stats}
+
+Confidence intervals are $95\%$ percentile bootstrap
+intervals~\cite{efron1979bootstrap} from $10{,}000$ resamples of the questions.
+They are read as a sense of scale for a difference, not as a hypothesis test,
+and they make no distributional assumption about per-question F1. Paired
+comparisons use the exact form of McNemar's test~\cite{mcnemar1947note} on
+per-question correctness. The test looks only at the discordant pairs, the
+questions that one system answers correctly and the other does not. The
+comparisons with the baselines form one family of eight tests, and the ablations
+form another. No correction for multiple comparisons was pre-specified, so the
+$p$-values are read as descriptive at the conventional $0.05$. A Bonferroni bar
+of $0.05/8 = 0.00625$ is applied after the fact and labelled as such. Agreement
+between the judge and the human labels is corrected for chance with Cohen's
+$\kappa$~\cite{cohen1960coefficient} and read on the conventional
+scale~\cite{landis1977measurement}.
+
+\endinput

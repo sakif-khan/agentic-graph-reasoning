@@ -1,0 +1,86 @@
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Electronic Supplementary Information for the paper in journal_0421052099.tex.
+%
+% PURPOSE    : The Knowledge Engineering Review limits a research article to
+%              6,500 words and 8 tables and figures, and takes the rest as a
+%              separate PDF. This document holds the method, setup, results,
+%              and failure census that the paper summarises.
+%
+% NUMBERING  : Sections, tables, figures, algorithms, and equations carry the
+%              prefix S. They are numbered in the order the paper first cites
+%              them, as the journal asks.
+%
+% REGISTER   : the book's, as in the paper. The text is the paper's
+%              thesis-derived text, moved here unchanged where it could be.
+%
+% BUILD      : latexmk -pdf supplement_0421052099.tex, with pdfLaTeX. It
+%              shares preamble.tex, references.bib, and figures/ with the
+%              paper. It cites the paper through main-refs.tex, which
+%              crossrefs.py writes from the paper's .aux file.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,twocolumn,a4paper]{article}
+
+\input{preamble}
+
+% The numbers of the paper's sections, tables, figures, and equations, which
+% \Mref prints. crossrefs.py writes the file from the paper's .aux.
+\input{main-refs}
+
+\hypersetup{
+  pdftitle={Electronic Supplementary Information for Knowledge Graph
+    Navigation and Structural Claim Verification for Multi-Hop Question
+    Answering},
+  pdfauthor={Md. Sakif Khan, Sadia Sharmin},
+  pdfkeywords={Knowledge graphs, question answering, large language models,
+    retrieval-augmented generation, hallucination, claim verification, agents}}
+
+% The PDF's dates and ID, pinned as in the paper so that any build of these
+% sources reproduces the PDF kept in this folder byte for byte. They are the
+% values of that build, made on 6 November 2026 at 14:08:34, UTC+6. README.md
+% says why.
+\ifdefined\pdftrailerid
+  \pdftrailerid{D:20261106140834+06'00'supplement_0421052099.pdf}
+  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106140834+06'00')^^J%
+    /ModDate (D:20261106140834+06'00')}}
+\fi
+
+% Everything here is numbered with the prefix S.
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\title{Electronic Supplementary Information\\[6pt]
+{\large Knowledge Graph Navigation and Structural Claim Verification\\
+for Multi-Hop Question Answering}}
+
+\author{Md.~Sakif~Khan$^{\dagger}$, Sadia~Sharmin}
+
+\affiliation{Department of Computer Science and Engineering\\
+Bangladesh University of Engineering and Technology, Dhaka, Bangladesh}
+
+\titlenote{$^{\dagger}$Corresponding author (sakifkhanopu@gmail.com).}
+
+\begin{document}
+
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\maketitle
+
+This supplement accompanies the paper of the same title. It gives the parts of the method, the setup, and the results that the paper summarises, and the complete failure census. Its sections follow the paper's order. Sections, tables, figures, algorithms, and equations of this supplement carry the prefix~S. A number without the prefix names a section, table, figure, or equation of the paper.
+
+\input{supplement/related}
+\input{supplement/environment}
+\input{supplement/framework}
+\input{supplement/smoke}
+\input{supplement/verification}
+\input{supplement/setup}
+\input{supplement/results}
+\input{supplement/failures}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

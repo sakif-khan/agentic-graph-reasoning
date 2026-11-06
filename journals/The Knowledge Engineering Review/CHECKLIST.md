@@ -29,32 +29,39 @@ so a new item takes the next free number.
 
 ## Content and structure
 
-- [ ] **4. Length.** Cut the body from about 13,700 words to the 6,500 the
+- [x] **4. Length.** Cut the body from about 13,700 words to the 6,500 the
   journal gives as guidance for a research article. The count leaves out the
   abstract, references, tables, figures and captions. Move detail to the
-  supplementary file.
-- [ ] **5. Tables and figures.** Keep at most 8 tables and figures in the
+  supplementary file. *Done on 6 November 2026.* The main text prints at
+  6,396 words, counted as a word processor counts and with the closing
+  statements included. The detail is in `supplement_0421052099.tex`.
+- [x] **5. Tables and figures.** Keep at most 8 tables and figures in the
   main text. It now has 23 floats, which are 17 tables, 4 figures and 2
-  algorithms. The rest go to the supplementary file.
-- [ ] **6. Sections.** Regroup the body into the template's sections. The
+  algorithms. The rest go to the supplementary file. *Done.* The paper keeps
+  5 tables and 3 figures. The other 12 tables, the accuracy-cost figure and
+  both algorithms are in the supplement as Tables S1 to S12, Figure S1, and
+  Algorithms S1 and S2, numbered in the order the paper cites them.
+- [x] **6. Sections.** Regroup the body into the template's sections. The
   Introduction takes in Related Work as its literature review. Materials and
   methods takes the environment, the framework and the setup. Results takes
   in the error analysis. The Discussion keeps the threats to validity, and
-  Conclusions closes the body.
-- [ ] **7. Introduction.** Take the results out of the Introduction. These
+  Conclusions closes the body. *Done.* The headings keep Title Case until
+  item 14.
+- [x] **7. Introduction.** Take the results out of the Introduction. These
   are the paragraph that opens "The headline results are these" and the
   findings in contributions 3 and 4. The journal says the Introduction must
   not contain results or conclusions. Then update the paragraph that outlines
-  the paper.
-- [ ] **8. Statistical analysis.** Give the methods a subsection named
+  the paper. *Done.*
+- [x] **8. Statistical analysis.** Give the methods a subsection named
   Statistical analysis. The bootstrap intervals and the exact McNemar tests
-  now sit under Metrics.
-- [ ] **9. Models.** Name the maker of every model the method uses. OpenAI
+  now sit under Metrics. *Done, as Section 2.9.*
+- [x] **9. Models.** Name the maker of every model the method uses. OpenAI
   makes gpt-5.4-mini-2026-03-17, which also serves as the judge. Give the
   source of all-MiniLM-L6-v2 too. The journal asks for the name, version and
-  maker of any AI tool in the research.
-- [ ] **10. Discussion.** Do not restate the results. Recall them only where
-  they answer a research question.
+  maker of any AI tool in the research. *Done in Section 2.6 and in the
+  supplement.*
+- [x] **10. Discussion.** Do not restate the results. Recall them only where
+  they answer a research question. *Done.*
 
 ## Front matter
 
@@ -90,7 +97,9 @@ so a new item takes the next free number.
   does not accept data kept only on the authors' own pages.
 - [ ] **20. Supplementary file.** Add a short paragraph headed Electronic
   supplementary information that names the supplementary PDF. Upload that
-  PDF as a separate file.
+  PDF as a separate file. The supplement now exists as
+  `supplement_0421052099.pdf`. The paragraph is still to write, and its words
+  count towards item 4.
 
 ## References
 

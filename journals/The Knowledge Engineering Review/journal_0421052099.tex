@@ -12,8 +12,12 @@
 %              contractions, and at most two sentences joined into one.
 %              British spelling, as in the book.
 %
-% BUDGET     : 20 to 22 pages including the references, and at most 1.5
-%              pages of references.
+% BUDGET     : The Knowledge Engineering Review's research article. At most
+%              6,500 words of main text, counting the closing statements but
+%              not the abstract, references, tables, figures, or captions,
+%              and at most 8 tables and figures. The rest of the method,
+%              setup, and results is in supplement_0421052099.tex, which the
+%              paper cites as Table S1, Section S2, and so on.
 %
 % LAYOUT     : type sizes follow two model papers in
 %              thesis_templates/references/. See preamble.tex.
@@ -28,6 +32,10 @@
 
 \input{preamble}
 
+% The numbers of the supplement's sections, tables, figures, and algorithms,
+% which \Sref prints. crossrefs.py writes the file from the supplement's .aux.
+\input{supplement-refs}
+
 \hypersetup{
   pdftitle={Knowledge Graph Navigation and Structural Claim Verification for
     Multi-Hop Question Answering},
@@ -39,14 +47,14 @@
 % clock, and seeds the trailer /ID with that date and the output file's name.
 % So no two builds would match byte for byte. These lines pin all three to
 % the values of the build kept in this folder, made on 6 November 2026 at
-% 01:01:17, UTC+6. Any build of these sources then reproduces that file
+% 14:08:34, UTC+6. Any build of these sources then reproduces that file
 % exactly, and so does Overleaf's, which names its output output.pdf. The
 % dates are added at the end of the run so that they follow hyperref's
 % entries, where pdfTeX writes its own. ^^J is the line feed between them.
 \ifdefined\pdftrailerid
-  \pdftrailerid{D:20261106010117+06'00'journal_0421052099.pdf}
-  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106010117+06'00')^^J%
-    /ModDate (D:20261106010117+06'00')}}
+  \pdftrailerid{D:20261106140834+06'00'journal_0421052099.pdf}
+  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106140834+06'00')^^J%
+    /ModDate (D:20261106140834+06'00')}}
 \fi
 
 \title{Knowledge Graph Navigation and Structural Claim Verification\\
@@ -91,14 +99,10 @@ systems fall into together.
 retrieval-augmented generation, hallucination, claim verification, agents.}
 
 \input{sections/introduction}
-\input{sections/related}
-\input{sections/environment}
-\input{sections/framework}
-\input{sections/setup}
+\input{sections/methods}
 \input{sections/results}
-\input{sections/errors}
 \input{sections/discussion}
-\input{sections/conclusion}
+\input{sections/conclusions}
 
 % The four statements The Knowledge Engineering Review requires, in the order
 % and the wording of its template (Template-Ker.docx).

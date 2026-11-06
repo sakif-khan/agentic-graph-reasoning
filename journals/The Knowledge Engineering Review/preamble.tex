@@ -115,6 +115,20 @@
     \if@filesw\immediate\write\csname #1\endcsname{\string\citation{\@citeb}}\fi}%
   \@esphack}
 
+% Cross-references between the paper and its supplement. The two are separate
+% documents, so neither can see the other's labels. \Sref{label} in the paper
+% prints the number of a label of the supplement, and \Mref{label} in the
+% supplement prints the number of a label of the paper. Each document reads
+% those numbers through \xreflabel lines that crossrefs.py writes from the
+% other document's .aux file. A label with no number prints ?? and warns.
+\newcommand\xreflabel[2]{\expandafter\gdef\csname agr@xref@#1\endcsname{#2}}
+\newcommand\agr@xref[1]{%
+  \ifcsname agr@xref@#1\endcsname\csname agr@xref@#1\endcsname
+  \else\textbf{??}\PackageWarning{preamble}{No number for #1. Run crossrefs.py}%
+  \fi}
+\DeclareRobustCommand\Sref[1]{\agr@xref{#1}}
+\DeclareRobustCommand\Mref[1]{\agr@xref{#1}}
+
 \makeatother
 
 % Floats may fill more of a page than the article defaults allow, as in

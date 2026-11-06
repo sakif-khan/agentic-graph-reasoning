@@ -1,0 +1,52 @@
+% !TEX root = ../supplement_0421052099.tex
+%
+% The smoke set that validated the framework's mechanics. From
+% thesis_book/chapters/framework.tex.
+\section{Design Validation on a Smoke Set}\label{sec:s-smoke}
+
+Twenty questions from the training and validation splits, never from test, were
+used once to check the assembled framework's mechanics. The set was built to
+exercise specific machinery rather than to sample the benchmarks. The first
+end-to-end run answered roughly three or four of them correctly, and the final
+configuration answers thirteen or fourteen. That interval is where several of
+the mechanisms above were shown to be necessary. The first run's failures
+collapsed into five systematic causes, and \Cref{tab:s-rootcauses} gives the
+mechanism each one motivated. Its before-state was read from a console log that
+was never committed. So these figures are given as ranges, and none of them
+enters any result.
+
+\begin{table}[!t]
+\caption{Root causes of failure in the first end-to-end run on the smoke set,
+  and the mechanism each one motivated.}
+\label{tab:s-rootcauses}
+\centering
+\small
+\begin{tabular}{@{}L{42mm}L{39mm}@{}}
+\toprule
+Observed failure & Mechanism introduced \\
+\midrule
+Backtracking was a no-op, since a restored frontier reproduced the same scores and decisions & A ban list on abandoned (anchor, relation, direction) combinations \\
+\addlinespace
+The fact window showed the thirty most recent triples, so a large expansion pushed the answer out of view & A fact window ranked by relevance to the objective \\
+\addlinespace
+A relation cap of $80$, sorted by fanout, hid precise low-fanout relations behind hub relations & The cap raised to $300$, and administrative predicates blocked \\
+\addlinespace
+Entities resolved while an objective was incomplete were discarded & Candidates accumulated on every evaluation \\
+\addlinespace
+The frontier was truncated in insertion order, so the agent drifted from the anchor that mattered & The frontier sorted by edge score before truncation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two confabulations of the first run came from a retrieval defect, not a
+generation defect. Two questions about national currencies produced a confident
+``United States Dollar''. The relation cap had hidden the currency relation, the
+beam surfaced triples about national income per capita in dollars, and the
+answerer matched the pattern. No retrieved triple supported the answer, and
+nothing that examined the answer caught it. After the cap was raised, both
+questions resolved correctly at roughly a third of the token cost. But a
+claim-level check against the traversed triples would have caught them
+regardless of the retrieval defect. That is the argument for verifying before
+emitting.
+
+\endinput

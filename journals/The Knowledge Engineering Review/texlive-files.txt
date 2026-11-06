@@ -1,5 +1,6 @@
-# The TeX Live files that pdfLaTeX reads when it builds journal_0421052099.pdf,
-# with the SHA-256 of each as installed where that PDF was made.
+# The TeX Live files that pdfLaTeX reads when it builds journal_0421052099.pdf
+# and supplement_0421052099.pdf, with the SHA-256 of each as installed where
+# those PDFs were made.
 #
 # This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.7.31)
 # LaTeX2e <2026-06-01>, L3 programming layer <2026-06-18>
