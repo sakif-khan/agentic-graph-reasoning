@@ -32,7 +32,7 @@ building it reproduces both PDFs byte for byte.
 | `texlive-files.txt` | The 254 TeX Live files the two builds read, with their SHA-256. |
 | `verify_build.py` | Rebuilds both documents elsewhere and compares them with the PDFs. |
 | `templates/` | The journal's templates. These are Maximum Academic Press's manuscript template in Word and LaTeX, and KER's back-matter statements. The build does not read them. |
-| `submission/` | The cover letter, and a template for the rebuttal letter of a revision. Both are plain text for pasting into the submission form. The build does not read them. |
+| `submission/` | The cover letter, and a template for the rebuttal letter of a revision. Both are plain text for pasting into the submission form. The cover letter has one line per paragraph, for the form's rich text editor. The build does not read them. |
 | `CHECKLIST.md` | What must change before the paper goes to the journal, kept as a running checklist. |
 
 ## Building

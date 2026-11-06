@@ -219,8 +219,10 @@ so a new item takes the next free number.
   and that the work is not published or under review elsewhere, naming the
   thesis. Declare any reproduced figure or table, though none was found. Say
   whether the word counts meet the limits, and add the conflict-of-interest
-  statement. *Drafted* in `submission/cover_letter.md`. It stays unticked until
-  the first author has settled its one bracketed sentence and item 1.
+  statement. *Drafted* in `submission/cover_letter.txt`, dated 7 November 2026,
+  with each paragraph on one line, because the site has a rich text editor and
+  no upload. Change the date if you submit on another day. It stays unticked
+  until item 1 is settled.
 - [ ] **29. ScholarOne.** Enter both authors in the manuscript's order, with
   institutions, addresses and official emails. Dr. Sharmin receives a
   confirmation email and must approve the submission. *Under way.* The account
