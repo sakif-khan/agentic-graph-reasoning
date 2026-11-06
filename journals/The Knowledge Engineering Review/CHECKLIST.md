@@ -33,8 +33,8 @@ so a new item takes the next free number.
   journal gives as guidance for a research article. The count leaves out the
   abstract, references, tables, figures and captions. Move detail to the
   supplementary file. *Done on 6 November 2026.* The main text prints at
-  6,480 words, counted as a word processor counts and with all the closing
-  statements of items 15 to 20 included. That leaves 20 words for the DOI of
+  6,479 words, counted as a word processor counts and with all the closing
+  statements of items 15 to 20 included. That leaves 21 words for the DOI of
   item 19. The detail is in `supplement_0421052099.tex`.
 - [x] **5. Tables and figures.** Keep at most 8 tables and figures in the
   main text. It now has 23 floats, which are 17 tables, 4 figures and 2
@@ -126,35 +126,76 @@ so a new item takes the next free number.
   supplementary information that names the supplementary PDF. Upload that
   PDF as a separate file. *Done.* Section 6 names
   `supplement_0421052099.pdf` and lists what it holds. With it and the other
-  statements, the main text prints at 6,480 words.
+  statements, the main text prints at 6,479 words.
 
 ## References
 
-- [ ] **21. Style.** Change from IEEE style to the journal's. An entry reads
+- [x] **21. Style.** Change from IEEE style to the journal's. An entry reads
   like `Sun Q, Csorba T, et al. 2013. Title. Journal 340:619–621`, with the
   DOI at the end. The journal supplies only an EndNote style, so BibTeX needs
-  a custom `.bst`.
-- [ ] **22. Authors and DOIs.** For six or more authors, list the first five
+  a custom `.bst`. *Done on 6 November 2026.* `ker.bst` replaces
+  `IEEEtran.bst`. An entry now reads `Huang L, Yu W, Ma W, Zhong W, Feng Z,
+  et al. 2025. Title. ACM Transactions on Information Systems 43(2):1–55.
+  https://doi.org/10.1145/3703155`, with the journal in italics. A
+  proceedings reads `Proc. 2020 Conference on Empirical Methods in Natural
+  Language Processing. pp. 6769–6781.` Entries are numbered `[1].` and so on,
+  in order of first citation, as the LaTeX template numbers them. The
+  template's text asks for shortened page ranges, as in 100–9, but its own
+  examples give them in full, and so does the paper.
+- [x] **22. Authors and DOIs.** For six or more authors, list the first five
   and then "et al.". The current style prints "et al." after the first author
   once there are more than three. The `.bib` already holds the full lists.
-  Add a DOI wherever one exists.
-- [ ] **23. Citations.** Cite a list as [2, 3] and a range as [4–7].
+  Add a DOI wherever one exists. *Done.* 21 of the 28 cited works now carry a
+  DOI, each matched in Crossref or DataCite by title, author list and year.
+  The NeurIPS 2023 and 2024 papers have DOIs from their Curran Associates
+  proceedings, and the arXiv-only works have arXiv's DOIs. The ICLR and ICML
+  papers, the NeurIPS 2020 paper and Pearl's 1984 book have none, so the ICLR
+  and ICML entries keep their arXiv numbers. The check also found two errors
+  in the `.bib`. Generate-on-Graph lacked its author Guang Liu, and StructGPT's
+  title says "Large Language Model", singular. Both are fixed, and four
+  missing page ranges are added.
+- [x] **23. Citations.** Cite a list as [2, 3] and a range as [4–7]. *Done,
+  with the cite package's space option.*
 
 ## Tables and figures
 
-- [ ] **24. Placement.** Place each table and figure after its first mention,
+- [x] **24. Placement.** Place each table and figure after its first mention,
   on the same page or the next. Captions go above tables and below figures.
-- [ ] **25. Figure lettering.** Set lettering in Times New Roman, not bold,
+  *Done.* Each float follows the paragraph that first cites it, and the
+  flafter package stops it rising above that point. A check of the PDFs finds
+  all 8 floats of the paper and all 15 of the supplement on the page of their
+  first mention in the text or on the next. Captions were already above
+  tables and below figures.
+- [x] **25. Figure lettering.** Set lettering in Times New Roman, not bold,
   at 8 to 10 pt at the printed size. Lines must be at least 0.4 pt. Label
-  panels a, b and c, and cite them as Figure 1a.
-- [ ] **26. Tables.** Use no vertical rules and no shading. The tables have
-  none now. Explain any bold entry in the caption.
+  panels a, b and c, and cite them as Figure 1a. *Done.* The PDFs' fonts show
+  every figure lettered in Times at 8 pt to 10 pt, with nothing bold, sans or
+  typewriter. Tick numbers print as Times text rather than maths. The
+  thinnest line is 0.4 pt. Figure 3 and Figure S1 have two panels each,
+  lettered a and b, and the text cites Figure 3b. The two generated figures
+  were edited after generation, and their headers say so.
+- [x] **26. Tables.** Use no vertical rules and no shading. The tables have
+  none now. Explain any bold entry in the caption. *Done.* Four captions now
+  say what the bold marks. In Table 1 it is each dataset's best value, in
+  Table 4 the one significant ablation, in Table S8 the frozen configuration,
+  and in Table S12 the best scores of each stratum. Table S12's bold followed
+  no rule before. It now follows that one, which adds Vector-RAG's 0.82 and
+  two F1 cells.
 
 ## The submission file
 
-- [ ] **27. Layout.** Build the manuscript in the journal's single-column
+- [x] **27. Layout.** Build the manuscript in the journal's single-column
   12 pt template, with continuous line numbers and page numbers. Submit one
-  file of at most 20 MB, with the tables and figures in the text.
+  file of at most 20 MB, with the tables and figures in the text. *Done.*
+  Both documents follow `templates/Latex Format.tex`, in 12 pt on A4 in one
+  column with 1 in margins and the template's section heads, with line and
+  page numbers throughout. The title page adds the running title "Graph
+  navigation and claim verification", which the LaTeX template asks for. The
+  main text starts on page 2, as in the template. Tables 1 and 4 are stacked
+  by dataset to fit one column. The paper is 18 pages and 0.25 MB, and the
+  supplement 23 pages. The site also suggests appending supplementary
+  material after the References in a first submission. The submission system
+  joins the uploaded files into one PDF for review anyway.
 
 ## Cover letter and submission form
 
@@ -181,6 +222,9 @@ so a new item takes the next free number.
 
 ## Housekeeping
 
-- [ ] **32. Reproducible build.** After the change of template, re-pin the
+- [x] **32. Reproducible build.** After the change of template, re-pin the
   PDF's date, update the hash in README.md and regenerate texlive-files.txt.
-  The folder then still rebuilds byte for byte.
+  The folder then still rebuilds byte for byte. *Done on 6 November 2026.*
+  Both PDFs are pinned to 21:01:04, README.md has their hashes, and
+  texlive-files.txt lists the 254 files the new layout reads.
+  `verify_build.py` reproduces both byte for byte.

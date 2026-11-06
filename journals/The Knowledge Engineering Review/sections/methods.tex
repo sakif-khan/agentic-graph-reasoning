@@ -55,7 +55,7 @@ until the evaluator is satisfied, and verification can send the agent back to
 explore. There is no path from the evaluator to the answerer that does not pass
 through verification.
 
-\begin{figure}[!t]
+\begin{figure}[htbp]
 \centering
 \input{figures/fig_statemachine}
 \caption{The AGR state machine. The dashed region is the explorer--evaluator
@@ -149,7 +149,7 @@ was consulted for $100$ of the $2{,}110$ claims and accepted $39$. Claims that
 fail both routes go to the \emph{entailment check}, one batched model call that
 judges each claim against the same fact window.
 
-\begin{figure*}[!t]
+\begin{figure}[htbp]
 \centering
 \input{figures/fig_claim_path}
 \caption{The path of one atomic claim through the verification layer, mirroring
@@ -159,7 +159,7 @@ judges each claim against the same fact window.
   entity the agent never traversed skips both structural routes, because the
   name map is built from traversed triples alone.}
 \label{fig:claim}
-\end{figure*}
+\end{figure}
 
 \textbf{Repair.} The router after the verifier has three outcomes. With no
 unsupported claim it routes to \textsf{grounded}, and the draft is emitted with

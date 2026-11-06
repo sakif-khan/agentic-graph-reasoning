@@ -1,18 +1,20 @@
 % !TEX root = ../journal_0421052099.tex
 %
 % Hand-drawn. The AGR state machine of the book's Figure 4.1
-% (thesis_book/chapters/framework.tex), redrawn narrower so that it fits one
-% journal column. Topology, labels and colours are the book's. Blue marks the
-% agent nodes and green the verifier.
+% (thesis_book/chapters/framework.tex), redrawn narrower. Topology, labels and
+% colours are the book's. Blue marks the agent nodes and green the verifier.
+% The lettering is Times at 8 pt and 9 pt, not bold, as the journal asks, and
+% no line is thinner than 0.4 pt. The edge labels name router outcomes, so
+% they are set in italics.
 \begin{tikzpicture}[
     node distance=5mm,
     box/.style={draw=agrNode, thick, rounded corners=2pt, minimum height=6.5mm,
-      fill=agrNode!8, minimum width=21mm, align=center, font=\footnotesize},
+      fill=agrNode!8, minimum width=21mm, align=center, font=\agrfig},
     vbox/.style={box, draw=agrSup, fill=agrSup!12},
     term/.style={draw=black!45, rounded corners=5pt, minimum height=5mm,
-      minimum width=14mm, font=\scriptsize\sffamily, fill=black!6},
+      minimum width=14mm, font=\agrfigsmall, fill=black!6},
     flow/.style={-{Stealth[length=1.8mm]}, semithick, draw=black!68},
-    lbl/.style={font=\scriptsize\ttfamily, inner sep=1.2pt, fill=white,
+    lbl/.style={font=\agrfigsmall\itshape, inner sep=1.2pt, fill=white,
       anchor=center}]
 
   \node[term]              (start) {START};

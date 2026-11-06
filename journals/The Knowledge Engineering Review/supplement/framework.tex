@@ -121,10 +121,10 @@ Without that ban list, a deterministic scorer facing a restored frontier would
 select the same edges again until the budget ran out. \Cref{alg:s-nav} states
 the whole navigation loop.
 
-\begin{algorithm}[!t]
+\begin{algorithm}[htbp]
 \caption{AGR navigation, with the verification layer abstracted}
 \label{alg:s-nav}
-\small
+\footnotesize
 \begin{algorithmic}[1]
 \REQUIRE question $q$, budgets, blend $\alpha$, threshold $\tau$
 \ENSURE answer $A$ with supporting triples $S$
@@ -187,12 +187,12 @@ with its trigger, the full decision trace, and the budget snapshot. It also
 names the backbone, the budget configuration hash, the run configuration, and
 the source commit. So any record found anywhere states what produced it.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \caption{Budget configuration. The last two rows are caps in the tool layer that
   bound what the agent can see.}
 \label{tab:s-budget}
 \centering
-\small
+\footnotesize
 \begin{tabular}{@{}lrl@{}}
 \toprule
 Budget & Value & What it bounds \\

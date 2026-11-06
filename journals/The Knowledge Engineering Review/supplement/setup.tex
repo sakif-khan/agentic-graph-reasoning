@@ -50,12 +50,12 @@ answer sets. WebQSP averages $7.15$ gold entities per question, with a median of
 $1.5$ and a largest question listing $237$. CWQ averages $1.75$ with a median of
 $1$.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \caption{The two certified test samples by hop stratum. The ceiling is the share
   of the $400$ questions with a gold answer reachable within four raw hops.}
 \label{tab:s-testsets}
 \centering
-\small
+\footnotesize
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -83,13 +83,13 @@ samples) as a wrong gold label or an underdetermined question. The gap between
 the flagged and the confirmed counts is not noise, and \Cref{sec:s-echo}
 explains it.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \caption{Gold-label adjudication. The pass emits one row per consensus answer,
   so rows and questions are different units. Exclusions are the questions judged
   to have a wrong gold label or an ambiguous question.}
 \label{tab:s-gold}
 \centering
-\small
+\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
@@ -259,13 +259,14 @@ answer and removed no wrong one. The draft-only condition was never re-run after
 the correction, so this is the closest available reading rather than a matched
 pair. \Mref{sec:ablations} of the paper finds the same thing at test scale.
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \caption{The development sweep, $n = 80$. Hits, hedges, and wrong answers
   partition the set. The last two rows switch claim checking off. All rows
-  predate the correction to the answer-entity filter.}
+  predate the correction to the answer-entity filter. Bold marks the
+  configuration that was frozen and its hits.}
 \label{tab:s-sweep}
 \centering
-\small
+\footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}rrcrrrrrr@{}}
 \toprule

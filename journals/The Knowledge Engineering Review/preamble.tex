@@ -1,31 +1,28 @@
 % !TEX root = journal_0421052099.tex
 %
-% Packages and styles for the two-column journal version of the thesis.
+% Packages and styles for the journal version of the thesis, shared by the
+% paper and its supplement.
 %
-% The class is the standard article class in two columns. Its type sizes copy
-% two published papers the author chose as models. Both are kept in
-% thesis_templates/references/.
-%   - "A survey of graph meets large language" (IJCAI 2024) gives the title,
-%     author, and affiliation styles, and most sizes. Body, abstract, and
-%     reference text are 10 pt. Captions and footnotes are 9 pt. Section heads
-%     are 12 pt bold and subsection heads 11 pt bold.
-%   - "KBQA-o1" (ICML 2025) gives the 1 pt rules above and below the title,
-%     with its spacing of 0.25 in, 0.22 in, and 0.3 in. Its tables are set at
-%     8 pt or 9 pt, and so are these.
-% Both papers are on US Letter. This one keeps A4, with the survey's 7 in text
-% width and 0.25 in column gap.
+% The layout is the one The Knowledge Engineering Review asks for in an initial
+% submission, from Maximum Academic Press's LaTeX template
+% (templates/Latex Format.tex). The main files load the article class at
+% 12 pt on A4 in one column. This file adds the template's 1 in margins, its
+% section heads, and Times text, then the continuous line numbers and the page
+% numbers that the journal's instructions ask for.
 
-\usepackage[a4paper, textwidth=7in, columnsep=0.25in, top=1in, bottom=1in,
-  heightrounded]{geometry}
+\usepackage[a4paper, margin=1in]{geometry}
 
-% Times text with Computer Modern maths, as in both model papers and the book.
-% The book marks identifiers in sans and scales Helvetica to 92% so that it
-% matches Times optically. The journal keeps the same pairing.
+% Times text with Computer Modern maths, as in the book. The template loads
+% the times package, which sets the same three faces. The book marks
+% identifiers in sans and scales Helvetica to 92% so that it matches Times
+% optically, and the journal version keeps that pairing.
 \renewcommand{\rmdefault}{ptm}
 \usepackage[scaled=0.92]{helvet}
 \renewcommand{\ttdefault}{pcr}
 
-\usepackage{cite}
+% Citations as the journal sets them, a list as [2, 3] and a range as [4-7].
+% The space option puts a full space after each comma.
+\usepackage[space]{cite}
 \usepackage{amsmath,amssymb}
 \usepackage{array}
 \usepackage{booktabs}
@@ -41,91 +38,61 @@
 \usepackage[font=small, labelsep=colon, skip=4pt]{caption}
 \captionsetup[table]{position=top}
 
+% Section heads exactly as the template sets them. Level 1 is bold and large,
+% level 2 bold, and level 3 italic, each numbered "1", "1.1", and "1.1.1" with
+% no full stop after the number. The heads themselves are in sentence case.
+\usepackage{titlesec}
+\titleformat{\section}{\bfseries\large}{\thesection}{1em}{}
+\titleformat{\subsection}{\bfseries\normalsize}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\itshape\normalsize}{\thesubsubsection}{1em}{}
+
+% Line numbers run on from the first page to the last, and every page is
+% numbered at its foot, as the journal asks of a manuscript under review.
+\usepackage{lineno}
+\linenumbers
+\pagestyle{plain}
+
+% A table or figure never appears before the text that first cites it. With
+% the placements [htbp], each one then lands on the page of that citation or
+% on the next.
+\usepackage{flafter}
+
 \makeatletter
 
-% Section heads as in the survey. 12 pt bold, then 11 pt bold, numbered
-% "1 Introduction" and "1.1 Title" with no full stop after the number, and in
-% sentence case, as the journal asks. A head that runs to two lines is set
-% ragged right, so its first line is not stretched. The journal sets
-% third-level heads in italics, so a \subsubsection is 10 pt italic. Neither
-% document has one.
-\renewcommand\section{\@startsection{section}{1}{\z@}%
-  {-12pt \@plus -3pt \@minus -2pt}{5pt \@plus 1pt}%
-  {\normalfont\large\bfseries\raggedright}}
-\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
-  {-9pt \@plus -2pt \@minus -1pt}{4pt \@plus 1pt}%
-  {\normalfont\fontsize{11}{13}\selectfont\bfseries\raggedright}}
-\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
-  {-9pt \@plus -2pt \@minus -1pt}{4pt \@plus 1pt}%
-  {\normalfont\normalsize\itshape\raggedright}}
-
-% Footnotes are 9 pt, as in both model papers. The patch must come before
-% hyperref, which wraps \@footnotetext.
-\patchcmd{\@footnotetext}{\footnotesize}{\small}{}%
-  {\PackageWarning{preamble}{Footnote size patch failed}}
-
-% The title block. The title sits between two 1 pt rules, as in KBQA-o1. The
-% author names are 12 pt bold and the affiliation 12 pt roman, as in the
-% survey. The notes go at the foot of the first column without a number. They
-% are set ragged right, since an email address cannot break and would stretch
-% the line before it.
+% The title page holds the title, the authors with their affiliation and its
+% postcode, the corresponding author's name and email, and a running title of
+% under 50 characters, as the template's title page asks.
 \newcommand\affiliation[1]{\gdef\agr@affiliation{#1}}
 \newcommand\agr@titlenotes{}
-\newcommand\titlenote[1]{%
-  \g@addto@macro\agr@titlenotes{\footnotetext{\raggedright #1}}}
+\newcommand\titlenote[1]{\g@addto@macro\agr@titlenotes{#1\par}}
+\newcommand\runningtitle[1]{\gdef\agr@runningtitle{#1}}
 \renewcommand\maketitle{%
-  \twocolumn[{%
-    \centering
-    \hrule height 1pt
-    \vskip 0.25in
+  \begin{center}
     {\Large\bfseries\@title\par}%
-    % KBQA-o1 puts the rule 16 pt below the last title baseline. The depth of
-    % that line already gives 2.6 pt of it.
-    \vskip 13.2pt
-    \hrule height 1pt
-    \vskip 0.3in
-    {\large\bfseries\@author\par}%
-    \vskip 4pt
-    {\large\agr@affiliation\par}%
-    \vskip 0.35in
-  }]%
-  \thispagestyle{plain}%
-  \begingroup
-    \renewcommand\thefootnote{}%
+    \vskip 18pt
+    {\large\@author\par}%
+    \vskip 6pt
+    \agr@affiliation\par
+    \vskip 12pt
     \agr@titlenotes
-  \endgroup}
+    \ifdefined\agr@runningtitle
+      \vskip 6pt
+      Running title: \agr@runningtitle\par
+    \fi
+  \end{center}}
 
-% The abstract sits in the first column under a centred 12 pt bold head, set
-% in from both sides by 20 pt, as in both model papers.
-\renewenvironment{abstract}{%
-  \par\noindent\hfil{\large\bfseries\abstractname}\hfil\par
-  \vskip 6pt
-  \list{}{\leftmargin 20pt \rightmargin 20pt \listparindent 1em
-    \itemindent \z@ \parsep \z@ \topsep \z@ \partopsep \z@}%
-  \item\relax}%
-  {\endlist}
-% The keywords sit under the abstract with the same indents. They are set
-% ragged right, so that the list, which breaks only at its spaces, does not
-% stretch a line.
+% The abstract and keywords follow the title page's details, under a head set
+% as the template sets its own Abstract head.
+\renewenvironment{abstract}{\section*{\abstractname}}{\par}
 \newcommand\keywords[1]{%
-  \begin{list}{}{\leftmargin 20pt \rightmargin 20pt \itemindent \z@
-    \parsep \z@ \topsep 6pt \partopsep \z@}%
-  \item\relax\raggedright\textbf{Keywords:} #1%
-  \end{list}\vskip 6pt}
+  \par\medskip\noindent\textbf{Keywords:} #1\par}
 
-% Reference entries are separated by a small gap rather than the list default.
+% Reference labels as the template numbers them, [1]. and so on. Entries are
+% separated by a small gap rather than the list default.
+\renewcommand\@biblabel[1]{[#1].}
 \apptocmd{\thebibliography}{\setlength{\itemsep}{1.5pt \@plus 0.5pt}%
   \setlength{\parsep}{\z@}}{}%
   {\PackageWarning{preamble}{Bibliography spacing patch failed}}
-
-% IEEEtran.bst reads its options from a control entry that \bstctlcite cites.
-% IEEEtran.cls defines the command. This is its definition, for other classes.
-\def\bstctlcite{\@ifnextchar[{\@bstctlcite}{\@bstctlcite[@auxout]}}
-\def\@bstctlcite[#1]#2{\@bsphack
-  \@for\@citeb:=#2\do{%
-    \edef\@citeb{\expandafter\@firstofone\@citeb}%
-    \if@filesw\immediate\write\csname #1\endcsname{\string\citation{\@citeb}}\fi}%
-  \@esphack}
 
 % Cross-references between the paper and its supplement. The two are separate
 % documents, so neither can see the other's labels. \Sref{label} in the paper
@@ -143,33 +110,32 @@
 
 \makeatother
 
-% Floats may fill more of a page than the article defaults allow, as in
-% IEEEtran. Without this, most of the wide tables would go to float pages.
-\renewcommand{\topfraction}{0.9}
-\renewcommand{\dbltopfraction}{0.9}
-\renewcommand{\textfraction}{0.1}
-\renewcommand{\floatpagefraction}{0.8}
-\renewcommand{\dblfloatpagefraction}{0.8}
-\setcounter{topnumber}{3}
-\setcounter{dbltopnumber}{2}
+% Floats may fill more of a page than the article defaults allow, so that a
+% large table stays near its citation rather than going to a page of its own.
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.15}
+\renewcommand{\floatpagefraction}{0.7}
+\setcounter{topnumber}{2}
+\setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{4}
 
-% A column that breaks early before a float or a head is left a line short
-% rather than stretched. Stretching opened blank lines between paragraphs.
+% A page that breaks early before a float or a head is left a line short
+% rather than stretched.
 \raggedbottom
 
-% Lists are set close to the text, as in the model papers.
+% Lists are set close to the text.
 \setlist{topsep=3pt plus 1pt, itemsep=1pt, parsep=0pt, partopsep=0pt}
 \setlist[itemize,enumerate]{leftmargin=1.5em}
 
 \usepackage[hidelinks]{hyperref}
 \usepackage[capitalise,nameinlink]{cleveref}
 
-% URLs in the text face, as in the survey.
+% URLs in the text face.
 \urlstyle{same}
 
-% Two columns are narrow. A little emergency stretch lets TeX set a line with
-% a long identifier in it rather than push it into the margin.
+% A little emergency stretch lets TeX set a line with a long identifier in it
+% rather than push it into the margin.
 \setlength{\emergencystretch}{1.5em}
 
 % Names split only where their parts join, or not at all.
@@ -178,10 +144,18 @@
 % Fixed-width table columns set ragged right, as in the book.
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
-% Figure palette and plot style, copied from thesis_book/buetcsepgthesis.sty
-% so that the generated figures render here exactly as they do in the book.
-% Okabe-Ito colours, and every series also differs by mark shape, so a
-% greyscale print keeps them apart.
+% Lettering in the figures. The journal asks for Times New Roman, not bold,
+% at 8 pt to 10 pt as printed, so the figures name their sizes rather than
+% take them from the 12 pt text. None of them is scaled.
+\newcommand\agrfigsmall{\fontsize{8}{9.6}\selectfont}
+\newcommand\agrfig{\fontsize{9}{10.8}\selectfont}
+\newcommand\agrfiglarge{\fontsize{10}{12}\selectfont}
+
+% Figure palette and plot style, from thesis_book/buetcsepgthesis.sty, with
+% the lettering above. Okabe-Ito colours, and every series also differs by
+% mark shape, so a greyscale print keeps them apart. Tick numbers are set as
+% text, so that they print in Times rather than the maths font, and every line
+% is at least 0.4 pt, the journal's minimum.
 \definecolor{agrNode}{HTML}{0072B2}
 \definecolor{agrSup}{HTML}{009E73}
 \definecolor{agrUns}{HTML}{D55E00}
@@ -189,18 +163,19 @@
   agrplot/.style={
     width=0.46\textwidth,
     height=52mm,
-    tick label style={font=\scriptsize},
-    label style={font=\small},
-    title style={font=\small\bfseries},
-    legend style={font=\scriptsize, draw=none, fill=none},
+    /pgf/number format/assume math mode=true,
+    tick label style={font=\agrfigsmall},
+    label style={font=\agrfig},
+    title style={font=\agrfig},
+    legend style={font=\agrfigsmall, draw=none, fill=none},
     grid=major,
-    grid style={gray!25, very thin},
-    axis line style={gray!60},
+    grid style={gray!25, line width=0.4pt},
+    axis line style={gray!60, line width=0.4pt},
     tick align=outside,
-    tick style={gray!60},
+    tick style={gray!60, line width=0.4pt},
   }}
 
-% cleveref's names. Figures and tables are named in full, as in the survey.
+% cleveref's names. Figures and tables are named in full.
 \crefname{algorithm}{Algorithm}{Algorithms}
 \Crefname{algorithm}{Algorithm}{Algorithms}
 \crefname{equation}{Eq.}{Eqs.}

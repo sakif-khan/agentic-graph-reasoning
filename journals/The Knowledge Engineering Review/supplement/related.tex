@@ -35,13 +35,13 @@ Plan-on-Graph, and RoG is faithful by construction. But no surveyed system
 decomposes its draft answer into atomic claims and checks each one against the
 retrieved triples before responding. That slot is the one AGR fills.
 
-\begin{table*}[!t]
+\begin{table}[htbp]
 \caption{Mechanisms of the closest prior systems. No surveyed system checks the
   claims of its final answer against retrieved triples before responding.}
 \label{tab:s-mechanisms}
 \centering
-\small
-\begin{tabular}{@{}lllll@{}}
+\footnotesize
+\begin{tabular}{@{}lL{40mm}llL{36mm}@{}}
 \toprule
 System & Exploration & Decomposes & Backtracks & Verifies before answering \\
 \midrule
@@ -56,7 +56,7 @@ KBQA-o1 & Tree search over an agent & Implicitly & By tree revisits & No \\
 AGR (ours) & Guided best-first beam search & Yes & Yes & Yes, claim by claim \\
 \bottomrule
 \end{tabular}
-\end{table*}
+\end{table}
 
 Published accuracies are not used to rank systems in this paper, and
 \Cref{tab:s-reported} lists them for orientation only. Backbones differ across
@@ -69,13 +69,13 @@ improvements in this literature. So the agentic baseline here is reimplemented
 and run under controlled conditions (\Mref{sec:baselines}). The one published
 comparison is reported with its differences stated (\Cref{sec:s-rog}).
 
-\begin{table}[!t]
+\begin{table}[htbp]
 \caption{Hits@1 as each paper publishes it. These figures are not comparable
   with one another or with this paper. Backbones and protocols differ, and two
   of the systems are fine-tuned.}
 \label{tab:s-reported}
 \centering
-\small
+\footnotesize
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llrr@{}}
 \toprule

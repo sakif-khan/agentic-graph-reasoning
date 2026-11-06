@@ -19,7 +19,9 @@
 %              crossrefs.py writes from the paper's .aux file.
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[10pt,twocolumn,a4paper]{article}
+% The paper's layout, the journal's 12 pt template in one column, so that the
+% two read alike when the submission system joins them for review.
+\documentclass[12pt,a4paper]{article}
 
 \input{preamble}
 
@@ -37,12 +39,12 @@
 
 % The PDF's dates and ID, pinned as in the paper so that any build of these
 % sources reproduces the PDF kept in this folder byte for byte. They are the
-% values of that build, made on 6 November 2026 at 19:47:13, UTC+6. README.md
+% values of that build, made on 6 November 2026 at 21:01:04, UTC+6. README.md
 % says why.
 \ifdefined\pdftrailerid
-  \pdftrailerid{D:20261106194713+06'00'supplement_0421052099.pdf}
-  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106194713+06'00')^^J%
-    /ModDate (D:20261106194713+06'00')}}
+  \pdftrailerid{D:20261106210104+06'00'supplement_0421052099.pdf}
+  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106210104+06'00')^^J%
+    /ModDate (D:20261106210104+06'00')}}
 \fi
 
 % Everything here is numbered with the prefix S.
@@ -66,8 +68,6 @@ Bangladesh University of Engineering and Technology, Dhaka-1000, Bangladesh}
 
 \begin{document}
 
-\bstctlcite{IEEEexample:BSTcontrol}
-
 \maketitle
 
 This supplement accompanies the paper of the same title. It gives the parts of
@@ -86,7 +86,7 @@ equation of the paper.
 \input{supplement/results}
 \input{supplement/failures}
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{ker}
 \bibliography{references}
 
 \end{document}

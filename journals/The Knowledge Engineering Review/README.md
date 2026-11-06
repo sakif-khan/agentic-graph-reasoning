@@ -20,16 +20,16 @@ building it reproduces both PDFs byte for byte.
 | `sections/*.tex` | The paper's five sections. |
 | `supplement_0421052099.tex` | The supplement's main file. |
 | `supplement/*.tex` | The supplement's eight sections. |
-| `preamble.tex` | Packages, page layout and type sizes, shared by both. |
+| `preamble.tex` | Packages and the layout of the journal's template, 12 pt in one column with line and page numbers, shared by both. |
 | `figures/*.tex` | The four figures, drawn with TikZ and pgfplots. Three are in the paper and one in the supplement. |
 | `supplement-refs.tex` | The supplement's numbers that the paper prints, as in Table S3. |
 | `main-refs.tex` | The paper's numbers that the supplement prints. |
 | `crossrefs.py` | Writes the two files above from the two `.aux` files, and checks them. |
-| `references.bib` | The references. |
-| `IEEEtran.bst` | The bibliography style, version 1.14, as in TeX Live. |
+| `references.bib` | The references, with a DOI wherever one exists. |
+| `ker.bst` | The reference style of the journal's template, written for this paper because the journal supplies only an EndNote style. |
 | `journal_0421052099.pdf` | The built paper. |
 | `supplement_0421052099.pdf` | The built supplement. |
-| `texlive-files.txt` | The 260 TeX Live files the two builds read, with their SHA-256. |
+| `texlive-files.txt` | The 254 TeX Live files the two builds read, with their SHA-256. |
 | `verify_build.py` | Rebuilds both documents elsewhere and compares them with the PDFs. |
 | `templates/` | The journal's templates. These are Maximum Academic Press's manuscript template in Word and LaTeX, and KER's back-matter statements. The build does not read them. |
 | `CHECKLIST.md` | What must change before the paper goes to the journal, kept as a running checklist. |
@@ -72,17 +72,17 @@ supplementary table or figure that the paper does not cite in numbered order.
 pdfTeX stamps every PDF with the time of the build. It writes that time as the
 creation and modification dates, and it seeds the file's ID with it and the
 output file's name. Each main file pins all three to the values of the build
-kept here, made on 6 November 2026 at 19:47:13, UTC+6. A build at any time, in
+kept here, made on 6 November 2026 at 21:01:04, UTC+6. A build at any time, in
 any folder and under any output name then gives the same file. Overleaf names
 its output `output.pdf`, and that file is the same too.
 
 The SHA-256 of `journal_0421052099.pdf` is
 
-    a8ad605a3a1277820fa0db5e53782a8d71b7c591079feaa730d60ddeaf007221
+    ab466679d228297c3cdceb59b896a562a44d0e5bd6ace54aeb2aebd56548396a
 
 and the SHA-256 of `supplement_0421052099.pdf` is
 
-    b2ee3c6fe7006b48df84e46b25757321d3c799ae310b461a574c8b1cf31b7166
+    d603257df3b6d26aedc5bd456fdc247e59e3dafdf7188744526bd322aac9896f
 
 To check a build, compare its hashes with those. Use `sha256sum` on Linux,
 `shasum -a 256` on macOS, or `certutil -hashfile output.pdf SHA256` on
