@@ -21,6 +21,11 @@ so a new item takes the next free number.
   It also says that distribution on the internet may count as prior
   publication. Preprints on servers such as arXiv are accepted. Decide what
   stays public, and name the thesis in the cover letter.
+  *Found on 6 November 2026.* GitHub sets visibility for a whole repository, so
+  making it private hides the code together with the thesis and the paper. The
+  department's website already shows the thesis abstract, from the seminar of
+  29 August 2026. The repository also tracks four other authors' papers in
+  `thesis_templates/references/`.
 - [ ] **3. AI use.** The journal allows AI help in writing only to improve
   readability and language. Every use must be disclosed, whether in writing,
   data analysis or figures, with the tool, its version or date of use, and
@@ -121,7 +126,9 @@ so a new item takes the next free number.
   does not accept data kept only on the authors' own pages. The statement
   now uses the template's wording for data derived from public resources,
   with the GitHub link. It still needs the DOI. Zenodo can reserve a DOI for
-  a draft deposit before it is published.
+  a draft deposit before it is published. The thesis, the paper, the slides and
+  the poster should stay out of the archive. The code, results and tests alone
+  come to 277 files and about 52 MB, which fits one Zenodo upload.
 - [x] **20. Supplementary file.** Add a short paragraph headed Electronic
   supplementary information that names the supplementary PDF. Upload that
   PDF as a separate file. *Done.* Section 6 names
@@ -204,7 +211,8 @@ so a new item takes the next free number.
   and that the work is not published or under review elsewhere, naming the
   thesis. Declare any reproduced figure or table, though none was found. Say
   whether the word counts meet the limits, and add the conflict-of-interest
-  statement.
+  statement. *Drafted* in `submission/cover_letter.md`. It stays unticked until
+  the first author has settled its one bracketed sentence and item 1.
 - [ ] **29. ScholarOne.** Enter both authors in the manuscript's order, with
   institutions, addresses and official emails. Dr. Sharmin receives a
   confirmation email and must approve the submission.
@@ -218,7 +226,11 @@ so a new item takes the next free number.
   marked-up manuscript and a clean one. The journal asks for the marked-up
   copy in Word. Figures then go as separate files at 300 dpi, or 600 dpi for
   line art. Proofs are due within 3 days of acceptance, and the License to
-  Publish must be signed.
+  Publish must be signed. A template for the rebuttal letter is in
+  `submission/rebuttal_template.md`. The site says its LaTeX template must not
+  be used for revised manuscripts, so the marked-up and clean copies of a
+  revision have to be Word files. Each figure and table also goes as an
+  individual file, and the tables must be editable.
 
 ## Housekeeping
 
