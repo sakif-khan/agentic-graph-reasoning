@@ -42,10 +42,9 @@ Declarations
   and Technology in October 2026 under the second author's supervision. We name
   it so that the editors can read any similarity report against it. A one-page
   abstract of the work was announced on the department's website for its
-  postgraduate seminar of 29 August 2026. [Keep or cut that last sentence once
-  item 2 of the checklist is settled. If the GitHub repository stays public, add
-  that the thesis and the code are in it, and that the code is archived at the
-  Zenodo DOI.]
+  postgraduate seminar of 29 August 2026. The code and the run records are
+  archived on Zenodo at https://doi.org/10.5281/zenodo.24015660. [If the GitHub
+  repository is public when you submit, add that the thesis is in it.]
 - No figure, table or data is reproduced from another publication, so no
   permission is needed. The experiments use the public WebQSP and
   ComplexWebQuestions datasets, in the form of the Reasoning-on-Graphs release.

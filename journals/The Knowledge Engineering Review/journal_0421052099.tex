@@ -47,14 +47,14 @@
 % clock, and seeds the trailer /ID with that date and the output file's name.
 % So no two builds would match byte for byte. These lines pin all three to
 % the values of the build kept in this folder, made on 6 November 2026 at
-% 21:01:04, UTC+6. Any build of these sources then reproduces that file
+% 23:25:24, UTC+6. Any build of these sources then reproduces that file
 % exactly, and so does Overleaf's, which names its output output.pdf. The
 % dates are added at the end of the run so that they follow hyperref's
 % entries, where pdfTeX writes its own. ^^J is the line feed between them.
 \ifdefined\pdftrailerid
-  \pdftrailerid{D:20261106210104+06'00'journal_0421052099.pdf}
-  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106210104+06'00')^^J%
-    /ModDate (D:20261106210104+06'00')}}
+  \pdftrailerid{D:20261106232524+06'00'journal_0421052099.pdf}
+  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106232524+06'00')^^J%
+    /ModDate (D:20261106232524+06'00')}}
 \fi
 
 \title{Knowledge Graph Navigation and Structural Claim\\
@@ -151,9 +151,8 @@ The authors declare that they have no conflict of interest.
 
 \section{Data availability}
 
-The data that support the findings of this study are available in the
-agentic-graph-reasoning repository at
-\url{https://github.com/sakif-khan/agentic-graph-reasoning}. It holds the code,
+The data that support the findings of this study are available in the Zenodo
+repository at \url{https://doi.org/10.5281/zenodo.24015660}. It holds the code,
 prompts, per-question run records, and the scripts that produce every table and
 figure, under the MIT licence. These data were derived from the questions and
 Freebase-derived subgraphs of the public Reasoning-on-Graphs

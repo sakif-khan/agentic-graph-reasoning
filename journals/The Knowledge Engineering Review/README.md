@@ -73,17 +73,17 @@ supplementary table or figure that the paper does not cite in numbered order.
 pdfTeX stamps every PDF with the time of the build. It writes that time as the
 creation and modification dates, and it seeds the file's ID with it and the
 output file's name. Each main file pins all three to the values of the build
-kept here, made on 6 November 2026 at 21:01:04, UTC+6. A build at any time, in
+kept here, made on 6 November 2026 at 23:25:24, UTC+6. A build at any time, in
 any folder and under any output name then gives the same file. Overleaf names
 its output `output.pdf`, and that file is the same too.
 
 The SHA-256 of `journal_0421052099.pdf` is
 
-    ab466679d228297c3cdceb59b896a562a44d0e5bd6ace54aeb2aebd56548396a
+    f279ccaae29f421e358104c62fbc296b7987014f7e1e91a171591f4c3d5ea315
 
 and the SHA-256 of `supplement_0421052099.pdf` is
 
-    d603257df3b6d26aedc5bd456fdc247e59e3dafdf7188744526bd322aac9896f
+    b1a8b220b625f683dd9f2ab9321d59a1229ace8cc94b7a6e53ec666708f2f342
 
 To check a build, compare its hashes with those. Use `sha256sum` on Linux,
 `shasum -a 256` on macOS, or `certutil -hashfile output.pdf SHA256` on

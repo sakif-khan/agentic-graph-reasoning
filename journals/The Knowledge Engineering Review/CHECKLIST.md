@@ -15,7 +15,7 @@ so a new item takes the next free number.
   *Knowledge-Based Systems* or *Information Processing & Management*. If it
   was ever submitted, it must not still be under review. KER takes only work
   that is not under consideration elsewhere.
-- [ ] **2. Public copies.** The thesis and this paper are public on GitHub.
+- [x] **2. Public copies.** The thesis and this paper are public on GitHub.
   KER rejects a manuscript whose similarity to existing text passes 15%,
   references excluded, even when the overlap is with the authors' own work.
   It also says that distribution on the internet may count as prior
@@ -25,7 +25,10 @@ so a new item takes the next free number.
   making it private hides the code together with the thesis and the paper. The
   department's website already shows the thesis abstract, from the seminar of
   29 August 2026. The repository also tracks four other authors' papers in
-  `thesis_templates/references/`.
+  `thesis_templates/references/`. *Decided on 6 November 2026.* The code and
+  run records are public on Zenodo (item 19), and that record holds no thesis,
+  paper, slides or poster. The paper cites Zenodo, not GitHub, so it does not
+  depend on the repository's visibility. The cover letter names the thesis.
 - [ ] **3. AI use.** The journal allows AI help in writing only to improve
   readability and language. Every use must be disclosed, whether in writing,
   data analysis or figures, with the tool, its version or date of use, and
@@ -121,14 +124,19 @@ so a new item takes the next free number.
   otherwise. The journal's extra rules for AI-assisted figures are written
   for image tools. The figures are drawn in TikZ from code, so the statement
   adds no figure block. Raise that with the supervisor too.
-- [ ] **19. Data availability.** Archive the code and the run records in a
+- [x] **19. Data availability.** Archive the code and the run records in a
   repository that issues a DOI, such as Zenodo, and cite that. The journal
   does not accept data kept only on the authors' own pages. The statement
   now uses the template's wording for data derived from public resources,
   with the GitHub link. It still needs the DOI. Zenodo can reserve a DOI for
   a draft deposit before it is published. The thesis, the paper, the slides and
   the poster should stay out of the archive. The code, results and tests alone
-  come to 277 files and about 52 MB, which fits one Zenodo upload.
+  come to 277 files and about 52 MB, which fits one Zenodo upload. *Done on 6
+  November 2026.* The record is https://doi.org/10.5281/zenodo.24015660, version
+  1.0.0, under the MIT licence, with one file, `agr-code-v1.0.0.zip`. Its
+  concept DOI, which always points to the latest version, is
+  10.5281/zenodo.24015659. Data availability now cites the record in place of
+  the GitHub link. The main text stays at 6,479 words.
 - [x] **20. Supplementary file.** Add a short paragraph headed Electronic
   supplementary information that names the supplementary PDF. Upload that
   PDF as a separate file. *Done.* Section 6 names
@@ -215,7 +223,11 @@ so a new item takes the next free number.
   the first author has settled its one bracketed sentence and item 1.
 - [ ] **29. ScholarOne.** Enter both authors in the manuscript's order, with
   institutions, addresses and official emails. Dr. Sharmin receives a
-  confirmation email and must approve the submission.
+  confirmation email and must approve the submission. *Under way.* The account
+  was made with a personal email, and the institutional one is added as the
+  second. Make the institutional one the primary, since the site wants official
+  addresses and the proofs go to the primary one. The form's Special Collection
+  question has no matching collection, so choose N/A.
 - [ ] **30. Fee waiver.** Ask for the waiver for Least Developed Countries in
   the submission form. The journal asks for the request at the point of
   submission. The fee is US$2,750, due on acceptance.
@@ -237,6 +249,6 @@ so a new item takes the next free number.
 - [x] **32. Reproducible build.** After the change of template, re-pin the
   PDF's date, update the hash in README.md and regenerate texlive-files.txt.
   The folder then still rebuilds byte for byte. *Done on 6 November 2026.*
-  Both PDFs are pinned to 21:01:04, README.md has their hashes, and
+  Both PDFs are pinned to 23:25:24, README.md has their hashes, and
   texlive-files.txt lists the 254 files the new layout reads.
   `verify_build.py` reproduces both byte for byte.
