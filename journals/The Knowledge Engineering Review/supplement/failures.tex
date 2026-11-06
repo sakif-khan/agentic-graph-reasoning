@@ -3,7 +3,7 @@
 % The failure census behind the failure analysis of the paper. From the
 % error-analysis half and the discussion of thesis_book/chapters/evaluation.tex,
 % and from thesis_book/chapters/conclusion.tex.
-\section{The Failure Census in Detail}\label{sec:s-census}
+\section{The failure census in detail}\label{sec:s-census}
 
 \Mref{sec:results} of the paper measured how often each system fails. This
 section reads the failures and names the mechanism of each one. The census is a
@@ -20,7 +20,7 @@ path, and label that point rather than the last visible symptom. Without that
 rule, a run that mis-decomposes, then explores the wrong relation, then hedges
 would be counted three times.
 
-\subsection{Failures inside the Agent}\label{sec:s-agent}
+\subsection{Failures inside the agent}\label{sec:s-agent}
 
 \textbf{The entity-extraction bug.} Nine decomposition errors share one
 mechanism, and they are the most actionable finding in the census. Asked ``who
@@ -100,7 +100,7 @@ events whose edges are real, since the environment holds no dates. The
 structural check passed correctly while the answer is wrong. A check of whether
 a claim is \emph{in} the graph cannot check whether it is \emph{the answer}.
 
-\subsection{Knowledge-Graph Gaps}\label{sec:s-kg-gaps}
+\subsection{Knowledge-graph gaps}\label{sec:s-kg-gaps}
 
 Knowledge-graph gaps are the third-largest category, at $43$ failures, and CWQ's
 largest hedge category. They are the unanswerable class of \Cref{sec:s-gate}
@@ -118,7 +118,7 @@ the last subtype, data errors ($6$), is a gap in this particular import. The
 other four are gaps in what a triple-and-traversal architecture can express at
 all. No larger graph fixes them, since they need an operator.
 
-\subsection{The Echo Attractor and the Consensus Pass}\label{sec:s-echo}
+\subsection{The echo attractor and the consensus pass}\label{sec:s-echo}
 
 Thirteen failures name a mechanism that recurs independently of any component.
 The system resolves a real, well-grounded entity that sits near the correct
@@ -147,7 +147,7 @@ annotation care. One is a gold list flattened from a relation that has several
 values, with the pipeline keeping a marginal one. The other is an annotation
 query that traversed one relation too far.
 
-\subsection{Verification at Case Level}
+\subsection{Verification at case level}
 
 The layer's contribution is auditability, and its cost is recall. Both
 directions show up at case level, which is where they are established, since the
@@ -170,7 +170,7 @@ answers it does give attributable, at a small and measurable cost in recall. And
 it provides no protection against an answer that is grounded, connected, true,
 and not what was asked.
 
-\subsection{What the Census Specifies}\label{sec:s-repairs}
+\subsection{What the census specifies}\label{sec:s-repairs}
 
 The failure census earns three small repairs, each backed by a repeated
 mechanism. The claim decomposer should be told which argument of the drafted
@@ -198,7 +198,7 @@ multi-source environments would address the questions with a time qualifier that
 recur through the census. And high-stakes domains are where auditability matters
 more than accuracy.
 
-\subsection{An Unreported Criterion}\label{sec:s-limits}
+\subsection{An unreported criterion}\label{sec:s-limits}
 
 Path fidelity asks whether a system reaches the answer by the relation chain
 that the benchmark's own query specifies. It needs the gold SPARQL chains, and

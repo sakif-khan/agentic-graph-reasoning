@@ -3,12 +3,12 @@
 % The detail behind the framework section of the paper. From
 % thesis_book/chapters/framework.tex, checked against the code in agr/
 % (nodes.py, scorer.py, planner.py, budget.py, kg_tools.py).
-\section{The AGR Framework in Detail}\label{sec:s-framework}
+\section{The AGR framework in detail}\label{sec:s-framework}
 
 This section gives the detail behind \Mref{sec:agr} of the paper.
 \Mref{fig:statemachine} of the paper draws the state machine.
 
-\subsection{The Controlled-Agent Pattern}
+\subsection{The controlled-agent pattern}
 
 There are two ways to build a graph-navigating agent. The first hands the model
 a set of tools through native function calling and lets it drive the loop
@@ -23,7 +23,7 @@ decision policy. That policy decides which sub-objectives to pursue, which edges
 look promising, whether a path is a dead end, and whether the draft answer is
 supported.
 
-\subsection{The Graph Tool API}\label{sec:s-tools}
+\subsection{The graph tool API}\label{sec:s-tools}
 
 The model never writes graph queries. A generated query introduces a failure
 that is indistinguishable, in the results, from a reasoning failure. When a
@@ -57,7 +57,7 @@ while Freebase predicates are neither phrased that way nor reliably one edge
 long. So requiring the relation to match rejected claims that were true, and no
 node calls it.
 
-\subsection{Planner, Explorer, and Scorer}
+\subsection{Planner, explorer, and scorer}
 
 The planner makes one model call. It turns the question into an ordered chain of
 at most four sub-objectives, in which later objectives refer back to earlier
@@ -89,7 +89,7 @@ The scoring prompt holds no configuration value, so every condition of an
 $\alpha$ sweep shares the same cached model responses. We use $\alpha = 0.7$,
 chosen on development data (\Cref{sec:s-tuning}).
 
-\subsection{Evaluator and Backtracking}
+\subsection{Evaluator and backtracking}
 
 The evaluator makes one model call per expansion. It sees the active
 sub-objective, the thirty traversed facts most relevant to it, and the remaining
@@ -170,7 +170,7 @@ again. Over the main test runs, $53$ explorer passes expanded a set of (anchor,
 relation) pairs that the same question had already expanded. That is exactly the
 repetition the ban list exists to prevent.
 
-\subsection{Budgets and Termination}
+\subsection{Budgets and termination}
 
 \Cref{tab:s-budget} lists the budgets. They are enforced in the routers between
 nodes and in the model client, never in prompts. The depth budget counts

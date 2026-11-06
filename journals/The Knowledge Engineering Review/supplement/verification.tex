@@ -2,12 +2,12 @@
 %
 % The detail behind the verification-layer section of the paper. From
 % thesis_book/chapters/framework.tex.
-\section{The Structural Verification Layer in Detail}\label{sec:s-svl}
+\section{The Structural Verification Layer in detail}\label{sec:s-svl}
 
 This section gives the detail behind \Mref{sec:svl} of the paper and its
 \Mref{fig:claim}, which draws one claim's path through the layer.
 
-\subsection{Claim Decomposition}
+\subsection{Claim decomposition}
 
 One model call produces three things at once. They are a prose draft, the
 entities the draft asserts as the answer, and a decomposition of the draft into
@@ -24,7 +24,7 @@ Decomposition is sparse. On the development set the drafter emitted $121$ claims
 over $80$ questions, with a median of one per question. Ten questions produced
 no claims at all, so for those ten the layer certified nothing.
 
-\subsection{Two-Stage Checking}
+\subsection{Two-stage checking}
 
 \Cref{alg:s-verify} gives the procedure, and \Mref{fig:claim} of the paper draws
 one claim's path through it. The structural check first maps a claim's names
@@ -83,7 +83,7 @@ drafting.
 \end{algorithmic}
 \end{algorithm}
 
-\subsection{Repair and the Output Contract}
+\subsection{Repair and the output contract}
 
 The router after the verifier has three outcomes. With no unsupported claim it
 routes to \textsf{grounded}, and the draft is emitted with no further model
@@ -129,7 +129,7 @@ them are hedges with no claims, for which zero is the honest count. The other
 three had every claim rejected or certified only through the route that records
 nothing.
 
-\subsection{A Worked Example}\label{sec:s-example}
+\subsection{A worked example}\label{sec:s-example}
 
 The question ``Which university, founded in 1701, did actor James Franco
 attend?'' shows the layer end to end. Its gold answer is the graph's
@@ -157,7 +157,7 @@ answer was scored wrong. The claim-level checks had worked perfectly. The layer
 still emitted an entity string that appears nowhere in the environment, which is
 the precise thing it exists to prevent.
 
-\subsection{What the Layer Can Get Wrong}\label{sec:s-failure-modes}
+\subsection{What the layer can get wrong}\label{sec:s-failure-modes}
 
 The ways the layer can be wrong follow from its design, independently of how
 often they occur. A claim is \emph{wrongly rejected} when the layer withholds

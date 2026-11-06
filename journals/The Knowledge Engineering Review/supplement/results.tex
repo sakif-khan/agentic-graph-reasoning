@@ -3,12 +3,12 @@
 % The result tables and analyses that the paper's Results cites. From the
 % results half of thesis_book/chapters/evaluation.tex. Every number is the
 % book's, which reads it from results/phase4/thesis_numbers.json.
-\section{Further Results}\label{sec:s-results}
+\section{Further results}\label{sec:s-results}
 
 This section holds the tables and analyses behind \Mref{sec:results} of the
 paper.
 
-\subsection{Paired Tests against the Baselines}
+\subsection{Paired tests against the baselines}
 
 All eight paired comparisons reject (\Cref{tab:s-mcnemar}). That includes the
 two against Think-on-Graph, the only baseline that navigates the same graph with
@@ -41,7 +41,7 @@ Think-on-Graph & $86$ & $51$ & $3.5 \times 10^{-3}$ \\
 \end{tabular}
 \end{table}
 
-\subsection{Precision and Abstention}
+\subsection{Precision and abstention}
 
 WebQSP questions carry seven gold answers on average. So a system that asserts a
 long list collects Hits@1 credit for the one entity that matches and pays
@@ -62,7 +62,7 @@ context is one verbalised triple, which cannot hold a chain at any radius.
 GraphRAG's one-hop radius confounds its result, so the claim rests on
 Vector-RAG.
 
-\subsection{The Margin over Think-on-Graph}\label{sec:s-margin}
+\subsection{The margin over Think-on-Graph}\label{sec:s-margin}
 
 The shared call cap binds on Think-on-Graph far more often than on AGR, because
 beam search costs width times depth. So the same budget is not the same freedom
@@ -109,7 +109,7 @@ CWQ the figures are $1.54$ against $1.40$ entities and $0.629$ against $0.520$
 precision. If AGR bought breadth without accuracy, its precision would fall as
 its entity count rose. It does not fall.
 
-\subsection{Positioning against Published RoG Results}\label{sec:s-rog}
+\subsection{Positioning against published RoG results}\label{sec:s-rog}
 
 The environment is built from the subgraphs that RoG~\cite{luo2024reasoning}
 publishes, so the two systems invite a direct comparison. \Cref{tab:s-rog} gives
@@ -150,7 +150,7 @@ comparison places AGR. A training-free system reaches $75.5$ and $52.2$ against
 a supervised system's $85.7$ and $62.6$, on the same data, with no in-domain
 examples. The contribution of this work lies outside the accuracy column.
 
-\subsection{Accuracy by Hop Stratum}
+\subsection{Accuracy by hop stratum}
 
 \Cref{tab:s-strata} gives every cell behind \Mref{fig:hops} of the paper.
 
@@ -232,7 +232,7 @@ about twice the calls. Calls are what the budget meters, and it is the call
 budget that clips the baseline. Vector-RAG on WebQSP is the cheap corner, the
 right choice for shallow questions and useless for deep ones.
 
-\subsection{Ablations in Detail}\label{sec:s-ablations}
+\subsection{Ablations in detail}\label{sec:s-ablations}
 
 \textbf{The planner.} Without the planner, WebQSP's one-hop stratum rises from
 $0.75$ to $0.85$ and its two-hop stratum from $0.84$ to $0.89$. So the planner's

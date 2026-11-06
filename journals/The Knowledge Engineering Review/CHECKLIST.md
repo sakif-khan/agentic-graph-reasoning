@@ -33,8 +33,9 @@ so a new item takes the next free number.
   journal gives as guidance for a research article. The count leaves out the
   abstract, references, tables, figures and captions. Move detail to the
   supplementary file. *Done on 6 November 2026.* The main text prints at
-  6,396 words, counted as a word processor counts and with the closing
-  statements included. The detail is in `supplement_0421052099.tex`.
+  6,480 words, counted as a word processor counts and with all the closing
+  statements of items 15 to 20 included. That leaves 20 words for the DOI of
+  item 19. The detail is in `supplement_0421052099.tex`.
 - [x] **5. Tables and figures.** Keep at most 8 tables and figures in the
   main text. It now has 23 floats, which are 17 tables, 4 figures and 2
   algorithms. The rest go to the supplementary file. *Done.* The paper keeps
@@ -65,41 +66,67 @@ so a new item takes the next free number.
 
 ## Front matter
 
-- [ ] **11. Abstract.** Remove the abbreviations AGR, API and Hits@1. WebQSP
+- [x] **11. Abstract.** Remove the abbreviations AGR, API and Hits@1. WebQSP
   is the dataset's own name, so it can stay. Keep the abstract unstructured
   and free of references. The journal allows 250 words, and the paper keeps
-  to 200.
-- [ ] **12. Title page.** Add the postcode to the affiliation. Give the
+  to 200. *Done.* The abstract names Agentic Graph Reasoning in full. It says
+  deterministic tools for the tool API, and accuracy for Hits@1, as the book
+  also does. It has 199 words. If an editor reads WebQSP as an abbreviation,
+  the dataset's full name is WebQuestionsSP.
+- [x] **12. Title page.** Add the postcode to the affiliation. Give the
   corresponding author's institutional email in place of the Gmail address.
-- [ ] **13. Keywords.** Separate the keywords with semicolons, capitalise the
-  first letter of each, and end without a full stop.
-- [ ] **14. Headings.** Use sentence case for every heading and italics for
-  third-level headings. No full stop follows a heading number.
+  *Done in both documents.* The affiliation reads Dhaka-1000, and the note
+  names Md. Sakif Khan with `0421052099@grad.cse.buet.ac.bd`.
+- [x] **13. Keywords.** Separate the keywords with semicolons, capitalise the
+  first letter of each, and end without a full stop. *Done, in the PDF's
+  metadata too.*
+- [x] **14. Headings.** Use sentence case for every heading and italics for
+  third-level headings. No full stop follows a heading number. *Done for all
+  52 headings of the paper and the supplement.* Names keep their capitals, as
+  in Think-on-Graph and the Structural Verification Layer. Neither document
+  has a third-level heading, but `preamble.tex` now sets one in italics.
 
 ## Closing statements
 
-- [ ] **15. Order.** Place the closing statements after the Conclusions. They
+- [x] **15. Order.** Place the closing statements after the Conclusions. They
   run Electronic supplementary information, Author contributions,
-  Acknowledgments, Conflict of interest and Data availability, with the
-  References last. The ethical statement is optional and does not apply.
-- [ ] **16. Author contributions.** Write each name as surname and initials,
-  as in Khan MS and Sharmin S. Keep the journal's set wording.
-- [ ] **17. Acknowledgments.** Use the journal's sentence for unfunded work
+  Acknowledgments, Ethical statement, Conflict of interest and Data
+  availability, with the References last. The template marks the ethical
+  statement optional, but its text says a manuscript without one is
+  returned, and it holds the disclosure of AI use. *Done.* The statements are
+  Sections 6 to 11 and the References Section 12, numbered as the template
+  lists them. The ethical statement says the data are published public
+  datasets, so no approval was needed. The template also asks for the
+  supplementary paragraph just before the References. Its list of twelve
+  sections puts it at 6, and the paper follows the list.
+- [x] **16. Author contributions.** Write each name as surname and initials,
+  as in Khan MS and Sharmin S. Keep the journal's set wording. *Done.*
+- [x] **17. Acknowledgments.** Use the journal's sentence for unfunded work
   as it stands. It reads "This research did not receive any specific grant
   from funding agencies in the public, commercial, or not-for-profit
-  sectors."
-- [ ] **18. AI statement.** Write the disclosure in the journal's template
+  sectors." *Done.* The disclosure of AI use moved to the ethical statement.
+- [x] **18. AI statement.** Write the disclosure in the journal's template
   wording once item 3 is settled. It names the tool, its version or date of
   use and the purpose, and it says that the authors take responsibility for
-  the content.
+  the content. *Done on 6 November 2026, before item 3, at the first
+  author's word.* It names Anthropic's Claude, July to November 2026, for
+  drafting and revising the prose, helping to write the analysis scripts,
+  and drawing the figures. The dates span the repository's history, from its
+  first commit on 7 July 2026. Revise the statement if item 3 settles
+  otherwise. The journal's extra rules for AI-assisted figures are written
+  for image tools. The figures are drawn in TikZ from code, so the statement
+  adds no figure block. Raise that with the supervisor too.
 - [ ] **19. Data availability.** Archive the code and the run records in a
   repository that issues a DOI, such as Zenodo, and cite that. The journal
-  does not accept data kept only on the authors' own pages.
-- [ ] **20. Supplementary file.** Add a short paragraph headed Electronic
+  does not accept data kept only on the authors' own pages. The statement
+  now uses the template's wording for data derived from public resources,
+  with the GitHub link. It still needs the DOI. Zenodo can reserve a DOI for
+  a draft deposit before it is published.
+- [x] **20. Supplementary file.** Add a short paragraph headed Electronic
   supplementary information that names the supplementary PDF. Upload that
-  PDF as a separate file. The supplement now exists as
-  `supplement_0421052099.pdf`. The paragraph is still to write, and its words
-  count towards item 4.
+  PDF as a separate file. *Done.* Section 6 names
+  `supplement_0421052099.pdf` and lists what it holds. With it and the other
+  statements, the main text prints at 6,480 words.
 
 ## References
 

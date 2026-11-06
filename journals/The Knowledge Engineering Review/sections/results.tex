@@ -6,7 +6,7 @@
 % tables/tab_failure_histogram.tex, which scripts/build_figures.py generates.
 \section{Results}\label{sec:results}
 
-\subsection{Main Results}\label{sec:main}
+\subsection{Main results}\label{sec:main}
 
 On WebQSP, AGR answers $302$ of $400$ questions correctly, a Hits@1 of $0.755$
 against a ceiling of $97.0\%$ (\Cref{tab:main}). That is $9.5$ points above
@@ -43,16 +43,14 @@ AGR & $\mathbf{0.755}$ [$0.713$, $0.797$] & $\mathbf{0.642}$ & $\mathbf{0.697}$ 
 
 On CWQ, AGR answers $209$ of $400$, a Hits@1 of $0.522$ against a ceiling of
 $99.2\%$. That is $8.7$ points above Think-on-Graph and $21.5$ above the floor.
-Both static baselines now fall below the parametric control. Vector-RAG drops
-from $0.568$ to $0.203$ and GraphRAG from $0.340$ to $0.205$, while no-retrieval
-falls only from $0.453$ to $0.307$. The two agentic systems commit at nearly the
-same rate, on $308$ and $310$ questions. From those commitments AGR is right
-$209$ times and wrong $99$, against $174$ and $136$ for Think-on-Graph. All
-eight paired comparisons reject (\Sref{tab:s-mcnemar}). That includes the two
-against Think-on-Graph, where AGR alone solves $76$ and $86$ questions against
-$38$ and $51$ the other way.
+Both static baselines now fall below the parametric control. The two agentic
+systems commit at nearly the same rate, on $308$ and $310$ questions. From those
+commitments AGR is right $209$ times and wrong $99$, against $174$ and $136$ for
+Think-on-Graph. All eight paired comparisons reject (\Sref{tab:s-mcnemar}). That
+includes the two against Think-on-Graph, where AGR alone solves $76$ and $86$
+questions against $38$ and $51$ the other way.
 
-\subsection{Where the Margin over Think-on-Graph Comes From}\label{sec:margin}
+\subsection{Where the margin over Think-on-Graph comes from}\label{sec:margin}
 
 The shared call cap binds on Think-on-Graph far more often than on AGR, because
 beam search costs width times depth. On the questions the cap lets it finish,
@@ -66,7 +64,7 @@ search cannot afford to finish under a budget a deployed system would impose,
 and guided search can. Against the published figures of RoG, which is trained on
 these benchmarks, AGR is behind on all four (\Sref{tab:s-rog}).
 
-\subsection{Accuracy by Hop Count}\label{sec:hops}
+\subsection{Accuracy by hop count}\label{sec:hops}
 
 \Cref{fig:hops} answers RQ1 with a shape rather than a difference of means, and
 \Sref{tab:s-strata} gives every cell. On CWQ, AGR's accuracy rises with hop
@@ -245,7 +243,7 @@ largest of them at $p = 0.0035$. The other three conditions show no detectable
 effect at $n \approx 200$, which is not the same as no effect
 (\Sref{sec:s-ablations}).
 
-\subsection{Failure Analysis}\label{sec:failures}
+\subsection{Failure analysis}\label{sec:failures}
 
 Every question the full system did not answer correctly was read and labelled by
 hand, after the confirmed benchmark defects were removed. That gives $256$

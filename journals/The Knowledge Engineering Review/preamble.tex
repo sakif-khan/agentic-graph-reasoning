@@ -44,14 +44,20 @@
 \makeatletter
 
 % Section heads as in the survey. 12 pt bold, then 11 pt bold, numbered
-% "1 Introduction" and "1.1 Title". A head that runs to two lines is set
-% ragged right, so its first line is not stretched.
+% "1 Introduction" and "1.1 Title" with no full stop after the number, and in
+% sentence case, as the journal asks. A head that runs to two lines is set
+% ragged right, so its first line is not stretched. The journal sets
+% third-level heads in italics, so a \subsubsection is 10 pt italic. Neither
+% document has one.
 \renewcommand\section{\@startsection{section}{1}{\z@}%
   {-12pt \@plus -3pt \@minus -2pt}{5pt \@plus 1pt}%
   {\normalfont\large\bfseries\raggedright}}
 \renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
   {-9pt \@plus -2pt \@minus -1pt}{4pt \@plus 1pt}%
   {\normalfont\fontsize{11}{13}\selectfont\bfseries\raggedright}}
+\renewcommand\subsubsection{\@startsection{subsubsection}{3}{\z@}%
+  {-9pt \@plus -2pt \@minus -1pt}{4pt \@plus 1pt}%
+  {\normalfont\normalsize\itshape\raggedright}}
 
 % Footnotes are 9 pt, as in both model papers. The patch must come before
 % hyperref, which wraps \@footnotetext.
@@ -60,10 +66,13 @@
 
 % The title block. The title sits between two 1 pt rules, as in KBQA-o1. The
 % author names are 12 pt bold and the affiliation 12 pt roman, as in the
-% survey. The notes go at the foot of the first column without a number.
+% survey. The notes go at the foot of the first column without a number. They
+% are set ragged right, since an email address cannot break and would stretch
+% the line before it.
 \newcommand\affiliation[1]{\gdef\agr@affiliation{#1}}
 \newcommand\agr@titlenotes{}
-\newcommand\titlenote[1]{\g@addto@macro\agr@titlenotes{\footnotetext{#1}}}
+\newcommand\titlenote[1]{%
+  \g@addto@macro\agr@titlenotes{\footnotetext{\raggedright #1}}}
 \renewcommand\maketitle{%
   \twocolumn[{%
     \centering
@@ -95,10 +104,13 @@
     \itemindent \z@ \parsep \z@ \topsep \z@ \partopsep \z@}%
   \item\relax}%
   {\endlist}
+% The keywords sit under the abstract with the same indents. They are set
+% ragged right, so that the list, which breaks only at its spaces, does not
+% stretch a line.
 \newcommand\keywords[1]{%
   \begin{list}{}{\leftmargin 20pt \rightmargin 20pt \itemindent \z@
     \parsep \z@ \topsep 6pt \partopsep \z@}%
-  \item\relax\textbf{Keywords:} #1%
+  \item\relax\raggedright\textbf{Keywords:} #1%
   \end{list}\vskip 6pt}
 
 % Reference entries are separated by a small gap rather than the list default.

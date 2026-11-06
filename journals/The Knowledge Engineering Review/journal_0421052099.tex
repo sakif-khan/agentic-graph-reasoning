@@ -40,21 +40,21 @@
   pdftitle={Knowledge Graph Navigation and Structural Claim Verification for
     Multi-Hop Question Answering},
   pdfauthor={Md. Sakif Khan, Sadia Sharmin},
-  pdfkeywords={Knowledge graphs, question answering, large language models,
-    retrieval-augmented generation, hallucination, claim verification, agents}}
+  pdfkeywords={Knowledge graphs; Question answering; Large language models;
+    Retrieval-augmented generation; Hallucination; Claim verification; Agents}}
 
 % The PDF's dates and ID. pdfTeX takes /CreationDate and /ModDate from the
 % clock, and seeds the trailer /ID with that date and the output file's name.
 % So no two builds would match byte for byte. These lines pin all three to
 % the values of the build kept in this folder, made on 6 November 2026 at
-% 14:08:34, UTC+6. Any build of these sources then reproduces that file
+% 19:47:13, UTC+6. Any build of these sources then reproduces that file
 % exactly, and so does Overleaf's, which names its output output.pdf. The
 % dates are added at the end of the run so that they follow hyperref's
 % entries, where pdfTeX writes its own. ^^J is the line feed between them.
 \ifdefined\pdftrailerid
-  \pdftrailerid{D:20261106140834+06'00'journal_0421052099.pdf}
-  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106140834+06'00')^^J%
-    /ModDate (D:20261106140834+06'00')}}
+  \pdftrailerid{D:20261106194713+06'00'journal_0421052099.pdf}
+  \AtEndDocument{\pdfinfo{^^J/CreationDate (D:20261106194713+06'00')^^J%
+    /ModDate (D:20261106194713+06'00')}}
 \fi
 
 \title{Knowledge Graph Navigation and Structural Claim Verification\\
@@ -63,9 +63,10 @@ for Multi-Hop Question Answering}
 \author{Md.~Sakif~Khan$^{\dagger}$, Sadia~Sharmin}
 
 \affiliation{Department of Computer Science and Engineering\\
-Bangladesh University of Engineering and Technology, Dhaka, Bangladesh}
+Bangladesh University of Engineering and Technology, Dhaka-1000, Bangladesh}
 
-\titlenote{$^{\dagger}$Corresponding author (sakifkhanopu@gmail.com).}
+\titlenote{$^{\dagger}$Corresponding author, Md.~Sakif Khan
+(0421052099@grad.cse.buet.ac.bd).}
 \titlenote{This paper is based on the first author's M.Sc.\ Engg.\ thesis.}
 
 \begin{document}
@@ -81,22 +82,22 @@ grounds answers in retrieved text, but retrieves once, before reasoning starts.
 Systems that navigate a knowledge graph do better by interleaving retrieval
 with reasoning. Even they send out whatever their final generation call
 produces, and nothing checks the answer's claims before it reaches the user.
-We propose Agentic Graph Reasoning (AGR), a knowledge-graph question-answering
-framework whose agent plans sub-objectives and walks the graph through a
-deterministic tool API. Before the answer is emitted, a Structural Verification
+We propose Agentic Graph Reasoning, a knowledge-graph question-answering
+framework whose agent plans sub-objectives and walks the graph through
+deterministic tools. Before the answer is emitted, a Structural Verification
 Layer splits the draft into atomic claims and checks each one against the
-triples the agent traversed. We evaluate AGR on $400$ certified questions from
-each of WebQSP and ComplexWebQuestions, against four baselines sharing one
-frozen backbone and one call budget. AGR reaches a Hits@1 of $0.755$ on WebQSP
-and $0.522$ on ComplexWebQuestions, beating every baseline at half the agentic
-baseline's calls. The verification layer does not change how often AGR is right.
-It makes answers auditable. A hand reading of all $256$ remaining failures names
-the \emph{echo attractor}, a grounded entity next to the answer that several
-systems fall into together.
+triples the agent traversed. We evaluate the framework on $400$ certified
+questions from each of WebQSP and ComplexWebQuestions, against four baselines
+sharing one frozen backbone and one call budget. It reaches an accuracy of
+$0.755$ on WebQSP and $0.522$ on ComplexWebQuestions, beating every baseline at
+half the agentic baseline's calls. The verification layer does not change how
+often the framework is right. It makes answers auditable. A hand reading of all
+$256$ remaining failures names the \emph{echo attractor}, a grounded entity
+next to the answer that several systems fall into together.
 \end{abstract}
 
-\keywords{Knowledge graphs, question answering, large language models,
-retrieval-augmented generation, hallucination, claim verification, agents.}
+\keywords{Knowledge graphs; Question answering; Large language models;
+Retrieval-augmented generation; Hallucination; Claim verification; Agents}
 
 \input{sections/introduction}
 \input{sections/methods}
@@ -104,37 +105,61 @@ retrieval-augmented generation, hallucination, claim verification, agents.}
 \input{sections/discussion}
 \input{sections/conclusions}
 
-% The four statements The Knowledge Engineering Review requires, in the order
-% and the wording of its template (Template-Ker.docx).
-\section*{Author Contributions}
+% The closing statements are sections 6 to 12 of the twelve that the journal's
+% template lists (templates/MAP_Manuscript_Submission_Template.docx), in its
+% order and numbered like the rest. Their set wording is the template's. The
+% template puts the disclosure of AI use under the ethical statement.
+\section{Electronic supplementary information}
+
+The Electronic Supplementary Information is in the separate file
+\textsf{supplement\_0421052099.pdf}. Its Sections S1 to S8 hold Tables S1 to
+S12, Figure S1, and Algorithms S1 and S2.
+
+\section{Author contributions}
 
 The authors confirm contribution to the paper as follows: Study conception and
-design: M.~S.~Khan, S.~Sharmin; data collection: M.~S.~Khan; analysis and
-interpretation of results: M.~S.~Khan, S.~Sharmin; draft manuscript
-preparation: M.~S.~Khan. All authors reviewed the results and approved the final
-version of the manuscript.
+design: Khan MS, Sharmin S; data collection: Khan MS; analysis and
+interpretation of results: Khan MS, Sharmin S; draft manuscript preparation:
+Khan MS. All authors reviewed the results and approved the final version of the
+manuscript.
 
-\section*{Data Availability}
+\section{Acknowledgments}
 
-Code, prompts, per-question run records, and the scripts that produce every
-table and figure in this paper are available at
-\url{https://github.com/sakif-khan/agentic-graph-reasoning} under the MIT
-licence. The questions and the Freebase-derived subgraphs come from the public
-Reasoning-on-Graphs distribution~\cite{luo2024reasoning}, used unmodified.
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
 
-\section*{Acknowledgments}
+\section{Ethical statement}
 
-This research received no specific grant from any funding agency in the public,
-commercial, or not-for-profit sectors. During the preparation of this manuscript
-the authors used Claude (Anthropic) to draft and revise its prose from the
-completed thesis on which it is based. The study design, the experiments, the
-analysis, and the findings are the authors' own and predate the manuscript. The
-authors reviewed and edited the content and take full responsibility for it.
+The data used in this study were provided by published public
+datasets~\cite{yih2016value,talmor2018web,luo2024reasoning}. So no ethics
+committee approval was required for this study.
 
-\section*{Conflict of Interest}
+During the preparation of this work, the authors used Anthropic's Claude
+(Version/Date: July to November 2026) for drafting and revising the prose from
+the thesis, helping to write the analysis scripts, and drawing the figures. The
+authors reviewed and edited all content produced with the assistance of this
+tool, verified its accuracy, and take full responsibility for the integrity and
+originality of the final manuscript. This work represents the authors' own
+intellectual contribution, and no AI tool is credited as an author.
+
+\section{Conflict of interest}
 
 The authors declare that they have no conflict of interest.
 
+\section{Data availability}
+
+The data that support the findings of this study are available in the
+agentic-graph-reasoning repository at
+\url{https://github.com/sakif-khan/agentic-graph-reasoning}. It holds the code,
+prompts, per-question run records, and the scripts that produce every table and
+figure, under the MIT licence. These data were derived from the questions and
+Freebase-derived subgraphs of the public Reasoning-on-Graphs
+distribution~\cite{luo2024reasoning}, used unmodified.
+
+% The References are the last of the template's twelve sections, so they are
+% numbered like the others.
+\patchcmd{\thebibliography}{\section*{\refname}}{\section{\refname}}{}%
+  {\PackageWarning{journal}{References heading patch failed}}
 \bibliographystyle{IEEEtran}
 \bibliography{references}
 
