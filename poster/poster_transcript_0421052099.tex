@@ -1,0 +1,533 @@
+% A talk script for presenting the poster at the Postgraduate Research Poster
+% Exhibition 2026, CSE BUET.
+%
+% Build:  latexmk -pdf poster_transcript_0421052099.tex
+%
+% The poster was submitted as it stands, so this script follows the printed
+% poster, not the later thesis. Where a printed sentence says more than the
+% numbers behind it, the script says what the numbers support, and the five
+% places are tagged A to E on the map. Every figure here is on the poster or in
+% results/phase4/thesis_numbers.json. The crops and the map are drawn from
+% poster_0421052099.pdf itself, so they cannot drift from it.
+%
+% The times on the stops are word counts at 130 words a minute.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper, top=1.7cm, bottom=1.9cm, left=1.9cm,
+  right=1.9cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{tgheros}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{cseGreen}{HTML}{028260}
+\definecolor{cseGreenLight}{HTML}{03AD80}
+\definecolor{tagRed}{HTML}{D55E00}
+\definecolor{cueGrey}{HTML}{5A5A5A}
+\definecolor{ink}{HTML}{1A1A1A}
+
+\hypersetup{pdftitle={Poster talk script}, pdfauthor={Md. Sakif Khan}}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\linespread{1.08}
+
+\titleformat{\section}{\Large\bfseries\color{cseGreen}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{1.1em}{0.5em}
+
+% Stage directions, set apart from what is said aloud.
+\newcommand{\cue}[1]{{\small\itshape\color{cueGrey}[#1]}}
+% The spoken text. Its own environment so that a script can count its words.
+\newenvironment{speech}{\par\linespread{1.18}\selectfont
+  \setlength{\parskip}{0.5em}}{\par}
+
+% Markers that match the map. Green circles for the route, red tags for notes.
+\newcommand{\stopmark}[1]{\tikz[baseline=(s.base)]\node[circle,
+  draw=cseGreen, line width=0.8pt, fill=white, text=cseGreen,
+  font=\footnotesize\bfseries, minimum size=1.15em, inner sep=0pt] (s) {#1};}
+\newcommand{\tagmark}[1]{\tikz[baseline=(t.base)]\node[rectangle,
+  rounded corners=1.5pt, fill=tagRed, text=white, font=\footnotesize\bfseries,
+  minimum size=1.1em, inner sep=0pt] (t) {#1};}
+
+% One block of the poster, cut from the poster PDF. The viewport is in the
+% poster's own points, origin bottom left, 2592 x 1728.
+\newcommand{\crop}[4]{\includegraphics[viewport=#1 #2 #3 #4, clip,
+  width=\linewidth]{poster_0421052099.pdf}}
+
+% A stop on the tour. #1 number, #2 block name, #3 time, #4 crop, #5 body.
+\newcommand{\tourstop}[5]{%
+  \begin{tcolorbox}[enhanced, sidebyside, sidebyside align=top seam,
+    lefthand width=4.7cm, sidebyside gap=4.5mm, segmentation hidden,
+    colback=white, colframe=cseGreen!55, boxrule=0.6pt, arc=1.5pt,
+    left=2.2mm, right=2.2mm, top=2mm, bottom=2mm,
+    colbacktitle=cseGreen, coltitle=white, fonttitle=\bfseries,
+    title={Stop #1. #2\hfill\normalfont\small #3}]
+    #4
+    \tcblower
+    #5
+  \end{tcolorbox}}
+
+% A likely question, its short answer, and the exact figures if asked.
+\newcommand{\qa}[3]{%
+  \begin{tcolorbox}[enhanced, breakable, colback=white, colframe=white,
+    boxrule=0pt, left=3mm, right=0pt, top=0pt, bottom=0pt,
+    borderline west={2pt}{0pt}{cseGreenLight}]
+    \textbf{\color{cseGreen}#1}\par
+    #2\par
+    \if\relax\detokenize{#3}\relax\else
+      {\small\color{cueGrey}If pressed. #3\par}
+    \fi
+  \end{tcolorbox}}
+
+\newlength{\pu}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE\bfseries\color{cseGreen} Presenting the poster\par}
+  \vspace{0.35em}
+  {\large A talk script for the Postgraduate Research Poster Exhibition
+  2026\par}
+  \vspace{0.25em}
+  {\normalsize Md.\ Sakif Khan (0421052099) \textbullet\ Supervisor
+  Dr.\ Sadia Sharmin \textbullet\ CSE, BUET\par}
+\end{center}
+
+\vspace{0.3em}
+This script follows the poster as it was printed. The map below shows the
+route. The green circles give the order of the tour. The red tags mark five
+places where the words to say differ from the printed ones, and the next page
+explains each. Read the script aloud a few times rather than learning it by
+heart. Visitors will interrupt, and that is a good sign.
+
+There are two versions. The one-minute version is for a visitor passing by. The
+full tour is for a judge or anyone who stops and asks for more. A list of likely
+questions and some suggestions on delivery follow the tour.
+
+% ---------------------------------------------------------------------------
+% The map. The poster is placed at full text width and the markers are put in
+% the poster's own coordinates (points from the top left), so each sits on the
+% block it names.
+\setlength{\pu}{\linewidth}\divide\pu by 2592
+\begin{center}
+\begin{tikzpicture}[x=\pu, y=-\pu,
+    route/.style={circle, draw=cseGreen, line width=1pt, fill=white,
+      text=cseGreen, font=\footnotesize\bfseries, minimum size=0.42cm,
+      inner sep=0pt},
+    note/.style={rectangle, rounded corners=1.5pt, fill=tagRed, draw=white,
+      line width=0.6pt, text=white, font=\footnotesize\bfseries,
+      minimum size=0.40cm, inner sep=0pt}]
+  \node[anchor=north west, inner sep=0] at (0,0)
+    {\includegraphics[width=\linewidth]{poster_0421052099.pdf}};
+  \draw[black!25] (0,0) rectangle (2592,1728);
+  % Route. One circle at the right end of each block's title bar.
+  \node[route] at (600, 369) {1};
+  \node[route] at (600, 863) {2};
+  \node[route] at (600,1330) {3};
+  \node[route] at (1237, 369) {4};
+  \node[route] at (1237,1215) {5};
+  \node[route] at (1874, 369) {6};
+  \node[route] at (1874, 928) {7};
+  \node[route] at (2511, 372) {8};
+  \node[route] at (2511, 982) {9};
+  % Notes, each beside the words it concerns.
+  \node[note] at (659,1181) {A};
+  \node[note] at (2405, 445) {A};
+  \node[note] at (659,1576) {B};
+  \node[note] at (1933, 604) {C};
+  \node[note] at (1933,1150) {D};
+  \node[note] at (2556,1103) {E};
+  % The frame's half line width would poke out of the text block.
+  \pgfresetboundingbox
+  \path[use as bounding box] (0,0) rectangle (2592,1728);
+\end{tikzpicture}
+\end{center}
+\vspace{-0.4em}
+{\small\color{cueGrey} The tour runs down each column in turn, from left to
+right. \stopmark{1} to \stopmark{9} are the stops. \tagmark{A} to \tagmark{E}
+are the notes on the next page.\par}
+
+\newpage
+% ===========================================================================
+\section*{Five places to say it differently}
+
+The poster cannot change now, but the words spoken beside it can. In each of
+these places the printed sentence says a little more than the numbers behind
+it, or leaves out something a visitor needs. The script below already follows
+these notes.
+
+\begin{description}[leftmargin=2.1em, labelwidth=1.4em, labelsep=0.7em,
+  itemsep=0.5em, font=\normalfont]
+\item[\tagmark{A}] \textbf{The end of the gap block, and 0 / 1,709.} The gap
+  block ends by saying that only a system which checks its own claims against
+  what it traversed can close the gap. The thesis's own numbers do not support
+  the word \emph{only}. Think-on-Graph has no verifier, and it also named no
+  entity outside the graph, 0 of 1,265 across both datasets. Both navigating
+  systems answer out of the triples they traversed, and that is what produces
+  the zero. The thesis says the same in its answer to RQ2. So the script says
+  that answering from what was traversed closes the gap, and it says that
+  Think-on-Graph reaches zero too. What AGR adds is the evidence attached to
+  each claim. Saying this first protects the headline, because a judge who
+  knows the numbers will respect it.
+\item[\tagmark{B}] \textbf{RQ3 has no answer block.} The poster asks three
+  questions, but only the first two have blocks of their own. The cost line
+  under the results table covers part of the third. Have the rest ready in a
+  few sentences. It is question 8 in the list of likely questions.
+\item[\tagmark{C}] \textbf{H@1 is not defined on the poster.} Define it the
+  first time you point at the table. Hits@1 counts a question as correct when
+  the answer names at least one correct entity. F1 also charges for the wrong
+  entities in the answer.
+\item[\tagmark{D}] \textbf{The hop chart.} The chart does not name its
+  dataset, so say that it is ComplexWebQuestions. At one hop, Think-on-Graph's
+  green line sits above AGR's blue one, 0.53 against 0.46, so say it before a
+  visitor does. And the caption's phrase that every other system decays is
+  tidier than the data. Think-on-Graph dips at two hops and partly recovers at
+  three, and the thesis avoids that phrase for this reason. The script says
+  that every other system ends lower than it started, which is exact.
+\item[\tagmark{E}] \textbf{``Unbounded beam search'' in the conclusion.}
+  Think-on-Graph ran under the same 25-call cap as AGR, so it was not
+  unbounded. What the data shows is a beam search that runs out of budget, and
+  the script says that.
+\end{description}
+
+\newpage
+% ===========================================================================
+\section*{The one-minute version}
+
+{\small\color{cueGrey} For a visitor passing by, or a judge short of time.
+About one minute.\par}
+
+\begin{speech}
+Hello, I am Sakif. This poster is about getting a language model to answer
+factual questions from a knowledge graph, and to show its evidence.
+
+\cue{Point at 22.1 per cent.} Language models sound sure even when they are
+wrong. With no retrieval, 22.1 per cent of the entities our model named do not
+exist in the graph.
+
+\cue{Point at the diagram.} My system, AGR, walks the graph under fixed
+budgets. Before it answers, it checks each claim in its draft against the facts
+it visited.
+
+\cue{Point at the bold row of the table.} It beats every baseline on both
+datasets, with about half the model calls of the strongest one.
+
+\cue{Point at the blue line.} On the harder dataset, it is the only system
+that ends higher than it started as questions need more hops.
+
+\cue{Point at 0 / 1,709.} And it never named an entity that is not in the
+graph.
+
+Would you like the longer tour?
+\end{speech}
+
+% ===========================================================================
+\section*{The full tour}
+
+{\small\color{cueGrey} Nine stops, in the order of the map. Stop 3 and the
+example in stop 5 are the first to drop when time is short. Times assume a
+calm pace of about 130 words a minute.\par}
+
+\tourstop{1}{Problem}{about 45 seconds}{\crop{37}{906}{643}{1395}}{%
+\cue{Point at the title, then at the Problem block.}
+\begin{speech}
+Hello, I am Sakif Khan. This is my M.Sc. thesis work at CSE, BUET, supervised
+by Dr.\ Sadia Sharmin.
+
+Large language models answer factual questions fluently. They sound just as
+fluent when they do not hold the fact.
+
+Retrieval-augmented generation retrieves once, before any reasoning starts.
+That fails on multi-hop questions, such as ``Who directed the film that won
+Best Picture in 1998?'' You need the film before you can look up its director.
+
+Systems that navigate a knowledge graph do better. But nothing checks what
+their answer claims before the user sees it.
+\end{speech}}
+
+\tourstop{2}{The gap, measured}{about 30 seconds}{\crop{37}{440}{643}{904}}{%
+\cue{Point at 22.1 per cent, then at the last sentence. Note \tagmark{A}.}
+\begin{speech}
+How big is the problem? With no retrieval at all, the same model named 1,001
+entities in its answers. Of those, 221, or 22.1 per cent, do not exist
+anywhere in the graph, and it stated them without a hedge.
+
+Retrieval brings this down without closing the gap. Answering only from what
+was traversed is what closes it.
+\end{speech}}
+
+\tourstop{3}{Research questions}{about 20 seconds, can skip}%
+{\crop{20}{96}{643}{437}}{%
+\cue{Point at RQ1, RQ2 and RQ3 in turn. Note \tagmark{B}.}
+\begin{speech}
+That led to three questions. Does navigating the graph as an agent improve
+multi-hop accuracy, and does the advantage grow with the number of hops? What
+does checking the answer before it goes out add, beyond navigation? And which
+components earn their cost, in accuracy and in tokens?
+\end{speech}}
+
+\tourstop{4}{Method: AGR}{about 60 seconds}{\crop{675}{551}{1280}{1395}}{%
+\cue{Point at the diagram, from the Planner downwards.}
+\begin{speech}
+My system is AGR, for Agentic Graph Reasoning. It is an explicit state machine
+with six stages, not a prompt that loops until the model decides to stop.
+
+The planner splits the question into ordered sub-objectives. For the film
+question, that is first the film, then its director.
+
+\cue{Trace the dashed box.} The explorer and the evaluator form the search
+loop. The explorer keeps the three best edges, scored by embedding similarity
+blended with the model's judgement. The evaluator decides whether to continue,
+to backtrack, or to answer. When a path dies, the backtracker returns to an
+earlier point.
+
+\cue{Point at the Verifier.} Every path to the answer passes through the
+verifier.
+
+The model is consulted only at decision points. Every loop passes a router
+with a counter that only goes up. So a run always ends within its budget,
+whatever the model does.
+\end{speech}}
+
+\tourstop{5}{Contribution: Structural Verification}{about 30 seconds, 65 with
+the example}{\crop{675}{103}{1280}{548}}{%
+\cue{Point at the block, then at the Verifier box in the diagram.}
+\begin{speech}
+This is the contribution. Before the answer goes out, the draft is split into
+atomic claims. Each claim is checked against the triples the agent actually
+traversed, not against what the model believes.
+
+Grounded claims come back paired with the triples that support them. Claims
+that cannot be grounded are explored again, and then withdrawn. So the system
+hedges rather than asserts when the graph does not support it.
+
+\cue{If there is time.} One question in the thesis asks which university,
+founded in 1701, the actor James Franco attended. The draft says that Franco
+attended Yale, which was founded in 1701. That is two claims. The attendance
+claim is backed by four triples the agent traversed, so it stays, with them as
+its evidence. The graph holds almost no dates, so the founding claim cannot be
+grounded. The final answer names Yale and hedges the date.
+\end{speech}}
+
+\tourstop{6}{Results}{about 60 seconds}{\crop{1312}{842}{1917}{1395}}{%
+\cue{Point at the first line, then at the table header, then at the bold row.
+Note \tagmark{C}.}
+\begin{speech}
+For a fair test, all five systems share one frozen model, one call budget and
+one graph, of 2.59 million entities and 8.31 million triples. So any
+difference is the architecture, not the model. Each dataset, WebQSP and the
+harder ComplexWebQuestions, or CWQ, has 400 certified test questions.
+
+H@1 is Hits at one. It counts a question as correct when the answer names at
+least one correct entity. F1 also charges for wrong entities.
+
+AGR leads every baseline on both datasets, on both measures. It reaches 0.755
+on WebQSP and 0.522 on CWQ, against 0.660 and 0.435 for Think-on-Graph, the
+strongest baseline. And it needs about half the model calls, 6.2 and 8.9 per
+question against 12.8 and 18.2. That is the cost side of my third question.
+\end{speech}}
+
+\tourstop{7}{RQ1: the advantage grows with hops}{about 40 seconds}%
+{\crop{1312}{196}{1917}{841}}{%
+\cue{Point at the hop labels, then along the blue line, then at the green
+line at one hop. Note \tagmark{D}.}
+\begin{speech}
+This chart answers the first question. It is CWQ, split by how many hops a
+question needs.
+
+Every other system ends lower than it started. AGR rises, from 0.46 at one hop
+to 0.57 at three or more. It is the only system that ends above where it
+started.
+
+At one hop, Think-on-Graph is ahead. AGR's planner sometimes splits questions
+that need no splitting, and the one-hop group is full of those. The advantage
+appears as the questions get deeper, which is what the first question asked.
+\end{speech}}
+
+\tourstop{8}{Key findings}{about 65 seconds}{\crop{1949}{785}{2554}{1395}}{%
+\cue{Point at 0 / 1,709, then at 29 / 44 per cent, then at the two paragraphs
+below. Note \tagmark{A}.}
+\begin{speech}
+Two numbers to take away. Across both datasets AGR named 1,709 entities, and
+not one is missing from the graph. Think-on-Graph also reaches zero, because it
+too answers from what it traversed. The difference is that AGR's answers come
+with their evidence.
+
+Second, Think-on-Graph runs out of its call budget on 29 per cent of WebQSP
+questions and 44 per cent of CWQ. AGR's call budget never runs out.
+
+An honest caveat. On the questions Think-on-Graph does finish, it is ahead.
+AGR's whole margin comes from the ones it cannot afford to finish. That is the
+finding, not a footnote. A guided search finishes within a realistic budget
+where beam search does not.
+
+And the second question. Verification does not raise accuracy. It turns
+silent errors into explicit hedges and attaches the evidence. Its contribution
+is auditability.
+\end{speech}}
+
+\tourstop{9}{Conclusion}{about 25 seconds}{\crop{1949}{284}{2554}{782}}{%
+\cue{Point at the four points in turn. Note \tagmark{E}.}
+\begin{speech}
+To sum up. Retrieving and reasoning in turns, under explicit budgets, beats
+both one-shot retrieval and a beam search that runs out of budget. The answers
+arrive with their evidence. It is all training-free, with one frozen model.
+And every number here is regenerated from committed run records.
+
+Thank you. I am happy to take questions.
+\end{speech}}
+
+\newpage
+% ===========================================================================
+\section*{Questions you may be asked}
+
+{\small\color{cueGrey} Short answers, roughly in the order of the poster. The
+grey line under an answer holds the exact figures from the thesis, in case a
+judge asks for them.\par}
+
+\qa{1. What is a knowledge graph?}{A store of facts written as triples, a
+subject, a relation and an object. Titanic, directed by, James Cameron is one.
+Mine is built from Freebase, through the public Reasoning-on-Graphs subgraphs
+for WebQSP and CWQ.}{}
+
+\qa{2. What are WebQSP and CWQ?}{Two public question-answering benchmarks over
+Freebase. WebQSP questions mostly need one or two hops. ComplexWebQuestions
+builds harder questions from them, with compositions, conjunctions,
+comparisons and superlatives, so more of its questions need several hops.}{In
+the 400-question WebQSP sample, 256 questions need one hop, 128 need two, 4
+need three or more and 12 are unreachable. In CWQ the groups are 137, 211, 49
+and 3.}
+
+\qa{3. Which language model did you use?}{gpt-5.4-mini, at temperature zero,
+the same frozen version for all five systems. Holding the model fixed is what
+lets the differences be read as architecture.}{The version is
+gpt-5.4-mini-2026-03-17. Edge similarity uses the all-MiniLM-L6-v2 sentence
+embedding of each relation name.}
+
+\qa{4. Why not fine-tune a model?}{The question was about architecture, so the
+model was held fixed. Nothing in AGR is trained. It needs only calls to a
+hosted model and the graph.}{}
+
+\qa{5. How is AGR different from Think-on-Graph?}{Think-on-Graph runs a beam
+search in which the model prunes at every step, until it answers or the budget
+stops it. AGR plans sub-objectives first, ranks edges with embeddings and the
+model together, backtracks from dead ends, and checks its claims before
+answering. Its budgets are enforced in code, by routers, so the model cannot
+overrun them.}{}
+
+\qa{6. Is AGR cheaper?}{In model calls, yes. It uses about half of
+Think-on-Graph's. In tokens, no. Each call carries a richer prompt, with the
+plan, the scored candidates and the facts so far, so AGR spends more tokens per
+question. Against one-shot retrieval it costs about ten times as much. That is
+the price of the accuracy.}{Tokens per question are 4,511 against 3,615 on
+WebQSP and 6,818 against 5,572 on CWQ. A question takes 11.2 seconds on WebQSP
+and 17.2 on CWQ, against one or two for one-shot retrieval.}
+
+\qa{7. Why is Think-on-Graph ahead on the questions it finishes?}{When the
+budget lets it finish, its search works well. Its problem is cost. It runs out
+of calls on 29 and 44 per cent of the questions, and on those it mostly fails,
+while AGR still answers many of them. So the claim is not that AGR searches
+better in every case. It is that a guided search finishes within a realistic
+budget where beam search does not.}{On the questions it finishes,
+Think-on-Graph scores 0.852 against AGR's 0.788 on WebQSP (283 questions) and
+0.629 against 0.607 on CWQ (224). On the questions it runs out on, it scores
+0.197 against 0.675 (117) and 0.188 against 0.415 (176).}
+
+\qa{8. What is the answer to RQ3?}{The thesis removes one component at a time,
+on about 200 questions per dataset. Only the planner makes a measurable
+difference, and its effect depends on the dataset. Removing it helps on
+WebQSP, where most questions are one hop, and it hurts on the deeper CWQ,
+although that drop is not significant. Backtracking, verification and the
+model's share of the edge score show no detectable effect at this sample size.
+On cost, AGR uses half the calls of Think-on-Graph and never runs out of its
+call budget.}{Without the planner, WebQSP F1 rises by 0.083 (p = 0.006) with 31
+per cent fewer tokens, and CWQ F1 falls by 0.047 (p = 0.088).}
+
+\qa{9. If verification does not raise accuracy, why have it?}{Because a user
+needs more than a score. Each answer comes with the triples that support it, so
+a person can check it. And when the graph cannot support a claim, the system
+says so instead of asserting it. Hits@1 cannot see this, since one correct
+entity is enough to score. As the thesis puts it, verification does not change
+how often the system is right. It changes how often the system is right for a
+reason it can show.}{}
+
+\qa{10. Isn't zero ungrounded entities true by construction?}{Largely, yes, and
+it is better to say so. Any system that copies its answer entities out of
+triples it traversed gets zero, and Think-on-Graph does too. The number matters
+as a contrast with the 22.1 per cent from memory. What the verifier adds is the
+evidence for each claim.}{Think-on-Graph named 1,265 entities with none
+ungrounded. Vector-RAG left 3.4 per cent ungrounded and static GraphRAG 0.8 per
+cent.}
+
+\qa{11. How is a claim checked?}{Each claim relates two entities.
+First, the verifier looks for a triple the agent traversed that joins them. If
+there is one, the claim is accepted and that triple becomes its evidence. If
+not, it asks the full graph whether the two are linked, directly or through one
+intermediate node. Whatever is left goes to one model call that judges each
+claim against the facts collected. One limitation is that the two graph checks
+look at the link, not the relation, so a wrong relation between the right two
+entities can pass. The thesis names this as the layer's main risk.}{}
+
+\qa{12. What happens when the graph does not have the fact?}{The claim cannot
+be grounded. If budget remains, the verifier sends the agent back to explore.
+If that fails too, the claim is withdrawn or hedged, and the answer says what
+it could not confirm. The James Franco question is an example, since the graph
+holds almost no dates.}{}
+
+\qa{13. What does ``certified'' mean?}{Before any system ran, the environment
+and the test samples were checked. No test question overlaps the development
+set. Each question's hop count was measured in this graph. And the share of
+questions whose answer can be reached at all is known, so no score can exceed
+it.}{An answer is reachable within four hops for 97.0 per cent of the WebQSP
+sample and 99.2 per cent of the CWQ sample.}
+
+\qa{14. Why does AGR get better with more hops?}{The thesis reads the rising
+line as the mark of a system that actually walks the chain, one sub-objective
+at a time. The other side is the one-hop group, where splitting simple
+questions costs AGR some accuracy.}{}
+
+\qa{15. Would it work on other graphs or domains?}{I have only tested it on
+Freebase, through these two benchmarks. Another graph would need its own
+environment and its own reachability check, and I would not claim results there
+without running them.}{}
+
+\qa{16. What would you do next?}{Three things. A claim check that also
+compares the relation, not only the link. Using the planner only when a
+question needs splitting, which is what the RQ3 result points to. And logging
+how each accepted claim was accepted, so that wrongful acceptances can be
+counted.}{}
+
+% ===========================================================================
+\section*{Suggestions on delivery}
+
+\begin{itemize}[leftmargin=1.2em, itemsep=0.35em]
+\item Stand beside the poster, not in front of it, and face the visitor. Point
+  with an open hand at the block you are naming.
+\item Open with a question, such as what the visitor works on. A general
+  visitor gets the one-minute version. A judge or a specialist gets the full
+  tour.
+\item The judges score originality, clarity, visual presentation and impact.
+  Name the originality and the impact even in the short version. The
+  originality is checking each claim against the traversed triples before
+  answering. The impact is answers that arrive with their evidence, with no
+  training.
+\item Read numbers slowly. For a visitor who is not technical, round them in
+  speech, so that 0.755 becomes about three in four.
+\item Keep the thesis PDF on your phone. The ablations and the token costs are
+  not on the poster, and a judge may want to see them.
+\item If you want visitors to find the code, print a small card with a QR code
+  for the Zenodo record, doi.org/10.5281/zenodo.24015660. The poster itself has
+  no link.
+\item If you do not know an answer, say so, and say what the thesis did
+  measure. The poster's honest caveat has already set that tone.
+\item Rehearse with a timer. The full tour runs about seven minutes, or about
+  six without stop 3 and the example.
+\end{itemize}
+
+\end{document}
