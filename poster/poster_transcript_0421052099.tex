@@ -23,6 +23,8 @@
 \usepackage{tikz}
 \usepackage[most]{tcolorbox}
 \usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{booktabs}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
 
@@ -103,8 +105,9 @@
 This script follows the poster as it was printed. The map below shows the
 route. The green circles give the order of the tour. The red tags mark five
 places where the words to say differ from the printed ones, and the next page
-explains each. Read the script aloud a few times rather than learning it by
-heart. Visitors will interrupt, and that is a good sign.
+explains each. The next page also shows where the poster answers each research
+question. Read the script aloud a few times rather than learning it by heart.
+Visitors will interrupt, and that is a good sign.
 
 There are two versions. The one-minute version is for a visitor passing by. The
 full tour is for a judge or anyone who stops and asks for more. A list of likely
@@ -155,6 +158,42 @@ are the notes on the next page.\par}
 
 \newpage
 % ===========================================================================
+\section*{Where each research question is answered}
+
+Only RQ1 has a block named after it. RQ2 is answered in one paragraph, and RQ3
+only on cost. When a judge asks where a question is answered, point at the
+place in this table. The stop numbers match the map.
+
+{\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X
+  >{\raggedright\arraybackslash}X@{}}
+\toprule
+& \textbf{Where on the poster} & \textbf{What it answers} \\
+\midrule
+\textbf{\color{cseGreen}RQ1} & The RQ1 block in column 3 (stop 7), the only
+block named after its question. The results table above it (stop 6) gives the
+overall accuracy. & AGR leads every baseline on both datasets. On CWQ it alone
+ends above where it started as the hops increase. \\
+\addlinespace
+\textbf{\color{cseGreen}RQ2} & The last paragraph of Key findings in column 4
+(stop 8), which begins ``Verification does not raise accuracy''. The
+Contribution block (stop 5) shows how verification works, and the second point
+of the Conclusion (stop 9) repeats the answer. & Verification adds
+auditability, not accuracy. Each answer comes with its evidence, and claims the
+graph cannot support become hedges. The 0 / 1,709 figure beside it comes from
+navigation, not from verification (note A). \\
+\addlinespace
+\textbf{\color{cseGreen}RQ3} & Only the cost side, and only for the whole
+system. The line under the results table (stop 6) gives half the calls of
+Think-on-Graph. The 29 / 44 per cent figure in Key findings (stop 8) shows that
+AGR's call budget never binds. The component answer and the token costs are
+not on the poster. & Only the planner makes a measurable difference, and its
+effect depends on the dataset. The tour says this aloud at the end of stop 8,
+and question 8 holds the figures. \\
+\bottomrule
+\end{tabularx}\par}
+
+% ===========================================================================
 \section*{Five places to say it differently}
 
 The poster cannot change now, but the words spoken beside it can. In each of
@@ -165,20 +204,18 @@ these notes.
 \begin{description}[leftmargin=2.1em, labelwidth=1.4em, labelsep=0.7em,
   itemsep=0.5em, font=\normalfont]
 \item[\tagmark{A}] \textbf{The end of the gap block, and 0 / 1,709.} The gap
-  block ends by saying that only a system which checks its own claims against
-  what it traversed can close the gap. The thesis's own numbers do not support
-  the word \emph{only}. Think-on-Graph has no verifier, and it also named no
-  entity outside the graph, 0 of 1,265 across both datasets. Both navigating
-  systems answer out of the triples they traversed, and that is what produces
-  the zero. The thesis says the same in its answer to RQ2. So the script says
-  that answering from what was traversed closes the gap, and it says that
+  block says that only a system which checks its own claims against what it
+  traversed can close the gap. The word \emph{only} is too strong.
+  Think-on-Graph has no verifier, yet it also named no entity outside the
+  graph, 0 of 1,265 across both datasets. Both navigating systems answer out of
+  the triples they traversed, and the thesis's answer to RQ2 credits the zero
+  to that. So the script credits answering from the graph and says that
   Think-on-Graph reaches zero too. What AGR adds is the evidence attached to
-  each claim. Saying this first protects the headline, because a judge who
-  knows the numbers will respect it.
-\item[\tagmark{B}] \textbf{RQ3 has no answer block.} The poster asks three
-  questions, but only the first two have blocks of their own. The cost line
-  under the results table covers part of the third. Have the rest ready in a
-  few sentences. It is question 8 in the list of likely questions.
+  each claim.
+\item[\tagmark{B}] \textbf{RQ2 and RQ3 have no blocks of their own.} The
+  table above shows where the poster answers each question. The component
+  answer to RQ3 is not on the poster at all, so the tour says it aloud at the
+  end of stop 8. Question 8 in the list of likely questions holds its figures.
 \item[\tagmark{C}] \textbf{H@1 is not defined on the poster.} Define it the
   first time you point at the table. Hits@1 counts a question as correct when
   the answer names at least one correct entity. F1 also charges for the wrong
@@ -297,7 +334,9 @@ whatever the model does.
 
 \tourstop{5}{Contribution: Structural Verification}{about 30 seconds, 65 with
 the example}{\crop{675}{103}{1280}{548}}{%
-\cue{Point at the block, then at the Verifier box in the diagram.}
+\cue{Point at the block, then at the Verifier box in the diagram. This block
+shows how verification works. Its measured effect, the answer to RQ2, comes at
+stop 8.}
 \begin{speech}
 This is the contribution. Before the answer goes out, the draft is split into
 atomic claims. Each claim is checked against the triples the agent actually
@@ -317,7 +356,8 @@ grounded. The final answer names Yale and hedges the date.
 
 \tourstop{6}{Results}{about 60 seconds}{\crop{1312}{842}{1917}{1395}}{%
 \cue{Point at the first line, then at the table header, then at the bold row.
-Note \tagmark{C}.}
+End on the line under the table, which is the cost side of RQ3. Note
+\tagmark{C}.}
 \begin{speech}
 For a fair test, all five systems share one frozen model, one call budget and
 one graph, of 2.59 million entities and 8.31 million triples. So any
@@ -335,8 +375,8 @@ question against 12.8 and 18.2. That is the cost side of my third question.
 
 \tourstop{7}{RQ1: the advantage grows with hops}{about 40 seconds}%
 {\crop{1312}{196}{1917}{841}}{%
-\cue{Point at the hop labels, then along the blue line, then at the green
-line at one hop. Note \tagmark{D}.}
+\cue{This block answers RQ1. Point at the hop labels, then along the blue
+line, then at the green line at one hop. Note \tagmark{D}.}
 \begin{speech}
 This chart answers the first question. It is CWQ, split by how many hops a
 question needs.
@@ -350,7 +390,7 @@ that need no splitting, and the one-hop group is full of those. The advantage
 appears as the questions get deeper, which is what the first question asked.
 \end{speech}}
 
-\tourstop{8}{Key findings}{about 65 seconds}{\crop{1949}{785}{2554}{1395}}{%
+\tourstop{8}{Key findings}{about 100 seconds}{\crop{1949}{785}{2554}{1395}}{%
 \cue{Point at 0 / 1,709, then at 29 / 44 per cent, then at the two paragraphs
 below. Note \tagmark{A}.}
 \begin{speech}
@@ -367,13 +407,24 @@ AGR's whole margin comes from the ones it cannot afford to finish. That is the
 finding, not a footnote. A guided search finishes within a realistic budget
 where beam search does not.
 
-And the second question. Verification does not raise accuracy. It turns
-silent errors into explicit hedges and attaches the evidence. Its contribution
-is auditability.
+\cue{Point at ``Verification does not raise accuracy''. This paragraph is the
+answer to RQ2.} And the second question. Verification does not raise accuracy.
+It turns silent errors into explicit hedges and attaches the evidence. Its
+contribution is auditability.
+
+\cue{No block answers RQ3. Point back at the line under the results table,
+then at 29 / 44 per cent.} And the third question, which has no block of its
+own. You have seen its cost side. When I remove one component at a time, only
+the planner makes a measurable difference. Most WebQSP questions need no
+splitting, so removing the planner improves WebQSP and saves 31 per cent of
+the tokens there. On CWQ, removing it lowers accuracy, though the drop is not
+significant. Backtracking, verification and the model's share of the edge
+score show no detectable effect at this sample size.
 \end{speech}}
 
 \tourstop{9}{Conclusion}{about 25 seconds}{\crop{1949}{284}{2554}{782}}{%
-\cue{Point at the four points in turn. Note \tagmark{E}.}
+\cue{Point at the four points in turn. The second point repeats the answer
+to RQ2. Note \tagmark{E}.}
 \begin{speech}
 To sum up. Retrieving and reasoning in turns, under explicit budgets, beats
 both one-shot retrieval and a beam search that runs out of budget. The answers
@@ -383,7 +434,6 @@ And every number here is regenerated from committed run records.
 Thank you. I am happy to take questions.
 \end{speech}}
 
-\newpage
 % ===========================================================================
 \section*{Questions you may be asked}
 
@@ -526,8 +576,8 @@ counted.}{}
   no link.
 \item If you do not know an answer, say so, and say what the thesis did
   measure. The poster's honest caveat has already set that tone.
-\item Rehearse with a timer. The full tour runs about seven minutes, or about
-  six without stop 3 and the example.
+\item Rehearse with a timer. The full tour runs about seven and a half
+  minutes, or about six and a half without stop 3 and the example.
 \end{itemize}
 
 \end{document}
