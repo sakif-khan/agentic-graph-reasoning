@@ -159,47 +159,6 @@ CWQ the figures are $1.54$ against $1.40$ entities and $0.629$ against $0.520$
 precision. If AGR bought breadth without accuracy, its precision would fall as
 its entity count rose. It does not fall.
 
-\subsection{Positioning against Published RoG Results}\label{sec:rog}
-
-The environment is built from the subgraphs that RoG~\cite{luo2024reasoning}
-publishes, so the two systems invite a direct comparison. \Cref{tab:rog} gives
-it, and it does not favour this work. RoG leads on all four figures, and the
-margin is not sampling noise. AGR's $95\%$ intervals on Hits@1 are $[71.3,
-79.7]$ and $[47.5, 57.0]$, and RoG's $85.7$ and $62.6$ fall outside both.
-
-\begin{table}[!t]
-\caption{AGR against RoG's published figures, in points. RoG's row is measured
-  over the full test splits and AGR's over the certified samples. The last row
-  scores AGR's answers with RoG's released scorer.}
-\label{tab:rog}
-\centering
-\small
-\begin{tabular}{@{}lrrrr@{}}
-\toprule
-& \multicolumn{2}{c}{WebQSP} & \multicolumn{2}{c}{CWQ} \\
-\cmidrule(lr){2-3} \cmidrule(l){4-5}
-System & Hits@1 & F1 & Hits@1 & F1 \\
-\midrule
-RoG (published) & $85.7$ & $70.8$ & $62.6$ & $56.2$ \\
-AGR & $75.5$ & $64.2$ & $52.2$ & $46.9$ \\
-AGR, scored by RoG's code & $76.0$ & $64.9$ & $52.2$ & $47.2$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-Four differences bound what the comparison establishes. The first is decisive.
-RoG is trained on these benchmarks, with its backbone fine-tuned on training
-splits that hold $2{,}826$ and $27{,}639$ questions in this distribution. AGR
-performs no training of any kind. RoG also searches each question's own
-subgraph, where AGR searches the union of them all. The backbones differ. And
-RoG reports over the full test splits rather than over samples of them. A fifth
-difference, the scorer, is measured and small. RoG's released scorer counts a
-gold answer found anywhere inside the predicted text. Scored with its functions,
-no figure of AGR's moves by as much as a point (\Cref{tab:rog}). So the
-comparison places AGR. A training-free system reaches $75.5$ and $52.2$ against
-a supervised system's $85.7$ and $62.6$, on the same data, with no in-domain
-examples. The contribution of this work lies outside the accuracy column.
-
 \subsection{Accuracy by Hop Count}\label{sec:hops}
 
 \begin{figure*}[!t]

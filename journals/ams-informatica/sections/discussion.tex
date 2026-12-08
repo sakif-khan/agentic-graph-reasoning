@@ -1,7 +1,9 @@
 % !TEX root = ../journal_0421052099.tex
 %
 % Condensed from the discussion and threats to validity of
-% thesis_book/chapters/evaluation.tex.
+% thesis_book/chapters/evaluation.tex. The comparison with the state of the art
+% draws on the book's positioning against RoG and on the published figures of
+% tab:related.
 \section{Discussion}\label{sec:discussion}
 
 \subsection{Findings against the Research Questions}
@@ -82,6 +84,130 @@ is narrow. Verification does not make this system more accurate. It makes the
 answers it does give attributable, at a small and measurable cost in recall. And
 it provides no protection against an answer that is grounded, connected, true,
 and not what was asked.
+
+\subsection{Comparison with the State of the Art}\label{sec:sota}
+
+\Cref{tab:related} lists the results that the closest systems publish. This
+subsection places AGR among them and asks where the distances come from. All
+figures here are in points. No published figure shares this paper's protocol,
+so the comparison can place AGR but cannot rank it.
+
+On WebQSP, AGR's Hits@1 of $75.5$ has a $95\%$ interval of $[71.3, 79.7]$
+(\Cref{tab:main}). It holds three published figures, StructGPT's $72.6$ and the
+GPT-3.5 figures of Think-on-Graph and GoG at $76.2$ and $78.7$. The other six
+lie above it, from Plan-on-Graph's $82.0$ with GPT-3.5 to its $87.3$ with GPT-4.
+On CWQ, AGR's $52.2$ has an interval of $[47.5, 57.0]$. It holds GoG's GPT-3.5
+figure of $55.7$, and Think-on-Graph's $57.1$ lies $0.1$ above it. The other six
+CWQ figures exceed AGR's by $10.4$ to $23.0$ points. The two fine-tuned systems,
+RoG and KG-Agent, lead AGR on all eight figures they report. KBQA-o1, tuned from
+$100$ annotated questions, reports a WebQSP F1 of $59.8$ and $67.0$ on its two
+backbones, and AGR's $64.2$ falls between them. On this placement, AGR is within
+its own sampling error of three of the four GPT-3.5 systems on WebQSP and of one
+of the three on CWQ. It is below the rest of the field.
+
+Think-on-Graph is the one system in \Cref{tab:related} that this paper runs
+itself, on AGR's backbone, graph, and budget. Under that protocol AGR leads it
+by $9.5$ and $8.7$ points, and both paired tests reject (\Cref{sec:main}). The
+same system shows how far a protocol moves a figure. Its paper reports $76.2$
+and $57.1$ with GPT-3.5, and the reimplementation scores $66.0$ and $43.5$
+here. The loss sits in the questions that the shared call cap cut short, where
+it scores $19.7$ and $18.8$. On the questions it finished it scores $85.2$ and
+$62.9$, above its published GPT-3.5 figures (\Cref{tab:split}). For one
+algorithm, a change of protocol and implementation moved the figures by $10.2$
+and $13.6$ points. That is more than AGR's distance from any GPT-3.5 figure in
+\Cref{tab:related}, so distances of that size cannot be credited to
+architecture in either direction. The call cap did not bind on AGR
+(\Cref{tab:cost}), so this source of loss does not apply to it.
+
+Four other differences of protocol separate AGR's figures from the published
+ones. The first is the backbone, which \Cref{tab:related} itself sizes. Each of
+the three papers that report both GPT-3.5 and GPT-4 gains $5.3$ to $6.4$ points
+on WebQSP and $10.5$ to $19.5$ on CWQ from the switch. The larger gains on CWQ
+make it the benchmark where cross-paper distances say least about architecture.
+AGR was run on one backbone (\Cref{sec:backbone}), and how its figures would
+move on another is not measured. The second is training. RoG and KG-Agent are
+fine-tuned on these benchmarks, and RoG's training splits hold $2{,}826$ and
+$27{,}639$ questions in this distribution~\cite{luo2024reasoning}. AGR performs
+no training, and its two free parameters were set on $80$ development questions
+(\Cref{sec:ablation-setup}).
+
+The third difference is the graph, and it cuts both ways. RoG searches each
+question's own subgraph, while AGR searches the union of them all
+(\Cref{sec:environment}). That favours RoG by an amount nothing here measures.
+Against evaluations over full Freebase, AGR's graph is friendlier in
+reachability, since each subgraph was extracted to contain its answer. It is
+poorer in literals, since the import holds no typed literal (\Cref{sec:gate}).
+The fourth is the sample and the scorer, and neither changes the placement
+above. The samples keep the hop proportions of the full test splits, so they
+estimate the same quantity within the intervals given. RoG's released scorer
+counts a gold answer found anywhere in the predicted text. Scored with it, AGR's
+four figures become $76.0$, $64.9$, $52.2$, and $47.2$, and none moves by as
+much as a point.
+
+Within AGR, the ablations and the failure census show where accuracy is lost.
+The verification layer is not among the causes. Removing it changes the
+correctness of $2$ of $398$ questions (\Cref{sec:ablations}), so it neither
+causes AGR's distance from the field nor closes any of it. The planner does
+cost accuracy. On the WebQSP ablation half, removing it raises Hits@1 from
+$75.5$ to $83.0$ ($p = 0.006$), since most WebQSP questions need no
+decomposing.
+
+On CWQ, the larger losses come from operations that AGR lacks. Composite claims
+and knowledge-graph gaps account for $77$ of its $171$ CWQ failures, against
+$13$ of its $85$ on WebQSP (\Cref{tab:census}). Most of these questions need two
+constraints combined, an ordinal, a date, or a number. The tool layer has no
+operator to intersect, sort, or compare, and the environment holds no typed
+literal. AGR's drafter copies its answers from the traversed facts, so on these
+questions it hedges $47$ times and errs $30$. Some published designs can answer
+them without the graph's support. GoG generates the triples that a graph
+lacks~\cite{xu2024generate}, and Plan-on-Graph's answering step draws on the
+model's own knowledge~\cite{chen2024plan}. For AGR the loss is a chosen trade,
+since an answer drawn from the model's knowledge is the kind of claim that the
+layer exists to withhold.
+
+Navigation is the cause on the other side. It gives AGR its margin over the
+static baselines and a CWQ accuracy that rises with hop count (\Cref{sec:hops}).
+Against Think-on-Graph it gives affordability under the budget rather than
+better resolution (\Cref{sec:margin}).
+
+\Cref{tab:related} places AGR without ranking it. A training-free system on one
+backbone and a budget of $25$ calls is within sampling error of most GPT-3.5
+systems on WebQSP and below the published field on CWQ. The ablations and the
+census locate part of the distance, in the planner on WebQSP and the missing
+operators on CWQ. The backbone and training are not measured here. The
+verification layer accounts for no measurable part of the distance, and its
+contribution lies outside the accuracy column.
+
+\subsection{Novelty and Limitations in Context}\label{sec:novelty}
+
+AGR's novelty in the field lies in where it checks and in what it returns. No
+system in \Cref{tab:related} checks the claims of its answer before emitting
+them (\Cref{sec:related}). AGR checks each claim of its draft against the
+triples the agent traversed, while the claim can be re-explored or withdrawn.
+It returns the answer with the triples that support it, within the limits of
+\Cref{sec:verification}. Structural groundedness is not what is new, since the
+reimplemented Think-on-Graph reaches the same zero (\Cref{sec:groundedness}).
+The evaluation is the second point of novelty. The field compares systems
+across papers, each on its own backbone and protocol. This paper holds the
+backbone, the graph, and the budget fixed across five systems, tests each
+difference in pairs, and removes one component at a time. That design yields
+three findings that a cross-paper table cannot. The margin over the agentic
+baseline is affordability rather than search quality. Decomposition helps or
+hurts with the structure of the question. Claim verification changes what an
+answer can show rather than how often it is right.
+
+The same context sets the limits. AGR does not reach the accuracy of the
+strongest published systems. This paper does not measure what it would reach on
+another backbone, with training, or with a larger budget. One
+published system was reimplemented under this paper's protocol, so the
+placement against the other six rests on figures obtained under other
+protocols. The check AGR adds is narrower than a check of correctness. It
+certifies that a claim's entities are connected in the graph, not that the
+claim answers the question, and the echo attractor passes it (\Cref{sec:echo}).
+The rate at which its relation-blind edge test accepts a wrong claim is not
+measured (\Cref{sec:failure-modes}). The field's benchmarks score answers
+against gold labels, not against their support. What AGR adds is invisible to
+Hits@1 and F1, and showing it would take a metric that rewards support.
 
 \subsection{Threats to Validity}\label{sec:threats}
 
