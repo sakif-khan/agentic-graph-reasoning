@@ -50,28 +50,27 @@ Bangladesh University of Engineering and Technology, Dhaka, Bangladesh}
 \maketitle
 
 \begin{abstract}
-Large language models answer factual questions fluently. But they sound just
-as fluent when they do not hold the facts. Retrieval-augmented generation
-grounds answers in retrieved text, but retrieves once, before reasoning starts.
-Systems that navigate a knowledge graph do better by interleaving retrieval
-with reasoning. Even they send out whatever their final generation call
-produces, and nothing checks the answer's claims before it reaches the user.
-We propose Agentic Graph Reasoning (AGR), a knowledge-graph question-answering
-framework whose agent plans sub-objectives and walks the graph through a
-deterministic tool API. Before the answer is emitted, a Structural Verification
-Layer splits the draft into atomic claims and checks each one against the
-triples the agent traversed. We evaluate AGR on $400$ certified questions from
-each of WebQSP and ComplexWebQuestions, against four baselines sharing one
-frozen backbone and one call budget. AGR reaches a Hits@1 of $0.755$ on WebQSP
-and $0.522$ on ComplexWebQuestions, beating every baseline at half the calls of
-the agentic baseline. That baseline leads on the questions it finishes, so the
-margin is affordability under a fixed budget. On ComplexWebQuestions, AGR is
-the only system whose accuracy rises with hop count. An ablation finds one
-detectable effect, opposite to what we expected. Removing the planner improves
-WebQSP accuracy. The verification layer does not change how often AGR is right.
-It makes answers auditable. A hand reading of all $256$ remaining failures
-names the \emph{echo attractor}, a grounded entity next to the answer that
-several systems fall into together.
+Large language models that navigate a knowledge graph interleave retrieval with
+reasoning, yet nothing checks their answer's claims before it reaches the user.
+We propose Agentic Graph Reasoning (AGR), a six-node state machine whose agent
+plans sub-objectives and walks the graph through a constrained, deterministic
+tool API. The agent ranks candidate edges by blending embedding similarity with
+a model rating and backtracks from dead ends. Before the answer is emitted, a
+Structural Verification Layer splits the draft into atomic claims and checks
+each one against the triples the agent traversed, by edge lookup with an
+entailment call as fallback. Claims it cannot ground are re-explored or
+withdrawn. We compare AGR with a no-retrieval control, Vector-RAG, Static
+GraphRAG, and Think-on-Graph on a hop-stratified sample of $400$ test questions
+from each of WebQSP and ComplexWebQuestions. All five systems share one frozen
+backbone, the same graph, and a budget of $25$ model calls per question. AGR
+reaches a Hits@1 of $0.755$ on WebQSP and $0.522$ on ComplexWebQuestions,
+beating every baseline in paired McNemar tests at half the calls of
+Think-on-Graph. Think-on-Graph leads on the questions it finishes, so the margin
+is affordability under a fixed budget. On ComplexWebQuestions, AGR is the only
+system whose accuracy rises with hop count. Removing the planner raises WebQSP
+Hits@1 from $0.755$ to $0.830$, the one significant effect among four ablations.
+Removing the verification layer changes the correctness of $2$ of $398$
+questions, so the layer makes answers auditable rather than more accurate.
 \end{abstract}
 
 \keywords{Knowledge graphs, question answering, large language models,
