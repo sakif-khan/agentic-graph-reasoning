@@ -3,7 +3,8 @@
 % Condensed from the discussion and threats to validity of
 % thesis_book/chapters/evaluation.tex. The comparison with the state of the art
 % draws on the book's positioning against RoG and on the published figures of
-% tab:related.
+% tab:related. sec:generalisability draws on the book's scope, environment, and
+% threats sections, and its figures are the paper's own.
 \section{Discussion}\label{sec:discussion}
 
 \subsection{Findings against the Research Questions}
@@ -254,5 +255,52 @@ specifies. It needs the gold SPARQL chains, and the distribution used here
 publishes triples without them. Reconstructing the chains would measure whether
 the right answer came by the right path. The groundedness metrics can only
 approximate that question, and it bears directly on the echo attractor.
+
+\subsection{Implications for Generalisability}\label{sec:generalisability}
+
+The threats above bound what holds in this environment. This subsection asks
+how far each finding carries beyond it. Five features of the evaluation limit
+that reach. They are the union of subgraphs, the name-keyed entities, the given
+topic entities, the single backbone, and the two benchmarks over Freebase.
+
+The union of answer-containing subgraphs makes the absolute accuracies
+optimistic. In full Freebase, hub entities keep all their edges, so every
+navigating system would face longer candidate lists. The cuts that bind on
+$31.6\%$ of the entities Think-on-Graph expands, and on $1$ of AGR's $3{,}097$,
+would bind on more expansions for both. How that would move the margin between
+them is not measured. Full Freebase would supply the typed literals this
+environment lacks, but not the operators that four of the five subtypes of
+knowledge-graph gap need (\Cref{sec:errors}). Most of those failures would
+remain.
+
+Name-keying bears on resolution and on what an answer's support is worth. In
+this graph a name picks out one node, so resolution has no namesakes to choose
+between. A graph keyed by identifier would present that choice, so the
+exact-match rate of $99.86\%$ (\Cref{sec:environment}) could not be assumed
+there. The verifier would change in two ways. The paths that merged nodes
+manufacture, which can let a wrong claim pass, would disappear. Namesakes would
+collapse in the layer rather than in the graph, since its name map keeps one
+identifier per name (\Cref{sec:failure-modes}). Structural groundedness and
+auditability carry over in form, since both come from copying answers out of
+traversed triples. What they certify rests on node identity, in the graph and
+in the layer.
+
+The other three features narrow the scope. Topic entities are given, so the
+census of \Cref{sec:errors} has no category for linking errors, and a deployed
+system would add one. One backbone answered every question. The three published
+systems that report both GPT-3.5 and GPT-4 gain $5.3$ to $19.5$ points from the
+switch (\Cref{sec:sota}). The levels belong to this backbone, and the ranking is
+untested on another. Both benchmarks pose English factoid questions over
+Freebase, and CWQ is composed from WebQSP's questions (\Cref{sec:testsets}).
+Agreement between them is weaker evidence of generality than two independent
+benchmarks would give.
+
+What generalises is comparison and mechanism rather than level. Of the findings,
+the ranking of the five systems stands the best chance of carrying over, since
+they all shared these features. The candidate cuts are where it could move.
+Three mechanisms of \Cref{sec:errors} rest on the architecture rather than on
+this graph. Context-stripping comes from decomposition, the echo attractor from
+landing on a neighbour of the answer, and the operator gaps from the tool layer.
+The accuracy levels and ceilings do not carry over.
 
 \endinput
