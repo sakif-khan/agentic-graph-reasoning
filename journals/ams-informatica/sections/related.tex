@@ -1,9 +1,9 @@
 % !TEX root = ../journal_0421052099.tex
 %
 % Condensed from thesis_book/chapters/background.tex.
-\section{Related Work}\label{sec:related}
+\section{Related work}\label{sec:related}
 
-\subsection{Static Retrieval over Text and Graphs}
+\subsection{Static retrieval over text and graphs}
 
 Retrieval-augmented generation~\cite{lewis2020retrieval} gives a language model
 material retrieved at the moment it answers. The answer can then rest on that
@@ -19,7 +19,7 @@ once, before reasoning, so the context cannot be conditioned on what reasoning
 finds. The distinction that matters here is not graph versus vector but
 \emph{static versus interleaved}.
 
-\subsection{Agentic Exploration of Knowledge Graphs}
+\subsection{Agentic exploration of knowledge graphs}
 
 Think-on-Graph~\cite{sun2024think} established \emph{training-free} agentic
 question answering over knowledge graphs, in which the model is prompted and
@@ -48,7 +48,7 @@ drops its F1 on GrailQA~\cite{gu2021beyond} from $78.5$ to
 $48.5$~\cite{luo2025kbqao1}. That attribution was possible only because its
 authors removed one component at a time.
 
-\subsection{Verification and Factuality}
+\subsection{Verification and factuality}
 
 Chain-of-Verification~\cite{dhuliawala2024chain} has the model draft a response,
 plan verification questions, answer them, and regenerate. It checks against the
@@ -87,7 +87,7 @@ that a traversed triple supports and a claim that none supports read the same.
 On a multi-hop question the reader cannot retrace the chain, and Hits@1 cannot
 tell the two apart. AGR's own first run shows the risk. Two currency questions
 drew a confident ``United States Dollar'' that no retrieved triple supported,
-and nothing that examined the answer caught it (\Cref{sec:smoke}). Before
+and nothing that examined the answer caught it (\Sref{sec:s-smoke}). Before
 emission, the traversed triples are at hand and an unsupported claim can be
 withdrawn rather than flagged. That is where AGR's Structural Verification Layer
 acts (\Cref{sec:verification}). Removing the layer changes the correctness of
@@ -118,7 +118,7 @@ places AGR among the published figures and states what separates the protocols.
 \centering
 \small
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{@{}lllL{37mm}L{27mm}rrrr@{}}
+\begin{tabular}{@{}lllL{33mm}L{23mm}rrrr@{}}
 \toprule
 & & & & & \multicolumn{2}{c}{WebQSP} & \multicolumn{2}{c}{CWQ} \\
 \cmidrule(lr){6-7} \cmidrule(l){8-9}

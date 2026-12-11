@@ -12,18 +12,28 @@
 %              contractions, and at most two sentences joined into one.
 %              British spelling, as in the book.
 %
-% BUDGET     : 20 to 22 pages including the references, and at most 1.5
-%              pages of references.
+% BUDGET     : at most 15 pages of main text, not counting the references,
+%              as the editor asked in the decision of 4 December 2026. The
+%              journal allows 8 to 20 pages including the references.
 %
-% LAYOUT     : type sizes follow two model papers in
-%              thesis_templates/references/. See preamble.tex.
+% LAYOUT     : Informatica's, from its style file Informat.sty, at 10 pt
+%              Times as in the journal's issues. See preamble.tex.
 %
 % BUILD      : latexmk -pdf journal_0421052099.tex
 % %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
-\documentclass[10pt,twocolumn,a4paper]{article}
+\documentclass[10pt,twoside,a4paper]{article}
+
+% Informatica's style file, version 3.1 of 13 October 2022, unchanged from
+% the copy the journal's Guide for Authors links. It sets the page, the title
+% block, the section heads, and the running heads.
+\usepackage{Informat}
 
 \input{preamble}
+
+% The numbers of the supplement's sections, tables, figures, and algorithms,
+% which \Sref prints. crossrefs.py writes the file from the supplement's .aux.
+\input{supplement-refs}
 
 \hypersetup{
   pdftitle={Agentic Graph Reasoning: Knowledge Graph Navigation with Structural
@@ -32,24 +42,31 @@
   pdfkeywords={Knowledge graphs, question answering, large language models,
     retrieval-augmented generation, hallucination, claim verification, agents}}
 
-\title{Agentic Graph Reasoning: Knowledge Graph Navigation\\
-with Structural Claim Verification for Multi-Hop Question Answering}
-
-\author{Md.~Sakif~Khan$^{\dagger}$, Sadia~Sharmin}
-
-\affiliation{Department of Computer Science and Engineering\\
-Bangladesh University of Engineering and Technology, Dhaka, Bangladesh}
-
-\titlenote{$^{\dagger}$Corresponding author (sakifkhanopu@gmail.com).}
-\titlenote{This paper is based on the first author's M.Sc.\ Engg.\ thesis.}
-
 \begin{document}
 
-\bstctlcite{IEEEexample:BSTcontrol}
+% The title block in the order of the journal's sample paper. Informat.sty
+% prints the keywords, the date received, the abstract, and the Povzetek, a
+% short abstract in Slovene, under the title.
+\title{Agentic Graph Reasoning: Knowledge Graph Navigation with Structural
+Claim Verification for Multi-Hop Question Answering}
 
-\maketitle
+\author{Md.~Sakif~Khan$^{*}$ and Sadia~Sharmin\\
+Department of Computer Science and Engineering\\
+Bangladesh University of Engineering and Technology, Dhaka, Bangladesh\\
+E-mail: sakifkhanopu@gmail.com\\
+$^{*}$Corresponding author}
 
-\begin{abstract}
+% The running heads, the title on odd pages and the authors on even pages.
+\titleodd{Agentic Graph Reasoning with Structural Claim Verification}
+\authoreven{M.S. Khan and S. Sharmin}
+
+\keywords{Knowledge graphs, question answering, large language models,
+retrieval-augmented generation, hallucination, claim verification, agents}
+
+% The journal enters the date at publication.
+\received{}
+
+\abstract{%
 Large language models that navigate a knowledge graph interleave retrieval with
 reasoning, yet none checks the claims in its answer before emitting it.
 We propose Agentic Graph Reasoning (AGR), a six-node state machine whose agent
@@ -71,11 +88,15 @@ ComplexWebQuestions, AGR is the only
 system whose accuracy rises with hop count. Removing the planner raises WebQSP
 Hits@1 from $0.755$ to $0.830$, the one significant effect among four ablations.
 Removing the verification layer changes the correctness of $2$ of $398$
-questions, so the layer makes answers auditable rather than more accurate.
-\end{abstract}
+questions, so the layer makes answers auditable rather than more accurate.}
 
-\keywords{Knowledge graphs, question answering, large language models,
-retrieval-augmented generation, hallucination, claim verification, agents.}
+\abstractSi{Članek predstavlja AGR, agenta, ki odgovarja na večkoračna
+vprašanja nad grafom znanja in pred oddajo odgovora preveri vsako trditev
+glede na prehojene trojice grafa. Na zbirkah WebQSP in ComplexWebQuestions je
+točnejši od štirih primerjalnih sistemov, plast za preverjanje pa naredi
+odgovore preverljive, ne da bi povečala njihovo točnost.}
+
+\maketitle
 
 \input{sections/introduction}
 \input{sections/related}
@@ -87,24 +108,26 @@ retrieval-augmented generation, hallucination, claim verification, agents.}
 \input{sections/discussion}
 \input{sections/conclusion}
 
-\section*{Data Availability}
+\subsection*{Data availability}
 
 Code, prompts, per-question run records, and the scripts that produce every
 table and figure in this paper are available at
 \url{https://github.com/sakif-khan/agentic-graph-reasoning} under the MIT
 licence. The questions and the Freebase-derived subgraphs come from the public
-Reasoning-on-Graphs distribution~\cite{luo2024reasoning}, used unmodified.
+Reasoning-on-Graphs distribution~\cite{luo2024reasoning}, used unmodified. The
+supplementary material cited with the prefix~S accompanies this paper.
 
-\section*{Acknowledgment}
+\subsection*{Acknowledgement}
 
-This research received no specific grant from any funding agency in the public,
-commercial, or not-for-profit sectors. During the preparation of this manuscript
+This paper is based on the first author's M.Sc.\ Engg.\ thesis. This research
+received no specific grant from any funding agency in the public, commercial,
+or not-for-profit sectors. During the preparation of this manuscript
 the authors used Claude (Anthropic) to draft and revise its prose from the
 completed thesis on which it is based. The study design, the experiments, the
 analysis, and the findings are the authors' own and predate the manuscript. The
 authors reviewed and edited the content and take full responsibility for it.
 
-\bibliographystyle{IEEEtran}
+\bibliographystyle{informatica}
 \bibliography{references}
 
 \end{document}

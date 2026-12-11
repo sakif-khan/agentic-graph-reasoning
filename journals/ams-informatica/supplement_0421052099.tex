@@ -1,0 +1,87 @@
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Supplementary material for the paper in journal_0421052099.tex.
+%
+% PURPOSE    : The editor's decision of 4 December 2026 limits the paper's
+%              main text to 15 pages, not counting the references. This
+%              document holds the detail of the method, the setup, the
+%              results, and the failure census that the paper summarises.
+%              The journal's Guide for Authors asks for appendices and extra
+%              tables to be deposited in a trusted repository.
+%
+% NUMBERING  : Sections, tables, figures, algorithms, and equations carry the
+%              prefix S. Their labels carry the prefix s-, so that no label
+%              names something in both documents.
+%
+% REGISTER   : the book's, as in the paper. The text is the paper's, moved
+%              here word for word. Only its labels and cross-references
+%              changed.
+%
+% BUILD      : latexmk -pdf supplement_0421052099.tex. It shares Informat.sty,
+%              preamble.tex, references.bib, and figures/ with the paper. It
+%              cites the paper through main-refs.tex, which crossrefs.py
+%              writes from the paper's .aux file.
+% %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[10pt,twoside,a4paper]{article}
+
+% The paper's layout, from the journal's style file. The running heads name
+% this document where the paper's name the journal's issue.
+\usepackage{Informat}
+\def\journal{Supplementary material}
+\def\doi{}
+
+\input{preamble}
+
+% The numbers of the paper's sections, tables, figures, and equations, which
+% \Mref prints. crossrefs.py writes the file from the paper's .aux.
+\input{main-refs}
+
+\hypersetup{
+  pdftitle={Supplementary Material for Agentic Graph Reasoning: Knowledge Graph
+    Navigation with Structural Claim Verification for Multi-Hop Question
+    Answering},
+  pdfauthor={Md. Sakif Khan, Sadia Sharmin},
+  pdfkeywords={Knowledge graphs, question answering, large language models,
+    retrieval-augmented generation, hallucination, claim verification, agents}}
+
+% Everything here is numbered with the prefix S.
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thealgorithm}{S\arabic{algorithm}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\begin{document}
+
+\title{Supplementary Material for Agentic Graph Reasoning: Knowledge Graph
+Navigation with Structural Claim Verification for Multi-Hop Question Answering}
+
+\author{Md.~Sakif~Khan$^{*}$ and Sadia~Sharmin\\
+Department of Computer Science and Engineering\\
+Bangladesh University of Engineering and Technology, Dhaka, Bangladesh\\
+E-mail: sakifkhanopu@gmail.com\\
+$^{*}$Corresponding author}
+
+\titleodd{Agentic Graph Reasoning with Structural Claim Verification}
+\authoreven{M.S. Khan and S. Sharmin}
+
+\maketitleauthor
+
+This supplement accompanies the paper of the same title. It gives the parts of
+the method, the setup, and the results that the paper summarises, and the
+failure census in full. Its sections follow the paper's order. Sections,
+tables, figures, algorithms, and equations of this supplement carry the
+prefix~S. A number without the prefix names a section, table, figure, or
+equation of the paper.
+
+\input{supplement/environment}
+\input{supplement/framework}
+\input{supplement/verification}
+\input{supplement/setup}
+\input{supplement/results}
+\input{supplement/census}
+
+\bibliographystyle{informatica}
+\bibliography{references}
+
+\end{document}

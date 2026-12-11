@@ -1,0 +1,233 @@
+% !TEX root = ../supplement_0421052099.tex
+%
+% Moved from sections/framework.tex of the paper, word for word,
+% as it stood before the paper was condensed. Only the labels, which
+% take an s- prefix, and the cross-references changed. \Mref names a
+% section, table, figure, or equation of the paper.
+\section{The Structural Verification Layer in detail}\label{sec:s-verification}
+
+This section gives the detail behind \Mref{sec:verification} of the
+paper.
+
+The navigation loop ends with a set of traversed triples and a list of candidate
+entities. Nothing in it constrains what the final answer \emph{asserts}. A final
+generation call is free to name an entity that appeared in neither, as the
+currency answers of \Cref{sec:s-smoke} did.
+
+The response is to check the draft before it is emitted. Chain-of-Verification
+and FActScore decompose and check after generation, and both take further model
+output as evidence~\cite{dhuliawala2024chain,min2023factscore}. The layer
+borrows their decomposition step and rejects their placement and their evidence.
+Placing the check inside the loop has three consequences. The checker sees the
+same evidence the drafter saw. A rejected claim can trigger more exploration
+while budget remains. And the judge of whether a fact holds is the environment,
+not a second opinion from the model that wrote the draft.
+
+\textbf{Claim decomposition.} One model call produces three things at once. They
+are a prose draft, the entities the draft asserts as the answer, and a
+decomposition of the draft into atomic claims $\langle h, r, t \rangle$ over
+entity names. The call sees at most sixty traversed triples, ranked by relevance
+to the question, and up to twenty-five candidates. The prompt requires names to
+be copied exactly from the facts, and it requires a hedged draft to carry no
+claims. It also requires the answer entities to be specific entities of the kind
+the question asks for. That rule was added after drafts such as ``the senators
+from New Jersey are the United States Senate members associated with New
+Jersey''. Such an answer is grammatically complete and semantically empty. The
+relation slot $r$ is free text, since the model has no reliable way to name a
+Freebase predicate. Decomposition is sparse. On the development set the drafter
+emitted $121$ claims over $80$ questions, with a median of one per question. Ten
+questions produced no claims at all, so for those ten the layer certified
+nothing.
+
+\begin{figure*}[!t]
+\centering
+\input{figures/fig_claim_path}
+\caption{The path of one atomic claim through the verification layer, mirroring
+  \Cref{alg:s-verify}. A claim leaves at the first test that settles it. Only
+the   first structural route adds to the evidence, which is why some grounded
+  answers carry supporting triples and others do not. A claim that names an
+  entity the agent never traversed skips both structural routes, because the
+  name map is built from traversed triples alone.}
+\label{fig:s-claim}
+\end{figure*}
+
+\textbf{Two-stage checking.} \Cref{alg:s-verify} gives the procedure, and
+\Cref{fig:s-claim} draws one claim's path through it. The structural check first
+maps a claim's names back to nodes through the traversed triples alone. A claim
+naming an entity the agent never traversed cannot reach either structural route.
+It falls to the entailment check. The first structural route is \emph{traversed
+adjacency}. The claim is supported if a traversed triple joins its endpoints,
+and every such triple is attached to the answer as evidence. The second route
+asks \textsf{verify\_connection} whether the endpoints are adjacent in the full
+graph, since the agent may have reached both along different branches. It
+records no evidence. This second route is rare. On the test sets it was
+consulted for $100$ of the $2{,}110$ claims and accepted $39$. Claims that fail
+both routes go to the \emph{entailment check}, one batched model call that
+judges each claim against the same fact window. If that call fails for any
+reason, every pending claim is marked unsupported.
+
+The structural check runs first for three reasons. The graph should decide where
+it can, so the model is consulted only where the graph is silent. Only traversed
+adjacency yields triples that can be attached to the answer. And a set lookup is
+free, while the entailment call is the layer's only unavoidable cost beyond
+drafting.
+
+\begin{algorithm}[!t]
+\caption{Structural verification of a draft}
+\label{alg:s-verify}
+\small
+\begin{algorithmic}[1]
+\REQUIRE question $q$, traversed triples $T$, candidates $C$
+\ENSURE draft, answer entities $A$, claim sets $S$ and $U$, evidence $E$
+\STATE $W \gets \textsc{TopFacts}(q, T, 60)$
+\STATE $\mu \gets$ name-to-id map over $T$
+\STATE $(\mathit{draft}, A, K) \gets \textsc{DraftAndDecompose}(q, W, C)$
+\STATE $\mathit{adj} \gets \{(h,t),(t,h) : (h,r,t) \in T\}$
+\STATE $S \gets \emptyset$; $P \gets \emptyset$; $E \gets \langle\,\rangle$
+\FORALL{$c = \langle h, r, t \rangle \in K$}
+  \IF{$h \notin \mu$ \OR $t \notin \mu$}
+    \STATE $P \gets P \cup \{c\}$ \COMMENT{never traversed}
+  \ELSIF{$(\mu[h], \mu[t]) \in \mathit{adj}$}
+    \STATE $S \gets S \cup \{c\}$; append the joining triples to $E$
+  \ELSIF{$\textsf{verify\_connection}(\mu[h], \mu[t])$}
+    \STATE $S \gets S \cup \{c\}$ \COMMENT{no evidence recorded}
+  \ELSE
+    \STATE $P \gets P \cup \{c\}$
+  \ENDIF
+\ENDFOR
+\STATE $U \gets \emptyset$
+\IF{$P \neq \emptyset$}
+  \STATE split $P$ into $S$ and $U$ by $\textsc{Entail}(W, P)$
+\ENDIF
+\IF{$U \neq \emptyset$ \AND repair budget remains}
+  \STATE add a repair objective for the first claim in $U$
+\ENDIF
+\STATE route \textsf{grounded} if $U = \emptyset$, else \textsf{retry}
+  if the repair, depth, and time budgets remain, else \textsf{give\_up}
+\RETURN $(\mathit{draft}, A, S, U, E)$
+\end{algorithmic}
+\end{algorithm}
+
+\textbf{Repair.} The router after the verifier has three outcomes. With no
+unsupported claim it routes to \textsf{grounded}, and the draft is emitted with
+no further model call. With unsupported claims and the repair, depth, and time
+budgets all remaining, it routes to \textsf{retry}. The verifier has already
+appended a repair objective for the first unsupported claim and re-anchored the
+search on that claim's head entity. Anything else routes to \textsf{give\_up}.
+On that path the final entity list is computed deterministically. An entity is
+kept if it appears in a supported claim or in no unsupported claim. One rewrite
+call then restates the prose around the kept list. Repair is capped at two
+iterations. The grounded path costs nothing, so the layer is cheap overall. On
+the development set it raised mean tokens per question from $4{,}858$ to
+$4{,}925$, about $1.4\%$.
+
+The retry route never ran on the development set. On all three development
+questions that produced an unsupported claim, the depth budget was already spent
+when the verifier was reached. That correlation does not survive the move to
+test. Across the $800$ test questions the verifier asked for a repair on $52$,
+and exploration actually resumed on $28$ of them. So the depth condition blocks
+the retry about half the time. Thirteen questions ended grounded after a repair,
+and the iteration cap bound on $15$.
+
+That deterministic filter replaced a second generation call, and the reason is
+the most instructive result of the design. On the development set, a
+question-by-question comparison against the same system with claim checking
+switched off found exactly three questions that differed. No entailment verdict
+was involved in any of them. All three traced to the rewrite call, which at the
+time regenerated the answer entities along with the prose. In one case it
+dropped four correct entities together with an unsupported one. In another it
+added the question's own subject to the answer. In the third it respelled the
+graph's \textsf{University Yale} as \textsf{Yale University}, which scored as
+wrong (\Cref{sec:s-example}). The verification logic was sound, and its repair
+path frequently was not. Replacing generation with filtering removed two of the
+three regressions.
+
+\textbf{The output contract and its limits.} AGR returns each answer paired with
+the triples that support it. That coverage is narrower than the phrase suggests.
+Only the traversed-adjacency route records evidence. And the run log keeps the
+number of supporting triples, not the triples. So the contract holds inside the
+run, but it cannot be checked afterwards from the committed records. On the
+development set, $13$ of $80$ answers carry no supporting triples at all. Ten of
+them are hedges with no claims, for which zero is the honest count. The other
+three had every claim rejected or certified only through the route that records
+nothing.
+
+\subsection{A worked example}\label{sec:s-example}
+
+The question ``Which university, founded in 1701, did actor James Franco
+attend?'' shows the layer end to end. Its gold answer is the graph's
+\textsf{University Yale}. Navigation anchors on James Franco and expands his
+education relations. The plan's first objective, the university founded in 1701,
+is never satisfied, because the environment holds essentially no date literals.
+After three evaluator-triggered backtracks, the run stops on the depth budget.
+
+The drafter writes ``James Franco attended University Yale, which was founded in
+1701.'' Its entity list is \textsf{[University Yale]}, copied from the fact
+window in the graph's spelling. It decomposes the draft into an attendance claim
+and a founding claim. Traversed triples join the attendance claim's endpoints,
+so that claim is supported, and four triples are recorded as its evidence. The
+founding claim names \textsf{1701}, which no traversed triple mentions. So it
+falls to the entailment check, which correctly reports it unsupported. The depth
+budget is spent, so the router takes \textsf{give\_up}. The filter keeps
+\textsf{University Yale}, since it appears in a supported claim. The rewrite
+asserts the attendance and hedges the founding date, and the answer scores as a
+hit.
+
+The instructive part is the counterfactual. Before deterministic filtering, the
+identical trace ended with \textsf{[Yale University]}. The rewrite call had
+restated the answer in the model's own spelling rather than the graph's, and the
+answer was scored wrong. The claim-level checks had worked perfectly. The layer
+still emitted an entity string that appears nowhere in the environment, which is
+the precise thing it exists to prevent.
+
+\subsection{What the layer can get wrong}\label{sec:s-failure-modes}
+
+The ways the layer can be wrong follow from its design, independently of how
+often they occur. A claim is \emph{wrongly rejected} when the layer withholds
+support that the environment would in fact provide. It is \emph{wrongly
+accepted} when the layer certifies a claim that the environment does not
+support. \Cref{sec:s-census} reports which of these mechanisms actually fired.
+
+Five mechanisms lead to wrongful rejection. The most expensive is the composite
+claim. When a draft asserts a filtered set, such as ``these teams were founded
+before 1996'', its claims are about the founding. The membership that makes each
+team a candidate may never be claimed at all. So each team's only claim is the
+unverifiable one, the filter drops every team, and a draft with four correct
+answers becomes a hedge. A claim can also name an endpoint outside the
+traversal, which skips both structural routes whatever the graph contains. The
+entailment check's fact window is ranked for relevance to the question rather
+than to the claim, so a peripheral claim may be judged against facts that never
+mention it. A failed entailment call records an infrastructure error as a
+rejection. And the name map keeps the first identifier it sees for a name, so
+two entities that share a surface form collapse into one.
+
+Wrongful acceptance has more mechanisms, and they reach further. Both structural
+routes ignore the relation and the direction. So any edge between two entities
+certifies any claimed relation between them. A claim that X is Y's mother is
+accepted on an edge recording that X is Y's child. That is the price of
+free-text relations, and it is the layer's main acceptance risk. On the test
+sets the verifier accepted $2{,}008$ of the $2{,}110$ claims it decomposed. The
+number accepted by a relation-blind test lies somewhere in $[39, 2{,}008]$. The
+lower end is what the log pins down, and the upper end is what the mechanism
+permits. The mediator hop adds a second looseness. An actor, a film, a
+character, and a period are all mutually connected through one performance node,
+so any claim relating two of them is certified. A draft with no claims has no
+unsupported claim and is routed \textsf{grounded}, which describes $10$ of the
+$80$ development questions. An entity that the drafter named but the decomposer
+never put into a claim is never checked. So the guarantee over emitted entities
+rests on decomposition recall, which is itself an unchecked model output. A
+claim accepted structurally is never examined for meaning, since the entailment
+check sees only what the structural routes could not resolve. And an answer
+whose every claim is supported can still fail to answer the question, as the New
+Jersey senators draft does. No claim-level check can catch that, because the
+defect lies between the claims and the question.
+
+The layer establishes that the entity pairs a draft relates are connected in the
+environment. On the repair path it also makes the emitted entity list a
+deterministic function of those verdicts rather than a second generation. It
+does not establish that the claimed relation is the one the edge records, that
+an entity absent from every claim was grounded, or that the answer is responsive
+to the question. Those boundaries are properties of the design rather than
+defects discovered in it.
+
+\endinput

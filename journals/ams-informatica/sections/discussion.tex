@@ -7,7 +7,7 @@
 % threats sections, and its figures are the paper's own.
 \section{Discussion}\label{sec:discussion}
 
-\subsection{Findings against the Research Questions}
+\subsection{Findings against the research questions}
 
 \textbf{RQ1.} Agentic navigation improves multi-hop accuracy. AGR leads every
 accuracy column, and all eight paired tests reject. On CWQ its accuracy rises
@@ -16,17 +16,14 @@ that answer. Think-on-Graph hedges marginally less on CWQ, at $22.5\%$ against
 $23.0\%$, the one cell of \Cref{tab:main} that AGR does not lead. It is also
 better on CWQ's one-hop stratum. AGR's margin over it comes from the call
 budget and is measured against a baseline that prunes from narrower candidate
-sets. Guided search finishes within a realistic budget on the questions where
-beam search runs out of calls.
+sets.
 
 \textbf{RQ2.} The answer has three parts. First, navigation, not the verifier,
 eliminates structural hallucination. Second, the precision advantage over
 Think-on-Graph belongs to the architecture as a whole, and this experiment
 cannot credit any of it to the layer. Removing
 the verifier moves per-question precision by $+0.001$ and $-0.010$, an order of
-magnitude below the gap. Entity filtering runs only on the give-up path, which
-$10$ WebQSP and $29$ CWQ questions entered. A filter that touches $2.5\%$ of a
-test set cannot produce a $0.13$ precision margin on it. Two differences that
+magnitude below the gap. Two differences that
 the ablation holds fixed remain possible causes. One is the groundedness filter
 on evaluator resolutions, which is navigation rather than verification. The
 other is the drafting prompt, whose provisions the baselines' plain prompt
@@ -48,27 +45,25 @@ accuracy, and verification supplies the auditability. Decomposition, which the
 literature treats as a reliable gain, is the one component this work shows can
 do harm.
 
-\subsection{What Agency Buys, and What It Costs}
+\subsection{What agency buys, and what it costs}
 
 Agency pays off on the deepest questions. On CWQ, AGR's accuracy rises across
 hop strata while that of every static system falls. The price is roughly an
-order of magnitude more tokens than one-shot retrieval. Against the other
-agentic system, AGR gains accuracy at half the calls. It never exhausts the call
-budget, which cuts that baseline short on $44\%$ of CWQ questions. Agency also
+order of magnitude more tokens than one-shot retrieval. Agency also
 adds ways to fail. Decomposition errors, abandoned relations, and
-verifier errors are failures that a static baseline cannot have. It has no plan
-to mis-decompose, no frontier to abandon, and no draft to check. Agency turns a
+verifier errors are failures that a static baseline cannot have. Agency turns a
 retrieval problem into a control problem, and control problems fail in more
 ways.
 
-\subsection{When Verification Helps and When It
-\texorpdfstring{\mbox{Over-Hedges}}{Over-Hedges}}
+\subsection{When verification helps and when it
+\texorpdfstring{\mbox{over-hedges}}{over-hedges}}
 
 The layer's contribution is auditability, and its cost is recall. Both are
 established at the level of individual cases, since the aggregate effect of
 removing the layer is indistinguishable from zero. The layer
 helps when a draft asserts something the traversal never supported. It rejected
-the fabricated Brando claim of \Cref{sec:errors} before it could be emitted. A
+the fabricated Brando claim of \Sref{sec:s-agent-failures} before it could be
+emitted. A
 pair of sibling questions about the battle of Vicksburg shows the other kind of
 help. One asks who was president during the battle, and its gold answer is
 Ulysses S.~Grant, who took office six years later. AGR answered that the claim
@@ -85,7 +80,7 @@ the answers it does give attributable, at a small and measurable cost in recall.
 It offers no protection against an answer that is grounded, connected, and true
 but not what was asked.
 
-\subsection{Comparison with the State of the Art}\label{sec:sota}
+\subsection{Comparison with the state of the art}\label{sec:sota}
 
 \Cref{tab:related} lists the results that the closest systems publish. This
 subsection places AGR among them and asks where the distances come from. All
@@ -181,7 +176,7 @@ missing operators on CWQ. The effects of backbone and training are not measured
 here. The verification layer accounts for no measurable part of the distance,
 and its contribution lies outside the accuracy column.
 
-\subsection{Novelty and Limitations in Context}\label{sec:novelty}
+\subsection{Novelty and limitations in context}\label{sec:novelty}
 
 AGR's novelty in the field lies in where it checks and in what it returns. No
 system in \Cref{tab:related} checks the claims of its answer before emitting
@@ -209,19 +204,18 @@ protocols. The check AGR adds is narrower than a check of correctness. It
 certifies that a claim's entities are connected in the graph, not that the
 claim answers the question, and the echo attractor passes it (\Cref{sec:echo}).
 The rate at which its relation-blind edge test accepts a wrong claim is not
-measured (\Cref{sec:failure-modes}). The field's benchmarks score answers
+measured (\Sref{sec:s-failure-modes}). The field's benchmarks score answers
 against gold labels, not against their support. What AGR adds is invisible to
 Hits@1 and F1, and showing it would take a metric that rewards support.
 
-\subsection{Threats to Validity}\label{sec:threats}
+\subsection{Threats to validity}\label{sec:threats}
 
 \textbf{The environment is friendlier than the knowledge base it stands in for.}
 It is a union of subgraphs that were extracted to contain their own answers.
 That is why reachability is certified at $97.3\%$ and $99.7\%$, and why the
 accuracies are not comparable with evaluations over full Freebase. Every system
 navigates the identical environment, so the relative ordering is sound even
-where the absolute level is optimistic. Every claim in this paper is relative
-for that reason.
+where the absolute level is optimistic.
 
 \textbf{An identical environment is not identical access.} The agentic baseline
 sees narrower candidate sets than AGR. The static baseline sees a single logical
@@ -232,8 +226,7 @@ in both directions, and re-runs at equal widths would settle them.
 tests resample questions, so they bound the sampling variance of the draw and
 nothing else. The backbone repeated its trajectory on only $8$ of $12$ probes.
 The margins reported here are large relative to their intervals, so a rank
-reversal from decoding noise alone is unlikely. Repeated runs, which would
-bound that variance, were not made.
+reversal from decoding noise alone is unlikely.
 
 \textbf{Entities are keyed by name.} Homonyms collapse into one node. A merged
 node can manufacture a path between unconnected things, which inflates
@@ -255,11 +248,9 @@ were adjudicated by the first author, with the consensus signal visible.
 \textbf{One criterion is not reported.} Path fidelity asks whether a system
 reaches the answer by the relation chain that the benchmark's own query
 specifies. It needs the gold SPARQL chains, and the distribution used here
-publishes triples without them. Reconstructing the chains would measure whether
-the right answer came by the right path. The groundedness metrics can only
-approximate that question, and it bears directly on the echo attractor.
+publishes triples without them.
 
-\subsection{Implications for Generalisability}\label{sec:generalisability}
+\subsection{Implications for generalisability}\label{sec:generalisability}
 
 The threats above bound what holds in this environment. This subsection asks
 how far each finding carries beyond it. Five features of the evaluation limit
@@ -283,7 +274,7 @@ exact-match rate of $99.86\%$ (\Cref{sec:environment}) could not be assumed
 there. The verifier would change in two ways. The paths that merged nodes
 manufacture, which can let a wrong claim pass, would disappear. Namesakes would
 collapse in the layer rather than in the graph, since its name map keeps one
-identifier per name (\Cref{sec:failure-modes}). Structural groundedness and
+identifier per name (\Sref{sec:s-failure-modes}). Structural groundedness and
 auditability carry over in form, since both come from copying answers out of
 traversed triples. What they certify rests on node identity, in the graph and
 in the layer.
