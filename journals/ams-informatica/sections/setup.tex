@@ -1,29 +1,58 @@
 % !TEX root = ../journal_0421052099.tex
 %
-% Condensed from the setup half of thesis_book/chapters/evaluation.tex.
+% Condensed from the setup half of thesis_book/chapters/evaluation.tex. The
+% protocol stages, the sample-size and stratification rationale, and
+% sec:replication follow the book's sections on pre-specification, test sets,
+% ablation conditions, and implementation.
 \section{Experimental Setup}\label{sec:setup}
 
 Each research question is answered by a distinct experiment rather than by one
-table read three ways. RQ1 is answered by the main comparison of five systems on
-two datasets, scored with Hits@1 and F1, broken down by hop stratum, and tested
-in pairs. The claim about multi-hop accuracy rests on the per-stratum breakdown,
-not on the aggregate. RQ2 is answered by three measurements that disagree with
-one another, and that disagreement is itself the finding. They are the two-tier
-groundedness metric, the precision columns of the main comparison, and the
-verifier ablation. RQ3 is answered by four ablations that each remove one
-component, compared with the unmodified system on the same questions.
+table read three ways, and \Cref{tab:hypotheses} gives the hypotheses each one
+tests. RQ1 is answered by the main comparison of five systems on two datasets,
+scored with Hits@1 and F1, broken down by hop stratum, and tested in pairs (H1).
+The claim about multi-hop accuracy rests on the per-stratum breakdown, not on
+the aggregate (H2). RQ2 is answered by three measurements that disagree with one
+another, and that disagreement is itself the finding. They are the two-tier
+groundedness metric (H4), the precision columns of the main comparison, and the
+verifier ablation (H3). RQ3 is answered by four ablations that each remove one
+component, compared with the unmodified system on the same questions (H3, H5).
 
-\subsection{Pre-Specification}
+\subsection{Pre-Specification Protocol}\label{sec:prespec}
 
-One rule governed everything from the moment the test files were built. Nothing
-was tuned. No prompt was edited, no configuration value was changed, and no
-threshold was adjusted after test data was touched. Four decisions were fixed in
-writing before the measurements they govern. They were the frozen configuration
-($\alpha = 0.7$, $\tau = 0.20$, claim verification on), the sample size of $400$
-questions per dataset, a certification threshold for the retrieval baselines,
-and a judge-agreement threshold of Cohen's $\kappa \geq 0.7$. The last was
-missed by $0.0005$ and is reported as missed. Nothing was filed with a public
-registry, so the claim is pre-specification rather than pre-registration.
+The evaluation ran in five stages, and one rule governed it from the moment the
+test files were built. Nothing was tuned. No prompt was edited, no configuration
+value was changed, and no threshold was adjusted after test data was touched.
+Defects found during the runs were documented rather than fixed.
+
+\begin{enumerate}
+\item \textbf{Development.} The two free parameters were set on $80$
+  development questions, disjoint from both test splits, and the configuration
+  was frozen (\Cref{sec:ablation-setup}).
+\item \textbf{Decisions in writing.} Four decisions were fixed in writing before
+  any test data was touched. They were the frozen configuration ($\alpha =
+  0.7$, $\tau = 0.20$, claim verification on), the sample size of $400$
+  questions per dataset, a certification threshold for the retrieval
+  baselines, and a judge-agreement threshold of Cohen's $\kappa \geq 0.7$.
+\item \textbf{Samples and baselines.} Each test sample was drawn at seed $42$
+  and committed (\Cref{sec:testsets}). The builder asserts that no test
+  question is a development question, and the files did not change after the
+  first system ran. Each retrieval baseline was debugged on development data
+  and certified before any test question ran (\Cref{sec:baselines}).
+\item \textbf{Measurement.} Each condition ran once, with every model call
+  cached (\Cref{sec:backbone}). The judge's prompt was frozen before any
+  per-system result was inspected.
+\item \textbf{Ablations.} The half samples were the pre-specified response to
+  spending above projection. The one code change was certified as a no-op on
+  the frozen path (\Cref{sec:ablation-setup}).
+\end{enumerate}
+
+The judge-agreement threshold was missed by $0.0005$ and is reported as missed
+(\Cref{sec:metrics}). Two choices that bear on the tests were not fixed in
+advance. A correction for multiple comparisons is applied after the fact and
+labelled as such (\Cref{sec:ablations}). The hypotheses and criteria of
+\Cref{tab:hypotheses} were written after the measurements. Nothing was filed
+with a public registry, so the claim is pre-specification rather than
+pre-registration.
 
 \subsection{Datasets and Certified Test Samples}\label{sec:testsets}
 
@@ -31,17 +60,30 @@ WebQSP~\cite{yih2016value} holds natural questions from search logs, mostly one
 or two hops from the topic entity, and multi-valued answers are common.
 ComplexWebQuestions (CWQ)~\cite{talmor2018web} composes WebQSP questions into
 deeper chains through SPARQL templates, with conjunctions, superlatives, and
-comparisons. Running five systems over the full test splits of $1{,}628$ and
-$3{,}531$ questions was projected to exceed the budget. So the evaluation fell
-back to the pre-specified alternative, a sample of $400$ questions per dataset,
-stratified by hop count at seed $42$. In the end the whole benchmark, ablations
-included, cost \$11.13 in API spend.
+comparisons. Running all five systems over the full test splits of $1{,}628$ and
+$3{,}531$ questions was projected to cost about \$45 to \$55, against a budget
+ceiling of \$15 to \$20. So the evaluation fell back to the pre-specified
+alternative, a sample of $400$ questions per dataset. At that size, the
+arithmetic written down before any run put the $95\%$ interval on Hits@1 at
+about $\pm 5$ points. The intervals realised in \Cref{tab:main} are $7.7$ to
+$10.1$ points wide. Every system answers the same $400$ questions, so each
+difference is tested in pairs (\Cref{sec:metrics}). In the end the whole
+benchmark, ablations included, cost \$11.13 in API spend.
 
-The stratification variable is the length of the shortest path from any topic
-entity to any gold answer, capped at four raw hops (\Cref{tab:testsets}). WebQSP
-is $64\%$ one-hop, and its stratum of three or more hops holds four questions,
-too few to interpret. CWQ is mostly two-hop, with a real deep tail of $49$
-questions. The \textsf{unreachable} stratum is kept. Dropping it would raise
+The sample is stratified by hop count because RQ1 asks how accuracy changes with
+it. The stratification variable is the length of the shortest path in this
+environment from any topic entity to any gold answer, capped at four raw hops. A
+mediator node counts as the two edges it is, and the same procedure certified
+the development set. Within each stratum, questions are drawn at random at seed
+$42$, in proportion to the stratum's share of the full split
+(\Cref{tab:testsets}). Proportional allocation keeps each benchmark's mix of hop
+counts, so the aggregate scores estimate the full split's. The per-stratum
+scores describe the benchmark rather than the draw. The sample ceilings of
+$97.0\%$ and $99.2\%$ lie within a point of the full splits' $97.3\%$ and
+$99.7\%$ (\Cref{sec:gate}). The price is a WebQSP stratum of three or more hops
+that holds four questions, too few to interpret. WebQSP is $64\%$ one-hop, and
+CWQ is mostly two-hop, with a real deep tail of $49$ questions. The
+\textsf{unreachable} stratum is kept. Dropping it would raise
 every score by the same amount and misdescribe the environment. The ceiling is
 the share of questions with a reachable gold answer, and no system can score
 above it on Hits@1. The two benchmarks also differ in their gold answer sets.
@@ -232,8 +274,9 @@ is computed over cold-cache records only. Confidence intervals are $95\%$
 percentile bootstrap intervals~\cite{efron1979bootstrap} from $10{,}000$
 resamples. They are read as a sense of scale for a difference, not as a
 hypothesis test, and they make no distributional assumption about per-question
-F1. Paired comparisons use the exact form of McNemar's
-test~\cite{mcnemar1947note} on per-question correctness. The test looks only at
+F1. Paired comparisons use the exact two-sided form of McNemar's
+test~\cite{mcnemar1947note} on per-question correctness, read at the $0.05$
+level. The test looks only at
 the discordant pairs, the questions that one system answers correctly and the
 other does not. Pairing matters here, because every system runs on the same
 questions, and an unpaired test would throw that pairing away.
@@ -245,8 +288,12 @@ whole question as the only sub-objective. \textbf{No-backtrack} sets the
 backtrack budget to zero. \textbf{No-verifier} emits the draft without checking
 any claim, with the drafting call unchanged. \textbf{Embedding-only} sets
 $\alpha = 1$, which removes the model term from the scorer. The ablations run on
-stratified halves of $200$ WebQSP and $198$ CWQ questions. The reference row is
-the unmodified system restricted to the same questions. Accuracy on $400$
+stratified halves of $200$ WebQSP and $198$ CWQ questions. The halves were the
+pre-specified response to spending above projection, and they cut the sample
+rather than any condition. Each stratum was halved by floor division, which is
+why the CWQ half holds $198$. The price is statistical power
+(\Cref{sec:ablations}). The reference row is the unmodified system restricted to
+the same questions. Accuracy on $400$
 questions and on $198$ are different numbers for the same system, so comparing
 against the full score would be invalid. The planner flag was the only code
 change. It was certified as a no-op on the frozen path, since re-running an
@@ -295,5 +342,19 @@ $0.7$ & $0.20$ & no & $66$ & $10$ & $4$ & $0.797$ & $4{,}858$ & $7.2$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\subsection{Replication}\label{sec:replication}
+
+The code, the prompts, the question files, and the run records are published,
+as the Data Availability statement states. The question files fix the
+identifiers of both test samples, their ablation halves, and the development
+set. Every randomised step, from sampling to the bootstrap, uses seed $42$. The
+backbone and its settings are those of \Cref{sec:backbone}, the budgets those of
+\Cref{tab:budget}, and the dependency versions are pinned. The graph is built
+from the Reasoning-on-Graphs distribution in Neo4j Community 5.26.28
+(\Cref{sec:environment}). The tables of \Cref{sec:results} can be recomputed
+from the published records without a model call. A full rerun needs the same
+backbone snapshot, and it inherits the run-to-run variance that
+\Cref{sec:threats} leaves unmeasured.
 
 \endinput

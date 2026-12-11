@@ -1,6 +1,9 @@
 % !TEX root = ../journal_0421052099.tex
 %
-% Condensed from thesis_book/chapters/introduction.tex.
+% Condensed from thesis_book/chapters/introduction.tex. The hypotheses and
+% tab:hypotheses are not in the book. They were written for the Informatica
+% revision, after the measurements, and every figure in the table comes from
+% the tables of sec:results.
 \section{Introduction}\label{sec:intro}
 
 Large language models answer factual questions fluently. But
@@ -93,10 +96,80 @@ hedged instead of merely flagged. Three research questions follow.
 \item \textbf{RQ3:} Which components contribute what, at what token cost?
 \end{itemize}
 
-We answer them with a controlled evaluation. All five systems share one frozen
-backbone, one knowledge environment, and one call budget. So any difference
-between them comes from architecture, not model capacity. The paper makes four
-contributions.
+Five hypotheses make these questions testable, and each states what the design
+was built to achieve. Under RQ1, AGR should score a higher Hits@1 than every
+baseline (H1), by a margin that widens with hop count (H2). Under RQ2, the
+verification layer should raise accuracy and precision (H3) and cut ungrounded
+assertions (H4) beyond what navigation achieves without it. Under RQ3, the
+planner, backtracking, and the model term of the scorer should each raise
+accuracy (H5). Their cost in tokens and calls is measured rather than tested.
+\Cref{tab:hypotheses} gives each hypothesis the metric, test, and criterion that
+decide it, and states the outcome. The hypotheses and criteria were written
+after the measurements, and \Cref{sec:prespec} separates them from the
+decisions fixed in advance.
+
+\begin{table*}[!t]
+\caption{The hypotheses that make the research questions testable, with the
+  metric, test, and criterion that decide each. McNemar tests are exact and
+  two-sided on per-question correctness, read at the $0.05$ level, and a
+  Bonferroni correction changes no outcome. The hypotheses and criteria were
+  written after the measurements (\Cref{sec:prespec}).}
+\label{tab:hypotheses}
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lL{34mm}L{38mm}L{39mm}L{52mm}@{}}
+\toprule
+& Hypothesis & Metric and test & Criterion for support & Outcome \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{RQ1}} \\
+H1 & AGR's Hits@1 exceeds each baseline's.
+  & Hits@1 on $400$ paired questions per dataset, with F1 beside it. McNemar
+    test.
+  & AGR ahead with $p < 0.05$ in all eight comparisons.
+  & Supported. All eight tests reject, the largest $p$ being $0.0035$
+    (\Cref{tab:mcnemar}). \\
+H2 & AGR's margin over each baseline widens with hop count.
+  & Hits@1 per hop stratum, read without a test. WebQSP's four-question deep
+    stratum is not read.
+  & Each margin is larger at two hops and at three or more than at one.
+  & Supported on CWQ, not on WebQSP. There the margins over Think-on-Graph and
+    GraphRAG narrow from one hop to two (\Cref{tab:strata}). \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{RQ2}} \\
+H3 & The verification layer raises accuracy and precision beyond what
+    navigation achieves.
+  & Hits@1 and precision with and without the layer, on the same questions.
+    McNemar test.
+  & Removing the layer lowers Hits@1 with $p < 0.05$, and lowers precision.
+  & Not supported. Correctness changes on $2$ of $398$ questions
+    ($p = 1.00$), and precision moves by $+0.001$ and $-0.010$
+    (\Cref{tab:ablation}). \\
+H4 & The layer cuts ungrounded assertions below what navigation achieves.
+  & Tier-1 ungrounded share and Tier-2 supported share, against
+    Think-on-Graph.
+  & AGR lower on Tier~1, or higher on Tier~2 beyond sampling error.
+  & Not supported. Both are at zero on Tier~1, and AGR's Tier-2 lead of
+    $5.0$ points is within sampling error (\Cref{tab:groundedness}). \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{RQ3}} \\
+H5 & The planner, backtracking, and the model term of the scorer each raise
+    accuracy.
+  & Hits@1 with and without each component, on the same questions. McNemar
+    test. Tokens and calls per question.
+  & Removing a component lowers Hits@1 with $p < 0.05$ on either dataset.
+    Cost is measured, not tested.
+  & Not supported. Removing the planner raises WebQSP Hits@1 ($p = 0.006$)
+    and lowers CWQ's ($p = 0.088$). The other two show no detectable effect.
+    Each removal saves tokens (\Cref{tab:ablation}). \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+We answer the questions with a controlled evaluation. All five systems share one
+frozen backbone, one knowledge environment, and one call budget. So any
+difference between them comes from architecture, not model capacity. The paper
+makes four contributions.
 
 \begin{enumerate}
 \item AGR and its Structural Verification Layer (\Cref{sec:framework}). The word
