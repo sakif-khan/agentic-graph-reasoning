@@ -105,7 +105,10 @@ question (\Sref{sec:s-gold}). The gap between the flagged and the confirmed
 counts is not noise, and \Cref{sec:echo} explains it. The confirmed defects are
 removed from the failure census. The accuracy tables are not rescored.
 Recomputing every cell without them moves each system by between $+0.001$ and
-$+0.020$ Hits@1 and changes no ranking.
+$+0.020$ Hits@1 and changes no ranking. The first author adjudicated every flag
+with the consensus visible, which invites a bias towards the systems. Leaving
+the tables unrescored keeps it out of them, and each verdict is published
+with its reason. There was no second annotator.
 
 \subsection{Baselines and backbone}\label{sec:baselines}
 
@@ -128,9 +131,7 @@ shared. The baselines get a plain answering prompt, while AGR's drafting prompt
 carries the provisions of \Cref{sec:verification}. Think-on-Graph keeps the
 first $40$ relations per entity and $20$ neighbours per relation, its own
 algorithm's pruning widths, against AGR's $300$ and $200$. That cut binds on
-$31.6\%$ of the entities it expands, against $1$ of AGR's $3{,}097$. Each
-retrieval baseline was certified on development data before any test question
-ran.
+$31.6\%$ of the entities it expands, against $1$ of AGR's $3{,}097$.
 
 \label{sec:backbone}Every system runs on the same frozen backbone,
 \textsf{gpt-5.4-mini-2026-03-17}~\cite{openai2026gpt54mini}, at temperature $0$,
@@ -186,9 +187,12 @@ $\alpha = 1$, which removes the model term from the scorer. The ablations run on
 stratified halves of $200$ WebQSP and $198$ CWQ questions. The reference row is
 the unmodified system restricted to the same questions. The two free parameters
 were tuned on $80$ development questions, disjoint from both test samples. A
-joint sweep over $\alpha$ and $\tau$ peaked at $\alpha = 0.7$
-(\Sref{tab:s-sweep}). The threshold $\tau$ barely mattered at the values swept,
-and it was frozen at $0.20$ anyway (\Sref{sec:s-tuning}).
+joint sweep over $\alpha \in \{0.3, 0.5, 0.7, 1.0\}$ and $\tau \in \{0, 0.20\}$
+peaked at $\alpha = 0.7$, with $64$ hits against $59$ to $62$ at the other
+weights (\Sref{tab:s-sweep}). The optimum is flat, and at test scale $\alpha =
+1$ costs $1.5$ and $2.0$ points of Hits@1, short of significance
+(\Cref{sec:ablations}). The threshold $\tau$ barely mattered at the values swept
+and was frozen at $0.20$ (\Sref{sec:s-tuning}).
 
 \subsection{Replication}\label{sec:replication}
 
@@ -196,6 +200,8 @@ The code, the prompts, the question files, and the run records are published,
 as the Data Availability statement states. The question files fix the
 identifiers of both test samples, their ablation halves, and the development
 set. Every randomised step, from sampling to the bootstrap, uses seed $42$. The
+repository pins the environment, and its README lists the scripts in the order
+they run (\Sref{sec:s-replication}). The
 tables of \Cref{sec:results} can be recomputed from the published records
 without a model call. A full rerun needs the same backbone snapshot, and it
 inherits the run-to-run variance that \Cref{sec:threats} leaves unmeasured

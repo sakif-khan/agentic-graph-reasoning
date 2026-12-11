@@ -5,7 +5,12 @@
 % SOURCE     : the thesis book is the source of truth. Every number here is
 %              one the book states, and the book's numbers come from
 %              results/phase4/thesis_numbers.json. Nothing is transcribed
-%              from the run logs directly.
+%              from the run logs directly. The revision for the reviewer's
+%              section notes adds numbers the book does not state. Each comes
+%              from a script in analysis/ that reads data/ and results/phase4/
+%              and writes a .json file beside itself: merge_bound.py for the
+%              merged entities, decomposition.py for the claim counts, and
+%              power.py for the Tier-2 intervals and the ablation power.
 %
 % REGISTER   : the book's. Short sentences with one idea each and plain
 %              connectives. No colon explanations, no em-dashes, no
@@ -110,7 +115,8 @@ odgovore preverljive, ne da bi povečala njihovo točnost.}
 
 \subsection*{Data availability}
 
-Code, prompts, per-question run records, and the scripts that produce every
+Code with its configuration, prompts, per-question run records, the setup
+instructions, and the scripts that produce every
 table and figure in this paper are available from Zenodo~\cite{khan2026agrcode}
 and from
 \url{https://github.com/sakif-khan/agentic-graph-reasoning} under the MIT

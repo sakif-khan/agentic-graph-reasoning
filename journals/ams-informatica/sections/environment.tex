@@ -24,8 +24,10 @@ triples (\Sref{tab:s-environment}). Mediators make up $63.7\%$ of its nodes. The
 subgraphs were pre-extracted to guarantee that answers are reachable, which
 makes the environment friendlier than raw Freebase. And the distribution keys
 entities by name rather than by Freebase identifier. So distinct entities that
-share a surface form are merged into one node. Both bound the absolute numbers,
-and \Cref{sec:threats} returns to them.
+share a surface form are merged into one node. At least $1{,}840$ of the
+$940{,}274$ named nodes are merged, since each heads edges of two classes among
+a person, a place, and a creative work (\Sref{sec:s-merges}). Both bound the
+absolute numbers, and \Cref{sec:threats} returns to them.
 
 The graph is stored in Neo4j~\cite{neo4j2026community} and queried in Cypher.
 Entity names and the relation vocabulary are embedded with the sentence

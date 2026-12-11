@@ -4,6 +4,10 @@
 % as it stood before the paper was condensed. Only the labels, which
 % take an s- prefix, and the cross-references changed. \Mref names a
 % section, table, figure, or equation of the paper.
+%
+% Added in revision, for the reviewer's note on Section 4.4: the paragraph of
+% sec:s-explorer on how the twenty-candidate gate and the weight interact. Its
+% source is agr/scorer.py.
 \section{The AGR framework in detail}\label{sec:s-framework}
 
 This section gives the detail behind \Mref{sec:framework} of the paper.
@@ -94,6 +98,13 @@ highest, in one batched call. Every other candidate scores $\mathrm{LLM}(c) =
 The scoring prompt holds no configuration value, so every condition of an
 $\alpha$ sweep shares the same cached model responses. We use $\alpha = 0.7$,
 chosen on development data (\Cref{sec:s-tuning}).
+
+The gate and the weight act at different stages. A candidate outside the twenty
+gets a rating of zero, and it cannot outrank one inside them, whatever
+$\alpha$ is. Within the twenty, $\alpha$ sets the rate at which rating trades
+against similarity. At $\alpha = 0.7$, a rating higher by one outweighs a
+cosine lower by up to $(1-\alpha)/\alpha \approx 0.43$. At $\alpha = 1$ the
+rating call is skipped, and each anchor's edges are taken in cosine order.
 
 \subsection{Evaluator and backtracking}\label{sec:s-backtrack}
 

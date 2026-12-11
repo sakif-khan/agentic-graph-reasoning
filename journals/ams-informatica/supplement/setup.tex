@@ -4,6 +4,12 @@
 % as it stood before the paper was condensed. Only the labels, which
 % take an s- prefix, and the cross-references changed. \Mref names a
 % section, table, figure, or equation of the paper.
+%
+% Added in revision, for the reviewer's notes: the adjudication-bias paragraph
+% of sec:s-gold (Section 5.3), the sensitivity sentences of sec:s-tuning
+% (Section 4.4), and the setup paragraph of sec:s-replication
+% (Replicability). Their sources are the book's annotation appendix, the
+% supplement's own tables, and the README of the code repository.
 \section{Experimental setup in detail}\label{sec:s-setup}
 
 This section gives the detail behind \Mref{sec:setup} of the paper.
@@ -95,6 +101,18 @@ are not rescored. Rescoring on self-adjudicated labels would replace one
 contestable ground truth with another, and the defects cut both ways.
 Recomputing every cell without them moves each system by between $+0.001$ and
 $+0.020$ Hits@1 and changes no ranking.
+
+The first author adjudicated every flag, with the consensus signal visible.
+That invites a bias towards the systems, since a reader who sees three systems
+agree may be readier to fault the label. Three features of the procedure limit
+it. The accuracy tables are not rescored, so no verdict can raise a score. The
+two evidence signatures give each verdict a stated criterion. Every verdict is
+published with the run records, together with the one-sentence reason it rests
+on, so a reader can judge each flag again. Automatic triage cleared $15$ of the
+$89$ WebQSP rows and $2$ of the $59$ CWQ rows. The rest were judged by hand
+against the question text, with an external check where a world fact was at
+issue. No second annotator judged the flags, so no agreement statistic exists
+for them, and \Mref{sec:threats} carries that as a limitation.
 
 \subsection{Backbone}\label{sec:s-backbone}
 
@@ -243,7 +261,12 @@ both test samples. A joint sweep over $\alpha \in \{0.3, 0.5, 0.7, 1.0\}$ and
 $\tau \in \{0, 0.20\}$ peaked at $\alpha = 0.7$, with $64$ of $80$ questions
 correct against $61$, $62$, and $59$ at the other three weights
 (\Cref{tab:s-sweep}). The curve is not clean. The wrong-answer column peaks at
-$\alpha = 0.5$, where the system commits more often. The threshold $\tau$ barely
+$\alpha = 0.5$, where the system commits on the most questions. The four
+weights lie
+within five questions of one another, so the optimum is flat rather than sharp.
+At test scale, $\alpha = 1$ ran as the embedding-only ablation. It cost $1.5$
+and $2.0$ points of Hits@1, short of significance (\Cref{sec:s-ablations}).
+The threshold $\tau$ barely
 mattered at the values swept, and it was frozen at $0.20$ anyway. That is stated
 plainly rather than dressed up as a tuned choice. Two further conditions
 switched claim checking off. At the frozen weights the draft-only condition
@@ -295,5 +318,18 @@ built from the Reasoning-on-Graphs distribution in Neo4j Community 5.26.28
 from the published records without a model call. A full rerun needs the same
 backbone snapshot, and it inherits the run-to-run variance that
 \Mref{sec:threats} leaves unmeasured.
+
+The repository's README sets out the setup in the order it must run. The code
+was developed on Python 3.14 and needs 3.10 or newer. Its requirements file
+pins every dependency of the environment that produced the results, transitive
+ones included. One script builds the union graph from the distribution's files,
+and Neo4j's bulk importer loads it. Two more scripts embed the entity names and
+the relation vocabulary, and a test suite checks the install. Two scripts run
+the main matrix, and a third runs the ablations. One script scores the runs,
+and another regenerates the numbers file that the tables are built from. Each
+run record names the backbone snapshot, its temperature and reasoning setting,
+the budget configuration, the run configuration, and the source commit. A rerun
+spends API calls, since the response cache is not published. The whole
+benchmark, ablations included, cost \$11.13 (\Cref{sec:s-testsets}).
 
 \endinput

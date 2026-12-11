@@ -4,6 +4,11 @@
 % as it stood before the paper was condensed. Only the labels, which
 % take an s- prefix, and the cross-references changed. \Mref names a
 % section, table, figure, or equation of the paper.
+%
+% Added in revision, for the reviewer's note on Section 7: the subsection
+% sec:s-labelling and its codebook, tab:s-codebook. Their source is the book's
+% census schema and label provenance (thesis_book/appendices/annotation.tex)
+% and results/phase4/annotation_taxonomy.md.
 \section{The failure census in detail}\label{sec:s-census}
 
 \Mref{sec:results} measured how often each system fails. This section reads the
@@ -20,6 +25,72 @@ find where the trajectory first left the correct path, and label that point
 rather than the last visible symptom. Without that rule, a run that
 mis-decomposes, then explores the wrong relation, then hedges would be counted
 three times.
+
+\subsection{The codebook and the labelling}\label{sec:s-labelling}
+
+\Cref{tab:s-codebook} defines the twelve categories. Each is named for the
+component where the trajectory went wrong, not for the symptom, since the run
+record shows which component produced a failure. An open category,
+\emph{other}, held mechanisms the schema did not anticipate. Each failure
+received one category, an optional subtype, and a one-sentence note on where
+the trajectory first left the correct path. The reader checked the record in
+pipeline order, from the plan to the explored relations, the backtracks, and
+the verifier. Where two causes competed, the earlier plausible one was labelled
+and the other recorded in the note. For the two verifier categories, the
+positive class is a supported claim. Under that convention a wrongly rejected
+claim is a false negative, and a wrongly accepted claim a false positive.
+
+\begin{table*}[!t]
+\caption{The census codebook. Each failure takes one category and at most one
+  subtype. The subtypes group cases in the text and drive no count.}
+\label{tab:s-codebook}
+\centering
+\small
+\begin{tabular}{@{}L{32mm}L{72mm}L{56mm}@{}}
+\toprule
+Category & Definition & Subtypes \\
+\midrule
+Relation selection & The scorer picked the wrong edge. & --- \\
+Composite claim & A question with several constraints was handled in part. &
+conjunction uncovered, no set intersection \\
+Knowledge-graph gap & The environment cannot express what the question
+needs. & date literal, numeric literal, temporal qualifier, ordinal, data error
+\\
+Decomposition error & The planner or the drafting call caused the failure. &
+over-decomposition, paraphrase drift, context-stripping, extraction bug \\
+Answer selection & The correct candidate was retrieved, and the drafter chose
+another. & --- \\
+Echo attractor & The answer is a real, grounded entity one node from the
+correct one. & topic, intermediate, granularity \\
+Ambiguous question & The question admits more than one reading, and the
+consensus pass missed it. & temporal, container or member, and six rarer
+kinds \\
+Premature termination & The search stopped before it reached the answer. &
+budget, evaluator \\
+Gold noise & The gold label is wrong, and the consensus pass missed it. &
+wrong, incomplete, type mismatch, malformed \\
+Other & The failure fits none of the categories above. & --- \\
+Verifier, wrongly rejected & The layer rejected a claim that the environment
+supports. & structural, not semantic \\
+Verifier, wrongly accepted & The layer accepted a claim that the environment
+does not support. & structural, not semantic \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+The census was read in two parts. The main reading took every remaining wrong
+answer and hedge of the main runs, $65$ on WebQSP and $157$ on CWQ. A second
+reading took the questions where removing the planner turned a failure into a
+success. Net of excluded defects it adds $20$ and $14$ rows, for $85$ and $171$
+in all. The first author labelled every failure. No second annotator labelled
+any, so the census has no agreement statistic. Three corrections followed the
+first pass, and each is recorded with the labels. The reference gloss had
+paired the two verifier names in reverse, and it was corrected. One CWQ row
+moved from a wrongly rejected claim to answer selection, since the verifier had
+been right. One planner-reading row moved from a wrongly rejected claim to a
+wrongly accepted one, the one label the reversed gloss had reached. The
+histogram was regenerated, and every total is unchanged. The labels and their
+notes are published with the run records.
 
 \subsection{The shape of the failures}\label{sec:s-shape}
 

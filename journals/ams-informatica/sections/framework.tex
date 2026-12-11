@@ -66,7 +66,8 @@ that objective. The objective is embedded, not the question, with any
 back-reference replaced by the resolved entity's name. That substitution is the
 mechanism by which decomposition is supposed to help. The model rates only the
 twenty candidates that the embedding ranks highest, in one batched call. We use
-$\alpha = 0.7$, chosen on development data (\Cref{sec:ablation-setup}).
+$\alpha = 0.7$, chosen on development data, and \Cref{sec:ablation-setup} gives
+its sensitivity.
 
 \textbf{Evaluation and backtracking.} The evaluator makes one model call per
 expansion. It sees the active sub-objective and the thirty traversed facts most
@@ -111,7 +112,11 @@ atomic claims $\langle h, r, t \rangle$ over entity names. The call sees at most
 sixty traversed triples, ranked by relevance to the question. The prompt
 requires names to be copied exactly from the facts, and it requires a hedged
 draft to carry no claims. The relation slot $r$ is free text, since the model
-has no reliable way to name a Freebase predicate.
+has no reliable way to name a Freebase predicate. Decomposition's precision and
+recall were not measured, since the records keep rejected claims but not
+accepted ones. All $675$ answered test questions carried claims, $671$ of them
+at least as many as their named entities, and the verifier ablation bounds what
+decomposition errors cost (\Sref{sec:s-decomp}, \Cref{sec:ablations}).
 
 \textbf{Two-stage checking.} The structural check first maps a claim's names
 back to nodes through the traversed triples alone. A claim naming an entity the
@@ -147,6 +152,6 @@ the claimed relation is the one the edge records, that an entity absent from
 every claim was grounded, or that the answer is responsive to the question.
 \Sref{sec:s-failure-modes} lists every way the layer can wrongly reject or
 wrongly accept a claim, and \Sref{sec:s-example} follows one question through
-the layer.
+it.
 
 \endinput

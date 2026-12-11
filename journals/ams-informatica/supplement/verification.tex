@@ -4,6 +4,10 @@
 % as it stood before the paper was condensed. Only the labels, which
 % take an s- prefix, and the cross-references changed. \Mref names a
 % section, table, figure, or equation of the paper.
+%
+% Added in revision, for the reviewer's note on Section 4.8: the subsection
+% sec:s-decomp. Its counts come from analysis/decomposition.py, which writes
+% analysis/decomposition.json.
 \section{The Structural Verification Layer in detail}\label{sec:s-verification}
 
 This section gives the detail behind \Mref{sec:verification} of the
@@ -229,5 +233,39 @@ does not establish that the claimed relation is the one the edge records, that
 an entity absent from every claim was grounded, or that the answer is responsive
 to the question. Those boundaries are properties of the design rather than
 defects discovered in it.
+
+\subsection{The reliability of decomposition}\label{sec:s-decomp}
+
+Every check in the layer starts from the claims that decomposition writes, so
+its precision and recall bound what the layer can certify. Neither was
+measured. Precision asks whether each claim states what the draft says. Recall
+asks whether every assertion of the draft became a claim. Both need a labelled
+sample of drafts with all their claims. The run records keep the number of
+claims at each firing and the claims the layer rejected, but not the claims it
+accepted.
+
+The counts the records keep bound recall from one side. Over the $800$ test
+questions the verifier fired $828$ times and decomposed $2{,}110$ claims,
+$1{,}408$ on WebQSP and $702$ on CWQ. Every one of the $675$ answered questions
+carried at least one claim. In $671$ of them the draft had at least as many
+claims as named entities, and the other four scored as hits. Of the $125$
+hedges, $104$ carried no claim, as the prompt requires. A count cannot show
+that each entity sits in a claim of its own, or that a claim says what the
+draft says.
+
+Claims can change an answer through one channel, the verifier's verdicts.
+Removing the
+verifier changes the correctness of $2$ of $398$ questions
+(\Mref{sec:ablations}), which bounds what decomposition errors cost in
+accuracy through the layer. The census shows where they cost answers. Five
+failures came from a true claim that no single edge stated in the drafter's
+phrasing (\Cref{sec:s-agent-failures}). A draft that asserts a filtered set
+writes its claims about the filter, which is the composite-claim failure of
+\Cref{sec:s-failure-modes}.
+
+Measuring both rates needs the accepted claims. A replay of the $800$ test
+questions from the response cache, with a logger that keeps every claim and its
+verdict, would recover them without a model call. A hand-labelled sample of
+drafts would give precision and recall (\Mref{sec:conclusion}).
 
 \endinput

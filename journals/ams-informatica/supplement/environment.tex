@@ -4,6 +4,10 @@
 % as it stood before the paper was condensed. Only the labels, which
 % take an s- prefix, and the cross-references changed. \Mref names a
 % section, table, figure, or equation of the paper.
+%
+% Added in revision, for the reviewer's note on Section 3.3: the subsection
+% sec:s-merges and its table. Its numbers come from
+% analysis/merge_bound.py, which writes analysis/merge_bound.json.
 \section{The knowledge environment in detail}\label{sec:s-environment}
 
 Everything the agent can know, it knows from the graph. So the environment sets
@@ -83,8 +87,8 @@ Two consequences must be disclosed. The subgraphs were pre-extracted to
 guarantee that answers are reachable, which makes the environment friendlier
 than raw Freebase. And the distribution keys entities by name rather than by
 Freebase identifier. So distinct entities that share a surface form are merged
-into one node. Both bound the absolute numbers, and \Mref{sec:threats} returns
-to them.
+into one node (\Cref{sec:s-merges}). Both bound the absolute numbers, and
+\Mref{sec:threats} returns to them.
 
 The graph is stored in Neo4j~\cite{neo4j2026community}, with each relation as a
 native relationship type,
@@ -105,6 +109,83 @@ place of a name. So a failure in this environment cannot be blamed on the
 resolver missing the question's topic. The graph and the benchmarks share their
 name strings, though, so this shows only that the resolver loses nothing the
 environment contains.
+
+\subsection{Entities merged by name}\label{sec:s-merges}
+
+The distribution names its entities rather than identifying them, so two
+Freebase entities that share a name become one node. The identifiers are not in
+the distribution, so the merged nodes cannot be counted. They can be bounded
+from below. A Freebase predicate names the type of its subject, as
+\textsf{people.person.place\_of\_birth} names a person. Three classes of subject
+type exclude one another. They are a person (\textsf{people.person}), a place
+(\textsf{location.location}), and a creative work. A creative work is a film, a
+television programme, a book, an album, a recording, a composition, or a play.
+A named node that is the subject of edges from two classes holds at least two
+entities. The counts need no model call, and the script that computes them is
+in the code repository.
+
+Of the $940{,}274$ named nodes, $1{,}840$ join two classes or all three
+(\Cref{tab:s-merges}). That is $0.2\%$ of the named nodes, and $0.5\%$ of the
+$345{,}940$ that head an edge of any of the three classes. Most are a place or
+a person that shares its name with a work. The country Australia and Baz
+Luhrmann's film \emph{Australia} are one node, as are the singer Selena and
+Gregory Nava's film about her. The test misses every merge within one class, so
+the true count is higher. The census meets three such merges. The node
+Glastonbury holds the town in England and the town in Connecticut, since it lies
+in both the United Kingdom and Connecticut. The node Annie holds three films,
+directed by John Huston, Rob Marshall, and Will Gluck. The node Francis Bacon
+holds the philosopher and the painter, with the professions of both.
+
+\begin{table}[!t]
+\caption{Named nodes that join two classes of entity, a lower bound on the
+  merged nodes, and the questions on which the test samples and AGR's main
+  runs meet them. A question meets such a node through a topic entity or a
+  gold answer.}
+\label{tab:s-merges}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Named nodes & \multicolumn{2}{r@{}}{$940{,}274$} \\
+Heading an edge of a person, place, or work & \multicolumn{2}{r@{}}{$345{,}940$}
+\\
+Joining a place and a work & \multicolumn{2}{r@{}}{$1{,}085$} \\
+Joining a person and a work & \multicolumn{2}{r@{}}{$591$} \\
+Joining a person and a place & \multicolumn{2}{r@{}}{$110$} \\
+Joining all three & \multicolumn{2}{r@{}}{$54$} \\
+Joining two classes or more & \multicolumn{2}{r@{}}{$1{,}840$} \\
+\midrule
+& WebQSP & CWQ \\
+\midrule
+Questions with such a topic entity & $101$ & $69$ \\
+Questions with such a gold answer & $70$ & $48$ \\
+Questions with either & $158$ & $103$ \\
+AGR's search visits such a node & $150$ & $177$ \\
+AGR's answer names such a node & $70$ & $41$ \\
+\quad and scores a hit & $54$ & $23$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+These nodes are common in the experiments. A topic entity or a gold answer
+sits on one in $158$ WebQSP and $103$ CWQ questions. AGR's search lists the
+relations of such a node, or expands one of them, on $150$ and $177$ questions.
+Its answer names one on $70$ and $41$, and $54$ and $23$ of those score as hits.
+Scoring matches names, so a merge cannot change whether an answer matches gold.
+It changes what a search can reach and what the verifier can certify. A path
+through a merged node can join the facts of two entities. Such a path can bring
+an entity within four hops of a topic, which Tier~1 counts as grounded. It can
+let a claim pass on the other entity's edge. The census notes trace three of
+its $256$ failures to a merge, through the three nodes above. All five systems
+search the same merged graph.
+
+Two changes would reduce the merges. Keying nodes by Freebase identifier
+removes them, but the subgraphs would have to be extracted from Freebase again,
+since the distribution has no identifiers. Keying nodes by name and class would
+split the $1{,}840$ nodes above, though not the merges within one class. Either
+change makes resolution choose between namesakes, which
+\Mref{sec:generalisability} discusses.
 
 \subsection{The validation gate}\label{sec:s-gate}
 

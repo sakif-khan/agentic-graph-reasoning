@@ -219,19 +219,30 @@ where the absolute level is optimistic.
 
 \textbf{An identical environment is not identical access.} The agentic baseline
 sees narrower candidate sets than AGR. The static baseline sees a single logical
-hop under an unordered fanout cap. These asymmetries bound the reported margins
+hop under an unordered fanout cap. These asymmetries bound the margins
 in both directions, and re-runs at equal widths would settle them.
 
-\textbf{Every number comes from one run per condition.} The intervals and paired
+\textbf{Every number comes from one run per condition, on one frozen backbone.}
+The intervals and paired
 tests resample questions, so they bound the sampling variance of the draw and
-nothing else. The backbone repeated its trajectory on only $8$ of $12$ probes.
-The margins reported here are large relative to their intervals, so a rank
-reversal from decoding noise alone is unlikely.
+nothing else. The backbone repeated its trajectory on only $8$ of $12$ probes
+(\Cref{sec:backbone}), and the run-to-run variance this implies was not
+measured. A rank reversal against Think-on-Graph would need decoding noise to
+move $38$ and $35$ questions net in one direction (\Sref{tab:s-mcnemar}). The
+ablation nulls rest on $1$ to $21$ discordant pairs,
+which a few divergent trajectories could create or erase. Freezing the backbone
+holds it constant across systems, but every level belongs to that one snapshot.
 
 \textbf{Entities are keyed by name.} Homonyms collapse into one node. A merged
 node can manufacture a path between unconnected things, which inflates
-reachability and lets a wrong answer verify as grounded. Structural
+reachability and lets a wrong answer verify as grounded. At least $1{,}840$
+nodes are merged (\Cref{sec:environment}). A topic entity or a gold answer sits
+on one in $158$ WebQSP and $103$ CWQ questions, and the census traces three
+failures to a merge (\Sref{sec:s-merges}). The merges are the same for all five
+systems. Structural
 groundedness is a claim about this graph's node identity, not about the world.
+Keying nodes by Freebase identifier would remove the merges, and keying them by
+name and class would split the ones the bound counts.
 
 \textbf{Wrongful acceptance is unmeasured.} The verifier logs the claims it
 rejects and not the ones it accepts. Its rejections are reported at census
@@ -242,8 +253,9 @@ is bounded only as $[39, 2{,}008]$ of the $2{,}008$ accepted claims.
 $0.0005$ and shares the systems' backbone. Topic entities are given rather than
 linked, so the accuracies assume a linking step that a deployed system would
 perform itself. The ablations are underpowered. The extraction bug makes the
-measured accuracy a lower bound on one question shape. The benchmark defects
-were adjudicated by the first author, with the consensus signal visible.
+measured accuracy a lower bound on one question shape. One annotator, the first
+author, adjudicated the benchmark defects with the consensus visible and
+labelled the census.
 
 \textbf{One criterion is not reported.} Path fidelity asks whether a system
 reaches the answer by the relation chain that the benchmark's own query
@@ -253,7 +265,7 @@ publishes triples without them.
 \subsection{Implications for generalisability}\label{sec:generalisability}
 
 The threats above bound what holds in this environment. This subsection asks
-how far each finding carries beyond it. Five features of the evaluation limit
+how far each finding carries beyond it. Five features limit
 that reach. They are the union of subgraphs, the name-keyed entities, the given
 topic entities, the single backbone, and the two benchmarks over Freebase.
 

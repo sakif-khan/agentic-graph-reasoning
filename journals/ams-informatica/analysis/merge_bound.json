@@ -1,0 +1,173 @@
+{
+  "nodes": 2592892,
+  "named_nodes": 940274,
+  "triples": 8309194,
+  "named_nodes_sharing_a_name_string": 0,
+  "named_nodes_typed_by_subject_edges": 345940,
+  "flagged_nodes": 1840,
+  "flagged_share_of_named": 0.001957,
+  "flagged_share_of_typed": 0.005319,
+  "flagged_by_class_set": {
+    "place+work": 1085,
+    "person+work": 591,
+    "person+place": 110,
+    "person+place+work": 54
+  },
+  "census_case_nodes": {
+    "Glastonbury": {
+      "id": 774051,
+      "classes": [
+        "place"
+      ],
+      "flagged": false,
+      "top_subject_types": [
+        [
+          "location.location",
+          53
+        ],
+        [
+          "common.topic",
+          14
+        ],
+        [
+          "location.statistical_region",
+          8
+        ],
+        [
+          "base.retail.retail_outlet",
+          1
+        ],
+        [
+          "travel.travel_destination",
+          1
+        ],
+        [
+          "periodicals.newspaper_circulation_area",
+          1
+        ],
+        [
+          "location.citytown",
+          1
+        ],
+        [
+          "base.wikipedia_infobox.settlement",
+          1
+        ]
+      ]
+    },
+    "Annie": {
+      "id": 88013,
+      "classes": [
+        "work"
+      ],
+      "flagged": false,
+      "top_subject_types": [
+        [
+          "film.film",
+          213
+        ],
+        [
+          "theater.theater_production",
+          87
+        ],
+        [
+          "award.award_nominated_work",
+          86
+        ],
+        [
+          "common.topic",
+          72
+        ],
+        [
+          "award.award_winning_work",
+          32
+        ],
+        [
+          "theater.play",
+          31
+        ],
+        [
+          "freebase.valuenotation",
+          26
+        ],
+        [
+          "media_common.netflix_title",
+          13
+        ]
+      ]
+    },
+    "Francis Bacon": {
+      "id": 60330,
+      "classes": [
+        "person",
+        "work"
+      ],
+      "flagged": true,
+      "top_subject_types": [
+        [
+          "book.author",
+          94
+        ],
+        [
+          "base.kwebbase.kwtopic",
+          73
+        ],
+        [
+          "influence.influence_node",
+          50
+        ],
+        [
+          "visual_art.visual_artist",
+          36
+        ],
+        [
+          "people.person",
+          28
+        ],
+        [
+          "common.topic",
+          19
+        ],
+        [
+          "book.written_work",
+          12
+        ],
+        [
+          "common.image",
+          6
+        ]
+      ]
+    },
+    "Carlos Tavares": null
+  },
+  "exposure": {
+    "webqsp": {
+      "questions": 400,
+      "agr_hits_recomputed": 302,
+      "topic_entity_flagged": 101,
+      "gold_answer_flagged": 70,
+      "topic_or_gold_flagged": 158,
+      "agr_expanded_a_flagged_node": 150,
+      "agr_answer_names_flagged_node": 70,
+      "agr_answer_names_flagged_node_and_hit": 54,
+      "census_same_name_rows": {
+        "WebQTest-1367": "Plan's step 1 anchor was just 'Glastonbury', dropping the question's own disambiguator 'England', so the explorer resolved to (or merged with) the identically-named Connecticut town instead of the UK one.",
+        "WebQTest-59": "'Annie' resolved to the 1982 film entity via release-date relations rather than the original 1976 Broadway musical that gold's date (1976-08-10) refers to -- a same-name entity mix-up."
+      }
+    },
+    "cwq": {
+      "questions": 400,
+      "agr_hits_recomputed": 209,
+      "topic_entity_flagged": 69,
+      "gold_answer_flagged": 48,
+      "topic_or_gold_flagged": 103,
+      "agr_expanded_a_flagged_node": 177,
+      "agr_answer_names_flagged_node": 41,
+      "agr_answer_names_flagged_node_and_hit": 23,
+      "census_same_name_rows": {
+        "WebQTrn-2859_37bf80e89387cf09fca66eb7915a52b0": "The professions returned ('Artist', 'Visual Artist') belong to the 20th-century painter Francis Bacon, not the Renaissance philosopher/statesman who wrote The New Atlantis -- the two same-named entities appear to be conflated at the profession-lookup step; answer_entities also collapsed to the subject name only.",
+        "WebQTrn-60_7abf3620549d6d7aaf194ce37a34bbd8": "people.person.place_of_birth resolves 'Cape Verde' (also Portuguese-speaking, but a different country than gold's Portugal) -- likely a same-name conflation between different 'Carlos Tavares' individuals in the graph."
+      }
+    }
+  }
+}

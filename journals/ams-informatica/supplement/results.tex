@@ -4,6 +4,12 @@
 % as it stood before the paper was condensed. Only the labels, which
 % take an s- prefix, and the cross-references changed. \Mref names a
 % section, table, figure, or equation of the paper.
+%
+% Added in revision, for the reviewer's notes on Sections 5.6 and 6.7: the
+% Tier-2 intervals of sec:s-groundedness with tab:s-tier2, and the power
+% arithmetic of sec:s-ablations. Both come from analysis/power.py, which
+% writes analysis/power.json. The power arithmetic is the one the frozen KBS
+% draft gave in its sec:power, recomputed from the run records.
 \section{Further results}\label{sec:s-results}
 
 This section holds the tables and analyses behind \Mref{sec:results} of
@@ -214,6 +220,34 @@ does establish is the level. Zero structural hallucination coexists with a third
 to a half of assertions failing a strict test of semantic support. That is a
 statement about the paradigm, not about any one system.
 
+\Cref{tab:s-tier2} gives the exact binomial interval of every cell. Each is
+$25.0$ to $26.4$ points wide, and the intervals of all five systems overlap on
+each dataset. Two cells near $50\%$ would have to differ by about $26$ points
+for a two-sided test at the $0.05$ level to detect the difference with $80\%$
+power. A gap of $5$ points would need about $1{,}570$ judgements per cell. At
+this size Tier~2 places the level of semantic support but cannot rank the
+systems.
+
+\begin{table}[!t]
+\caption{Tier~2 with the exact ($95\%$ Clopper--Pearson) interval of each
+  cell. Each cell is the supported share of $60$ judgements, in percent.}
+\label{tab:s-tier2}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+System & WebQSP & CWQ \\
+\midrule
+No-retrieval & $63.3$ [$49.9$, $75.4$] & $36.7$ [$24.6$, $50.1$] \\
+Vector-RAG & $61.7$ [$48.2$, $73.9$] & $50.0$ [$36.8$, $63.2$] \\
+GraphRAG & $55.0$ [$41.6$, $67.9$] & $36.7$ [$24.6$, $50.1$] \\
+Think-on-Graph & $61.7$ [$48.2$, $73.9$] & $43.3$ [$30.6$, $56.8$] \\
+AGR & $66.7$ [$53.3$, $78.3$] & $48.3$ [$35.2$, $61.6$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Efficiency}\label{sec:s-efficiency}
 
 Agency costs roughly ten times what one-shot retrieval costs (\Mref{tab:cost}).
@@ -299,10 +333,22 @@ read as descriptive. Applied after the fact, and labelled as such, a Bonferroni
 correction changes no claim. The planner's $p = 0.00592$ clears $0.05/8 =
 0.00625$ within the eight ablation tests, and the eight baseline comparisons
 clear the same bar, the largest of them at $p = 0.0035$. The power limit is
-arithmetic. At $n \approx 200$ and accuracy between $0.5$ and $0.75$, a
-component that changes five questions in a hundred produces on the order of ten
-discordant pairs. That is not enough to reject. The planner cleared the bar
-because its effect is large, at $21$ against $6$. So three conditions are
+arithmetic. McNemar's exact test uses the discordant pairs, and the null
+conditions produced few. Removing verification changed one question on each
+dataset, and no split of a single pair can reach significance. That row records
+how rarely the layer alters an answer, not a test that lacked power.
+Backtracking produced $8$ and $11$ discordant pairs, and embedding-only scoring
+$21$ and $18$. At those counts the smallest imbalance the test could call
+significant is $8$ and $9$ questions for backtracking and $11$ and $10$ for
+scoring. That is $4.0$ to $5.5$ points of accuracy, and smaller differences
+were undetectable whatever their true size. A true $2{:}1$ split of the
+discordant pairs would have been detected about a quarter of the time at $21$
+pairs, and detection at $80\%$ power first comes at $72$. The planner cleared
+the bar because its effect is large, at $21$ against $6$. If the rates held,
+running all $400$ questions would double each count, leaving the three null
+conditions short of $72$. Across the four conditions, $42$ of the $200$ WebQSP
+questions and $55$ of the $198$ CWQ questions changed outcome under some
+removal. So three conditions are
 reported as having no detectable effect at this sample size, which is not the
 same as no effect.
 

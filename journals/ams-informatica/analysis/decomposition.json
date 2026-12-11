@@ -1,0 +1,41 @@
+{
+  "webqsp": {
+    "questions": 400,
+    "firings": 410,
+    "claims": 1408,
+    "answered": 367,
+    "hedged": 33,
+    "answered_no_claims": 0,
+    "answered_no_claims_hit": 0,
+    "answered_uncoverable": 0,
+    "answered_fewer_claims": 0,
+    "answered_fewer_claims_hit": 0,
+    "hedged_no_claims": 26
+  },
+  "cwq": {
+    "questions": 400,
+    "firings": 418,
+    "claims": 702,
+    "answered": 308,
+    "hedged": 92,
+    "answered_no_claims": 0,
+    "answered_no_claims_hit": 0,
+    "answered_uncoverable": 0,
+    "answered_fewer_claims": 4,
+    "answered_fewer_claims_hit": 4,
+    "hedged_no_claims": 78
+  },
+  "total": {
+    "questions": 800,
+    "firings": 828,
+    "claims": 2110,
+    "answered": 675,
+    "hedged": 125,
+    "answered_no_claims": 0,
+    "answered_no_claims_hit": 0,
+    "answered_uncoverable": 0,
+    "answered_fewer_claims": 4,
+    "answered_fewer_claims_hit": 4,
+    "hedged_no_claims": 104
+  }
+}
