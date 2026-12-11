@@ -7,9 +7,9 @@
 \section{Introduction}\label{sec:intro}
 
 Large language models answer factual questions fluently, but they are wrong
-often enough to matter. Their errors are systematic rather than random, and the
-model states them with the same confidence as a correct
-answer~\cite{huang2025survey}. A fabricated answer looks exactly like a correct
+often enough to matter. Their errors are plausible and convincing, which makes
+them hard to detect~\cite{huang2025survey}.
+A fabricated answer looks exactly like a correct
 one. The problem grows when an answer must combine several facts. A
 \emph{multi-hop} question such as ``Who directed the film that won
 Best Picture in 1998?'' needs a chain of lookups in a fixed order. If the first
@@ -31,7 +31,7 @@ model to an external corpus and lets it answer from retrieved passages. For a
 multi-hop question, similarity to the question is the wrong ranking signal. The
 passage holding the intermediate entity may bear little resemblance to the
 question. Flat retrieval cannot represent the relationships that a
-compositional question has to traverse~\cite{li2023survey}. A knowledge graph
+compositional question has to traverse. A knowledge graph
 makes those relationships explicit, so composing two facts becomes a traversal.
 GraphRAG~\cite{edge2024local} exploits this, but it still retrieves
 \emph{statically}. It fetches a neighbourhood once, before reasoning starts. A

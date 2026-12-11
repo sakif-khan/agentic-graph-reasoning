@@ -15,7 +15,8 @@ look promising, whether a path is a dead end, and whether the draft answer is
 supported (\Sref{sec:s-framework}).
 
 AGR is a state machine of six nodes over a shared typed state, built with
-LangGraph (\Cref{fig:statemachine}). The topology has cycles. Exploration loops
+LangGraph~\cite{langchain2026langgraph} (\Cref{fig:statemachine}). The topology
+has cycles. Exploration loops
 until the evaluator is satisfied, and verification can send the agent back to
 explore. The verifier sits between the decision to answer and the answer itself.
 There is no path from the evaluator to the answerer that does not pass through

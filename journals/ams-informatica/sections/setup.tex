@@ -133,7 +133,8 @@ retrieval baseline was certified on development data before any test question
 ran.
 
 \label{sec:backbone}Every system runs on the same frozen backbone,
-\textsf{gpt-5.4-mini-2026-03-17}, at temperature $0$, with reasoning effort set
+\textsf{gpt-5.4-mini-2026-03-17}~\cite{openai2026gpt54mini}, at temperature $0$,
+with reasoning effort set
 to \textsf{none} and the response cache enabled. Temperature zero on a hosted
 API is greedy rather than deterministic. In a qualification probe, the frozen
 model repeated its full decision sequence on $8$ of $12$ probes

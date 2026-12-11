@@ -98,7 +98,8 @@ $+0.020$ Hits@1 and changes no ranking.
 
 \subsection{Backbone}\label{sec:s-backbone}
 
-Every system runs on the same frozen backbone, \textsf{gpt-5.4-mini-2026-03-17},
+Every system runs on the same frozen backbone,
+\textsf{gpt-5.4-mini-2026-03-17}~\cite{openai2026gpt54mini},
 at temperature $0$, with reasoning effort set to \textsf{none} and the response
 cache enabled. A non-reasoning model keeps hidden reasoning tokens out of the
 cost metric. Temperature zero on a hosted API is greedy rather than

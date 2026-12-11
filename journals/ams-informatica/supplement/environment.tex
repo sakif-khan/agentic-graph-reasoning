@@ -44,7 +44,9 @@ grounded in every entity and still be the wrong answer to the question.
 \subsection{Construction}\label{sec:s-construction}
 
 The environment is the union of every per-question subgraph that the
-Reasoning-on-Graphs distribution~\cite{luo2024reasoning} publishes for WebQSP
+Reasoning-on-Graphs
+distribution~\cite{luo2024reasoning,luo2023rogwebqsp,luo2023rogcwq} publishes
+for WebQSP
 and ComplexWebQuestions, across all splits. So the questions and the graph come
 from one distribution and are mutually consistent. Taking the union is not a
 minor detail. A per-question subgraph on its own is close to an oracle. It was
@@ -84,10 +86,12 @@ Freebase identifier. So distinct entities that share a surface form are merged
 into one node. Both bound the absolute numbers, and \Mref{sec:threats} returns
 to them.
 
-The graph is stored in Neo4j, with each relation as a native relationship type,
+The graph is stored in Neo4j~\cite{neo4j2026community}, with each relation as a
+native relationship type,
 and is queried in Cypher. Entity names and the relation vocabulary are embedded
 with the 384-dimensional sentence encoder
-all-MiniLM-L6-v2~\cite{reimers2019sentence}. Relation names are verbalised
+all-MiniLM-L6-v2~\cite{reimers2019sentence,sbert2021minilm}. Relation names
+are verbalised
 before embedding, so \textsf{people.person.place\_of\_birth} is encoded as the
 phrase it means. Embeddings have a narrow role. They link question phrases to
 entities and pre-rank relation candidates. They never establish that a fact is

@@ -13,7 +13,9 @@ Distances in this paper are in \emph{raw} hops, which count graph edges
 (\Sref{sec:s-freebase}).
 
 The environment is the union of every per-question subgraph that the
-Reasoning-on-Graphs distribution~\cite{luo2024reasoning} publishes for WebQSP
+Reasoning-on-Graphs
+distribution~\cite{luo2024reasoning,luo2023rogwebqsp,luo2023rogcwq} publishes
+for WebQSP
 and ComplexWebQuestions, across all splits. Each subgraph was extracted to
 contain its own answer, so an agent searching one alone meets almost no
 distractors. Merging every question's neighbourhood into one graph brings the
@@ -25,9 +27,10 @@ entities by name rather than by Freebase identifier. So distinct entities that
 share a surface form are merged into one node. Both bound the absolute numbers,
 and \Cref{sec:threats} returns to them.
 
-The graph is stored in Neo4j and queried in Cypher. Entity names and the
-relation vocabulary are embedded with the sentence encoder
-all-MiniLM-L6-v2~\cite{reimers2019sentence}. Embeddings link question phrases to
+The graph is stored in Neo4j~\cite{neo4j2026community} and queried in Cypher.
+Entity names and the relation vocabulary are embedded with the sentence
+encoder all-MiniLM-L6-v2~\cite{reimers2019sentence,sbert2021minilm}.
+Embeddings link question phrases to
 entities and pre-rank relation candidates. They never establish that a fact is
 true, a role that belongs to the triples alone. Entity resolution is a
 three-stage cascade of exact, lexical, and vector matching. Over all $7{,}149$
