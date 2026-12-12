@@ -4,17 +4,37 @@
 %
 % The main file loads the journal's style file, Informat.sty, before this
 % one. That file sets the page, the title block, the section heads, the
-% running heads, and the lists, and nothing here changes them. Captions and
-% footnotes keep the class sizes, as in the journal's sample paper. The type
-% is 10 pt Times, as in the journal's 2026 issues and its Word template. The
-% tables are set at 9 pt.
+% running heads, and the lists. The only change made here is the abstract's
+% italics. Captions and footnotes keep the class sizes, as in the journal's
+% sample paper. The type is 10 pt Times, as in the journal's 2026 issues and
+% its Word template. The tables are set at 9 pt.
 
-% Times text with Computer Modern maths, as in the journal's issues and the
-% book. The book marks identifiers in sans and scales Helvetica to 92% so that
-% it matches Times optically. The journal keeps the same pairing.
+% Times text and maths. mathptmx sets the digits and letters of maths in
+% Times, as in Informatica 50 (2026), pp. 389--410, so that a number in maths
+% matches the text. T1 encoding sets most accented letters as single glyphs.
+% The book marks identifiers in sans and scales Helvetica to 92% so that it
+% matches Times optically. The journal keeps the same pairing.
+\usepackage[T1]{fontenc}
 \renewcommand{\rmdefault}{ptm}
+\usepackage{mathptmx}
 \usepackage[scaled=0.92]{helvet}
 \renewcommand{\ttdefault}{pcr}
+
+% Times in T1 has no single glyph for č, Č, or ğ. It builds each from a
+% letter and an accent, which copy and search read as two characters. TeX
+% Gyre Termes, a Times from the same URW design, supplies the three.
+\DeclareTextCompositeCommand{\v}{T1}{c}{{\fontfamily{qtm}\selectfont\char163}}
+\DeclareTextCompositeCommand{\v}{T1}{C}{{\fontfamily{qtm}\selectfont\char131}}
+\DeclareTextCompositeCommand{\u}{T1}{g}{{\fontfamily{qtm}\selectfont\char167}}
+
+% The abstract and the Povzetek in italics, as in the journal's issues.
+% Informat.sty slants them with \sl, so its title block is patched here and
+% the style file stays as the journal supplies it.
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\maketitle}{\sl}{\it}{}{%
+  \PackageWarning{preamble}{The abstract could not be set in italics}}
+\makeatother
 
 \usepackage{cite}
 \usepackage{amsmath,amssymb}
@@ -57,7 +77,7 @@
 \newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
 
 % Figure palette and plot style, copied from thesis_book/buetcsepgthesis.sty
-% so that the generated figures render here exactly as they do in the book.
+% so that the generated figures render as in the book, but in Times maths.
 % Okabe-Ito colours, and every series also differs by mark shape, so a
 % greyscale print keeps them apart.
 \definecolor{agrNode}{HTML}{0072B2}

@@ -9,10 +9,10 @@
 %%   Education and Information Technologies, 27(6), pp. 7395--7419.
 %%   https://doi.org/10.1007/s10639-021-10832-5
 %%
-%% Authors are written surname first with initials. Up to three are listed,
-%% joined by commas and a final "and". With four or more, the first is
-%% followed by "et al.", as in the paper's earlier style. The year follows
-%% the authors in parentheses. The title keeps the capitals of the .bib file.
+%% Authors are written surname first with initials. Every author is listed,
+%% as in the journal's 2026 issues, joined by commas and a final "and". The
+%% year follows the authors in parentheses. The title keeps the capitals of
+%% the .bib file.
 %% The journal, proceedings, or book title is in italics, then the volume,
 %% issue, and pages. The entry ends with a full stop. A note, here an arXiv
 %% number, follows as its own sentence, and the DOI comes last as a link. An
@@ -49,35 +49,31 @@ FUNCTION {emphasize}
   if$
 }
 
-%% A list of names, as "Surname, I. I., Surname, I. and Surname, I.". Four or
-%% more names, or a trailing "and others", give "Surname, I. et al.".
+%% A list of names, as "Surname, I. I., Surname, I. and Surname, I.", with
+%% every name listed. A trailing "and others" in the .bib file gives "et al.".
 FUNCTION {format.names}
 { 's :=
   s num.names$ 'numnames :=
-  numnames #3 >
-    { s #1 "{vv~}{ll}{, f.}{, jj}" format.name$ " et~al." * }
-    { #1 'nameptr :=
-      numnames 'namesleft :=
-      { namesleft #0 > }
-      { s nameptr "{vv~}{ll}{, f.}{, jj}" format.name$ 't :=
-        nameptr #1 >
-          { namesleft #1 >
-              { ", " * t * }
-              { s nameptr "{ll}" format.name$ "others" =
-                  { " et~al." * }
-                  { " and " * t * }
-                if$
-              }
+  #1 'nameptr :=
+  numnames 'namesleft :=
+  { namesleft #0 > }
+  { s nameptr "{vv~}{ll}{, f.}{, jj}" format.name$ 't :=
+    nameptr #1 >
+      { namesleft #1 >
+          { ", " * t * }
+          { s nameptr "{ll}" format.name$ "others" =
+              { " et~al." * }
+              { " and " * t * }
             if$
           }
-          't
         if$
-        nameptr #1 + 'nameptr :=
-        namesleft #1 - 'namesleft :=
       }
-      while$
-    }
-  if$
+      't
+    if$
+    nameptr #1 + 'nameptr :=
+    namesleft #1 - 'namesleft :=
+  }
+  while$
 }
 
 %% A missing field becomes an empty string, which a variable can hold.

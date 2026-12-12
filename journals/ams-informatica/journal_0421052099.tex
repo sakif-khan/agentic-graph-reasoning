@@ -82,17 +82,17 @@ Structural Verification Layer splits the draft into atomic claims. It checks
 each claim against the traversed triples by edge lookup, with an entailment call
 as a fallback. Claims it cannot ground are re-explored or
 withdrawn. We compare AGR with a no-retrieval control, Vector-RAG, Static
-GraphRAG, and Think-on-Graph on a hop-stratified sample of $400$ test questions
+GraphRAG, and Think-on-Graph on a hop-stratified sample of 400 test questions
 from each of WebQSP and ComplexWebQuestions. All five systems share one frozen
-backbone, the same graph, and a budget of $25$ model calls per question. AGR
-reaches a Hits@1 of $0.755$ on WebQSP and $0.522$ on ComplexWebQuestions. It
+backbone, the same graph, and a budget of 25 model calls per question. AGR
+reaches a Hits@1 of 0.755 on WebQSP and 0.522 on ComplexWebQuestions. It
 beats every baseline in paired McNemar tests and uses half the calls of
 Think-on-Graph. Think-on-Graph leads on the questions it finishes, so AGR's
 margin comes from the ones it cannot finish within the budget. On
 ComplexWebQuestions, AGR is the only
 system whose accuracy rises with hop count. Removing the planner raises WebQSP
-Hits@1 from $0.755$ to $0.830$, the one significant effect among four ablations.
-Removing the verification layer changes the correctness of $2$ of $398$
+Hits@1 from 0.755 to 0.830, the one significant effect among four ablations.
+Removing the verification layer changes the correctness of 2 of 398
 questions, so the layer makes answers auditable rather than more accurate.}
 
 \abstractSi{Članek predstavlja AGR, agenta, ki odgovarja na večkoračna
