@@ -43,9 +43,11 @@
 \hypersetup{
   pdftitle={Agentic Graph Reasoning: Knowledge Graph Navigation with Structural
     Claim Verification for Multi-Hop Question Answering},
-  pdfauthor={Md. Sakif Khan, Sadia Sharmin},
   pdfkeywords={Knowledge graphs, question answering, large language models,
     retrieval-augmented generation, hallucination, claim verification, agents}}
+\ifanonymous\else
+\hypersetup{pdfauthor={Md. Sakif Khan, Sadia Sharmin}}
+\fi
 
 \begin{document}
 
@@ -55,15 +57,24 @@
 \title{Agentic Graph Reasoning: Knowledge Graph Navigation with Structural
 Claim Verification for Multi-Hop Question Answering}
 
+\ifanonymous
+\author{Anonymous authors\\
+Affiliation and e-mail withheld for review}
+\else
 \author{Md.~Sakif~Khan$^{*}$ and Sadia~Sharmin\\
 Department of Computer Science and Engineering\\
 Bangladesh University of Engineering and Technology, Dhaka, Bangladesh\\
 E-mail: sakifkhanopu@gmail.com\\
 $^{*}$Corresponding author}
+\fi
 
 % The running heads, the title on odd pages and the authors on even pages.
 \titleodd{Agentic Graph Reasoning with Structural Claim Verification}
+\ifanonymous
+\authoreven{Anonymous authors}
+\else
 \authoreven{M.S. Khan and S. Sharmin}
+\fi
 
 \keywords{Knowledge graphs, question answering, large language models,
 retrieval-augmented generation, hallucination, claim verification, agents}
@@ -115,12 +126,21 @@ odgovore preverljive, ne da bi povečala njihovo točnost.}
 
 \subsection*{Data availability}
 
+\ifanonymous
+Code with its configuration, prompts, per-question run records, the setup
+instructions, and the scripts that produce every table and figure in this paper
+are available under the MIT licence. They are archived with a
+DOI~\cite{anonymous2026agrcode} and held in a public repository. Both links are
+withheld for anonymous review.
+\else
 Code with its configuration, prompts, per-question run records, the setup
 instructions, and the scripts that produce every
 table and figure in this paper are available from Zenodo~\cite{khan2026agrcode}
 and from
 \url{https://github.com/sakif-khan/agentic-graph-reasoning} under the MIT
-licence. The questions and the Freebase-derived subgraphs come from the public
+licence.
+\fi
+The questions and the Freebase-derived subgraphs come from the public
 Reasoning-on-Graphs
 distribution~\cite{luo2024reasoning,luo2023rogwebqsp,luo2023rogcwq}, used
 unmodified. The
@@ -128,6 +148,14 @@ supplementary material cited with the prefix~S accompanies this paper.
 
 \subsection*{Acknowledgement}
 
+\ifanonymous
+This research received no specific grant from any funding agency in the
+public, commercial, or not-for-profit sectors. During the preparation of this
+manuscript the authors used Claude (Anthropic) to draft and revise its prose.
+The study design, the experiments, the analysis, and the findings are the
+authors' own and predate the manuscript. The authors reviewed and edited the
+content and take full responsibility for it.
+\else
 This paper is based on the first author's M.Sc.\ Engg.\ thesis. This research
 received no specific grant from any funding agency in the public, commercial,
 or not-for-profit sectors. During the preparation of this manuscript
@@ -135,6 +163,7 @@ the authors used Claude (Anthropic) to draft and revise its prose from the
 completed thesis on which it is based. The study design, the experiments, the
 analysis, and the findings are the authors' own and predate the manuscript. The
 authors reviewed and edited the content and take full responsibility for it.
+\fi
 
 \bibliographystyle{informatica}
 \bibliography{references}

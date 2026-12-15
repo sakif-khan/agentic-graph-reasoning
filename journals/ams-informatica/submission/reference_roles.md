@@ -66,5 +66,5 @@ supplement. Cited in gives section numbers, with S for the supplement.
 | 30 | 18 | Cohen (1960), coefficient of agreement | 5.4; S4.5 | Cohen's κ, the agreement statistic for the gold labels. |
 | 31 | 20 | Efron (1979), bootstrap methods | 5.4; S4.5 | The percentile bootstrap behind every confidence interval. |
 | 32 | 21 | McNemar (1947), correlated proportions | 5.4; S4.5 | McNemar's test for paired comparisons. |
-| 33 | – | Khan and Sharmin (2026), Agentic Graph Reasoning code and run records, version 1.0.0, Zenodo | Data availability | New. The archive of the code, prompts, run records and analysis scripts, with DOI 10.5281/zenodo.24015660. |
+| 33 | – | Anonymous (2026), code and run records of this study, withheld for anonymous review | Data availability | New. The archive of the code, prompts, run records and analysis scripts. Its DOI is withheld for anonymous review. |
 | – | 19 | Landis and Koch (1977), observer agreement | S4.5 | The scale on which κ = 0.6995 reads as substantial agreement. |

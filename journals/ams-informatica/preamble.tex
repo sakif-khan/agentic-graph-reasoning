@@ -9,6 +9,16 @@
 % sample paper. The type is 10 pt Times, as in the journal's 2026 issues and
 % its Word template. The tables are set at 9 pt.
 
+% Anonymous review. The revision is reviewed blind, so \anonymoustrue leaves
+% out the authors' names, affiliation, and e-mail, the running heads and PDF
+% author field that name them, the links to the code, and the note on the
+% thesis. \anonymousfalse restores them for the final version. The PDF's
+% dates carry the local time zone, which hints at the authors' country, so
+% the anonymous build leaves them out.
+\newif\ifanonymous
+\anonymoustrue
+\ifanonymous\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi\fi
+
 % Times text and maths. mathptmx sets the digits and letters of maths in
 % Times, as in Informatica 50 (2026), pp. 389--410, so that a number in maths
 % matches the text. T1 encoding sets most accented letters as single glyphs.
