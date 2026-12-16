@@ -23,7 +23,7 @@ import re
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-MAIN, SUPP = "journal_0421052099", "supplement_0421052099"
+MAIN, SUPP = "journal", "supplement"
 OUT = {SUPP: "supplement-refs.tex", MAIN: "main-refs.tex"}
 NAMES = {"sec": "Section", "tab": "Table", "fig": "Figure",
          "alg": "Algorithm", "eq": "Eq."}
