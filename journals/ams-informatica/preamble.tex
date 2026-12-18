@@ -20,13 +20,6 @@
 \usepackage[scaled=0.92]{helvet}
 \renewcommand{\ttdefault}{pcr}
 
-% Times in T1 has no single glyph for č, Č, or ğ. It builds each from a
-% letter and an accent, which copy and search read as two characters. TeX
-% Gyre Termes, a Times from the same URW design, supplies the three.
-\DeclareTextCompositeCommand{\v}{T1}{c}{{\fontfamily{qtm}\selectfont\char163}}
-\DeclareTextCompositeCommand{\v}{T1}{C}{{\fontfamily{qtm}\selectfont\char131}}
-\DeclareTextCompositeCommand{\u}{T1}{g}{{\fontfamily{qtm}\selectfont\char167}}
-
 % The abstract and the Povzetek in italics, as in the journal's issues.
 % Informat.sty slants them with \sl, so its title block is patched here and
 % the style file stays as the journal supplies it.
@@ -47,6 +40,27 @@
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds}
 \usepackage{microtype}
+
+% Times in T1 has no single glyph for č, Č, or ğ. It builds each from a
+% letter and an accent, which copy and search read as two characters. TeX
+% Gyre Termes, a Times from the same URW design, supplies the three. They
+% are declared at the start of the document, after microtype has read the
+% slot of every accented letter. It cannot read the slot of a command that
+% changes the font, and it warns once for each of the three.
+\AtBeginDocument{%
+\DeclareTextCompositeCommand{\v}{T1}{c}{{\fontfamily{qtm}\selectfont\char163}}%
+\DeclareTextCompositeCommand{\v}{T1}{C}{{\fontfamily{qtm}\selectfont\char131}}%
+\DeclareTextCompositeCommand{\u}{T1}{g}{{\fontfamily{qtm}\selectfont\char167}}}
+
+% TeX calls a column or a line underfull when its glue has stretched past
+% the limit. The journal's flush-bottom columns do this on pages where a
+% column holds few gaps to stretch. The reference list does it where a DOI
+% or an identifier cannot break. The spacing is loose and nothing is lost.
+% Curing the columns means reflowing the paper, which sits at its page
+% limit. The reports are off so that the editor's list shows real faults.
+% Reports of overfull boxes are unchanged.
+\vbadness=10000
+\AtBeginEnvironment{thebibliography}{\hbadness=10000 }
 
 % Captions as the journal sets them, "Table 1: Text" in the text size. A
 % table's caption goes above it, as in the journal's 2026 issues.
