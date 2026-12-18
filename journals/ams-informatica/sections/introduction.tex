@@ -8,37 +8,36 @@
 
 Large language models answer factual questions fluently, but they are wrong
 often enough to matter. Their errors are plausible and convincing, which makes
-them hard to detect~\cite{huang2025survey}.
-A fabricated answer looks exactly like a correct
-one. The problem grows when an answer must combine several facts. A
-\emph{multi-hop} question such as ``Who directed the film that won
-Best Picture in 1998?'' needs a chain of lookups in a fixed order. If the first
-hop lands on the wrong entity, the rest of the chain builds on a false premise.
-A check on the final answer alone never sees the intermediate results.
+them hard to detect~\cite{huang2025survey}. A fabricated answer looks exactly
+like a correct one. The problem grows when an answer must combine several facts.
+A \emph{multi-hop} question such as ``Who directed the film that won Best
+Picture in 1998?'' needs a chain of lookups in a fixed order. If the first hop
+lands on the wrong entity, the rest of the chain builds on a false premise. A
+check on the final answer alone never sees the intermediate results.
 
 Hallucinations have three sources, and each calls for a different
 intervention~\cite{huang2025survey}. Defects in the training data can be fixed
 only by curating the corpus and retraining. The model itself stores what it
-knows diffusely across its weights, and no reliable signal separates a
-memorised fact from a plausible continuation. The third source is the prompt,
-which this work addresses. If the prompt already carries the facts a question
-needs, the model need not fall back on parametric recall. Retrieval augmentation
-rests on that premise, and so does this work. Our contribution lies in how that
-context is assembled and in what is checked before the answer is emitted.
+knows diffusely across its weights, and no reliable signal separates a memorised
+fact from a plausible continuation. The third source is the prompt, which this
+work addresses. If the prompt already carries the facts a question needs, the
+model need not fall back on parametric recall. Retrieval augmentation rests on
+that premise, and so does this work. Our contribution lies in how that context
+is assembled and in what is checked before the answer is emitted.
 
 Retrieval-augmented generation (RAG)~\cite{lewis2020retrieval} attaches the
 model to an external corpus and lets it answer from retrieved passages. For a
 multi-hop question, similarity to the question is the wrong ranking signal. The
 passage holding the intermediate entity may bear little resemblance to the
-question. Flat retrieval cannot represent the relationships that a
-compositional question has to traverse. A knowledge graph
-makes those relationships explicit, so composing two facts becomes a traversal.
-GraphRAG~\cite{edge2024local} exploits this, but it still retrieves
-\emph{statically}. It fetches a neighbourhood once, before reasoning starts. A
-fixed radius is either too small to contain the answer or so large that it
-buries the relevant edges. The natural response is to interleave retrieval with
-reasoning. Think-on-Graph~\cite{sun2024think} set that pattern with model-guided
-beam search over the graph. Later systems added decomposition, backtracking, and
+question. Flat retrieval cannot represent the relationships that a compositional
+question has to traverse. A knowledge graph makes those relationships explicit,
+so composing two facts becomes a traversal. GraphRAG~\cite{edge2024local}
+exploits this, but it still retrieves \emph{statically}. It fetches a
+neighbourhood once, before reasoning starts. A fixed radius is either too small
+to contain the answer or so large that it buries the relevant edges. The natural
+response is to interleave retrieval with reasoning.
+Think-on-Graph~\cite{sun2024think} set that pattern with model-guided beam
+search over the graph. Later systems added decomposition, backtracking, and
 generated relation paths~\cite{chen2024plan,luo2024reasoning}.
 
 Agentic navigation suits the problem, and this paper adopts it. Three gaps it
@@ -47,11 +46,12 @@ leaves open motivate the work.
 \textbf{Nothing checks what the final answer asserts.} Agentic systems ground
 their answers in the subgraph they traverse, and the entities they assert do
 exist in the graph. The problem is not fabrication but \emph{precision}. An
-entity retrieved correctly from the subgraph can still be the wrong answer. Every system we survey emits whatever its final
-generation call produces from the traversed context. Post-hoc self-checking
-reduces factual error in free-form generation~\cite{dhuliawala2024chain}. No
-graph-navigating agent we survey checks each claim against the retrieved
-triples \emph{before} the answer is emitted.
+entity retrieved correctly from the subgraph can still be the wrong answer.
+Every system we survey emits whatever its final generation call produces from
+the traversed context. Post-hoc self-checking reduces factual error in free-form
+generation~\cite{dhuliawala2024chain}. No graph-navigating agent we survey
+checks each claim against the retrieved triples \emph{before} the answer is
+emitted.
 
 \textbf{The contribution of individual mechanisms is unquantified.} Agentic
 systems are assemblies of decomposition, scoring, backtracking, and
@@ -100,9 +100,9 @@ assertions (H4) beyond what navigation achieves without it. Under RQ3, the
 planner, backtracking, and the model term of the scorer should each raise
 accuracy (H5). Their cost in tokens and calls is measured rather than tested.
 \Cref{tab:hypotheses} lists the metric, test, and criterion that decide each
-hypothesis, with its outcome. The hypotheses and criteria were written
-after the measurements, and \Cref{sec:prespec} separates them from the
-decisions fixed in advance.
+hypothesis, with its outcome. The hypotheses and criteria were written after the
+measurements, and \Cref{sec:prespec} separates them from the decisions fixed in
+advance.
 
 \begin{table*}[!t]
 \caption{The hypotheses that make the research questions testable, with the
@@ -170,13 +170,13 @@ The paper makes four contributions.
 \begin{enumerate}
 \item AGR and its Structural Verification Layer (\Cref{sec:framework}). The word
   \emph{structural} names both what the check establishes and its limit. The
-  check asks whether an edge joins a claim's endpoints, not
-  whether it is the edge the claim names.
+  check asks whether an edge joins a claim's endpoints, not whether it is the
+  edge the claim names.
 \item A controlled comparison of five systems on $400$ certified questions from
-  each of WebQSP~\cite{yih2016value} and
-  ComplexWebQuestions (CWQ)~\cite{talmor2018web}
-  (\Cref{sec:setup,sec:results}). It tests whether the margin over the agentic
-  baseline comes from better search or from finishing within a fixed budget.
+  each of WebQSP~\cite{yih2016value} and ComplexWebQuestions
+  (CWQ)~\cite{talmor2018web} (\Cref{sec:setup,sec:results}). It tests whether
+  the margin over the agentic baseline comes from better search or from
+  finishing within a fixed budget.
 \item A component-level ablation with paired significance tests
   (\Cref{sec:ablations}). It finds that decomposition helps or hurts depending
   on the structure of the question. Removing the planner improves accuracy on
@@ -190,10 +190,9 @@ The paper makes four contributions.
 
 The headline results are these. AGR leads every accuracy column on both
 datasets. Its margin over the agentic baseline comes from finishing within the
-budget, not from better
-resolution. Graph navigation itself eliminates structural hallucination. The
-verification layer contributes
-auditability rather than accuracy.
+budget, not from better resolution. Graph navigation itself eliminates
+structural hallucination. The verification layer contributes auditability rather
+than accuracy.
 
 One limit applies to every absolute number. The knowledge environment is a union
 of per-question subgraphs, each pre-extracted to contain its own question's
@@ -206,8 +205,7 @@ The rest of the paper is organised as follows. \Cref{sec:related} reviews
 related work, and \Cref{sec:environment} describes the knowledge environment.
 \Cref{sec:framework} specifies AGR. \Cref{sec:setup} gives the experimental
 setup and \Cref{sec:results} the results, ending with an analysis of the
-failures.
-\Cref{sec:discussion} discusses the findings and their limits, and
+failures. \Cref{sec:discussion} discusses the findings and their limits, and
 \Cref{sec:conclusion} concludes. A number with the prefix~S names a section,
 table, figure, or algorithm of the supplementary material.
 

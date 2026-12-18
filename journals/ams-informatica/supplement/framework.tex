@@ -100,11 +100,11 @@ $\alpha$ sweep shares the same cached model responses. We use $\alpha = 0.7$,
 chosen on development data (\Cref{sec:s-tuning}).
 
 The gate and the weight act at different stages. A candidate outside the twenty
-gets a rating of zero, and it cannot outrank one inside them, whatever
-$\alpha$ is. Within the twenty, $\alpha$ sets the rate at which rating trades
-against similarity. At $\alpha = 0.7$, a rating higher by one outweighs a
-cosine lower by up to $(1-\alpha)/\alpha \approx 0.43$. At $\alpha = 1$ the
-rating call is skipped, and each anchor's edges are taken in cosine order.
+gets a rating of zero, and it cannot outrank one inside them, whatever $\alpha$
+is. Within the twenty, $\alpha$ sets the rate at which rating trades against
+similarity. At $\alpha = 0.7$, a rating higher by one outweighs a cosine lower
+by up to $(1-\alpha)/\alpha \approx 0.43$. At $\alpha = 1$ the rating call is
+skipped, and each anchor's edges are taken in cosine order.
 
 \subsection{Evaluator and backtracking}\label{sec:s-backtrack}
 

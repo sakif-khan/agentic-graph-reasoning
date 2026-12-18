@@ -29,10 +29,10 @@ Defects found during the runs were documented rather than fixed.
   development questions, disjoint from both test splits, and the configuration
   was frozen (\Cref{sec:ablation-setup}).
 \item \textbf{Decisions in writing.} Four decisions were fixed in writing before
-  any test data was touched. They were the frozen configuration ($\alpha =
-  0.7$, $\tau = 0.20$, claim verification on), the sample size of $400$
-  questions per dataset, a certification threshold for the retrieval
-  baselines, and a judge-agreement threshold of Cohen's $\kappa \geq 0.7$.
+  any test data was touched. They were the frozen configuration ($\alpha = 0.7$,
+  $\tau = 0.20$, claim verification on), the sample size of $400$ questions per
+  dataset, a certification threshold for the retrieval baselines, and a
+  judge-agreement threshold of Cohen's $\kappa \geq 0.7$.
 \item \textbf{Samples and baselines.} Each test sample was drawn at seed $42$
   and committed (\Cref{sec:testsets}). The builder asserts that no test
   question is a development question, and the files did not change after the
@@ -75,10 +75,9 @@ environment from any topic entity to any gold answer, capped at four raw hops.
 Within each stratum, questions are drawn at random at seed $42$, in proportion
 to the stratum's share of the full split (\Cref{tab:testsets}). Proportional
 allocation keeps each benchmark's mix of hop counts, so the aggregate scores
-estimate the full split's. WebQSP is $64\%$ one-hop, and its
-stratum of three or more hops holds four questions, too few to interpret. CWQ is
-mostly two-hop, with a real deep tail of $49$ questions
-(\Sref{sec:s-testsets}).
+estimate the full split's. WebQSP is $64\%$ one-hop, and its stratum of three or
+more hops holds four questions, too few to interpret. CWQ is mostly two-hop,
+with a real deep tail of $49$ questions (\Sref{sec:s-testsets}).
 
 \begin{table}[!t]
 \caption{The two certified test samples by hop stratum. The ceiling is the share
@@ -107,8 +106,8 @@ removed from the failure census. The accuracy tables are not rescored.
 Recomputing every cell without them moves each system by between $+0.001$ and
 $+0.020$ Hits@1 and changes no ranking. The first author adjudicated every flag
 with the consensus visible, which invites a bias towards the systems. Leaving
-the tables unrescored keeps it out of them, and each verdict is published
-with its reason. There was no second annotator.
+the tables unrescored keeps it out of them, and each verdict is published with
+its reason. There was no second annotator.
 
 \subsection{Baselines and backbone}\label{sec:baselines}
 
@@ -135,13 +134,12 @@ $31.6\%$ of the entities it expands, against $1$ of AGR's $3{,}097$.
 
 \label{sec:backbone}Every system runs on the same frozen backbone,
 \textsf{gpt-5.4-mini-2026-03-17}~\cite{openai2026gpt54mini}, at temperature $0$,
-with reasoning effort set
-to \textsf{none} and the response cache enabled. Temperature zero on a hosted
-API is greedy rather than deterministic. In a qualification probe, the frozen
-model repeated its full decision sequence on $8$ of $12$ probes
-(\Sref{sec:s-backbone}). So reproducibility rests on the cache. Every table
-comes from one recorded run per condition, which replays exactly from the
-cache.
+with reasoning effort set to \textsf{none} and the response cache enabled.
+Temperature zero on a hosted API is greedy rather than deterministic. In a
+qualification probe, the frozen model repeated its full decision sequence on $8$
+of $12$ probes (\Sref{sec:s-backbone}). So reproducibility rests on the cache.
+Every table comes from one recorded run per condition, which replays exactly
+from the cache.
 
 \subsection{Metrics}\label{sec:metrics}
 
@@ -155,21 +153,20 @@ $P = |A \cap A^{*}| / |A|$, $R = |A \cap A^{*}| / |A^{*}|$, and $F_1 =
 metrics, and the hedge rate gets its own column. \emph{Assertion precision} is
 the share of the questions a system commits on that it answers correctly.
 
-Hallucination is defined relative to the environment. An \emph{asserted}
-entity is one the system names in its answer. It is \emph{ungrounded} if it does
-not exist in the graph, or exists but lies more than four hops from every topic
+Hallucination is defined relative to the environment. An \emph{asserted} entity
+is one the system names in its answer. It is \emph{ungrounded} if it does not
+exist in the graph, or exists but lies more than four hops from every topic
 entity of the question (\Sref{sec:s-halluc}). Groundedness is measured in two
 tiers. \textbf{Tier~1} applies that structural test to every asserted entity in
-all $4{,}000$ records.
-\textbf{Tier~2} asks whether the entity is supported \emph{as the answer}. For
-$60$ asserted answers per system per dataset, a model judges whether any of the
-three shortest graph paths between topic and answer expresses the relationship
-the question asks about. The judge sees no system identity, gold answer, or
-score. The first author labelled $100$ judged items blind. Corrected for chance,
-Cohen's $\kappa$~\cite{cohen1960coefficient} is $0.6995$. That falls short of
-the pre-specified $0.7$ by $0.0005$ (\Sref{sec:s-metrics}). So no conclusion
-rests on Tier~2 alone. The judge also runs on the same backbone as the systems
-it judges.
+all $4{,}000$ records. \textbf{Tier~2} asks whether the entity is supported
+\emph{as the answer}. For $60$ asserted answers per system per dataset, a model
+judges whether any of the three shortest graph paths between topic and answer
+expresses the relationship the question asks about. The judge sees no system
+identity, gold answer, or score. The first author labelled $100$ judged items
+blind. Corrected for chance, Cohen's $\kappa$~\cite{cohen1960coefficient} is
+$0.6995$. That falls short of the pre-specified $0.7$ by $0.0005$
+(\Sref{sec:s-metrics}). So no conclusion rests on Tier~2 alone. The judge also
+runs on the same backbone as the systems it judges.
 
 Confidence intervals are $95\%$ percentile bootstrap
 intervals~\cite{efron1979bootstrap} from $10{,}000$ resamples. Paired
@@ -196,15 +193,14 @@ and was frozen at $0.20$ (\Sref{sec:s-tuning}).
 
 \subsection{Replication}\label{sec:replication}
 
-The code, the prompts, the question files, and the run records are published,
-as the Data Availability statement states. The question files fix the
-identifiers of both test samples, their ablation halves, and the development
-set. Every randomised step, from sampling to the bootstrap, uses seed $42$. The
-repository pins the environment, and its README lists the scripts in the order
-they run (\Sref{sec:s-replication}). The
-tables of \Cref{sec:results} can be recomputed from the published records
-without a model call. A full rerun needs the same backbone snapshot, and it
-inherits the run-to-run variance that \Cref{sec:threats} leaves unmeasured
-(\Sref{sec:s-replication}).
+The code, the prompts, the question files, and the run records are published, as
+the Data Availability statement states. The question files fix the identifiers
+of both test samples, their ablation halves, and the development set. Every
+randomised step, from sampling to the bootstrap, uses seed $42$. The repository
+pins the environment, and its README lists the scripts in the order they run
+(\Sref{sec:s-replication}). The tables of \Cref{sec:results} can be recomputed
+from the published records without a model call. A full rerun needs the same
+backbone snapshot, and it inherits the run-to-run variance that
+\Cref{sec:threats} leaves unmeasured (\Sref{sec:s-replication}).
 
 \endinput

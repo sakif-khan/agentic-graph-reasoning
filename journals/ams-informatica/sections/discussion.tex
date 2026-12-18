@@ -21,15 +21,14 @@ sets.
 \textbf{RQ2.} The answer has three parts. First, navigation, not the verifier,
 eliminates structural hallucination. Second, the precision advantage over
 Think-on-Graph belongs to the architecture as a whole, and this experiment
-cannot credit any of it to the layer. Removing
-the verifier moves per-question precision by $+0.001$ and $-0.010$, an order of
-magnitude below the gap. Two differences that
-the ablation holds fixed remain possible causes. One is the groundedness filter
-on evaluator resolutions, which is navigation rather than verification. The
-other is the drafting prompt, whose provisions the baselines' plain prompt
-lacks. Third, verification shows no measurable Hits@1 effect. A metric
-satisfied by one correct entity among several cannot see a mechanism that works
-on the others. The layer offers an answer that comes with its supporting
+cannot credit any of it to the layer. Removing the verifier moves per-question
+precision by $+0.001$ and $-0.010$, an order of magnitude below the gap. Two
+differences that the ablation holds fixed remain possible causes. One is the
+groundedness filter on evaluator resolutions, which is navigation rather than
+verification. The other is the drafting prompt, whose provisions the baselines'
+plain prompt lacks. Third, verification shows no measurable Hits@1 effect. A
+metric satisfied by one correct entity among several cannot see a mechanism that
+works on the others. The layer offers an answer that comes with its supporting
 triples. That is a claim about auditability, not accuracy.
 
 \textbf{RQ3.} One of the four ablations reaches significance. Removing the
@@ -49,28 +48,26 @@ do harm.
 
 Agency pays off on the deepest questions. On CWQ, AGR's accuracy rises across
 hop strata while that of every static system falls. The price is roughly an
-order of magnitude more tokens than one-shot retrieval. Agency also
-adds ways to fail. Decomposition errors, abandoned relations, and
-verifier errors are failures that a static baseline cannot have. Agency turns a
-retrieval problem into a control problem, and control problems fail in more
-ways.
+order of magnitude more tokens than one-shot retrieval. Agency also adds ways to
+fail. Decomposition errors, abandoned relations, and verifier errors are
+failures that a static baseline cannot have. Agency turns a retrieval problem
+into a control problem, and control problems fail in more ways.
 
 \subsection{When verification helps and when it
 \texorpdfstring{\mbox{over-hedges}}{over-hedges}}
 
 The layer's contribution is auditability, and its cost is recall. Both are
 established at the level of individual cases, since the aggregate effect of
-removing the layer is indistinguishable from zero. The layer
-helps when a draft asserts something the traversal never supported. It rejected
-the fabricated Brando claim of \Sref{sec:s-agent-failures} before it could be
-emitted. A
-pair of sibling questions about the battle of Vicksburg shows the other kind of
-help. One asks who was president during the battle, and its gold answer is
-Ulysses S.~Grant, who took office six years later. AGR answered that the claim
-could not be verified, and its verifier flagged the draft. The no-planner
-ablation asserted Grant with confidence and scored a hit, since it repeated a
-gold value that answers a different question. The system that hedged
-was the more correct one, and the metric scored it as a loss.
+removing the layer is indistinguishable from zero. The layer helps when a draft
+asserts something the traversal never supported. It rejected the fabricated
+Brando claim of \Sref{sec:s-agent-failures} before it could be emitted. A pair
+of sibling questions about the battle of Vicksburg shows the other kind of help.
+One asks who was president during the battle, and its gold answer is Ulysses
+S.~Grant, who took office six years later. AGR answered that the claim could not
+be verified, and its verifier flagged the draft. The no-planner ablation
+asserted Grant with confidence and scored a hit, since it repeated a gold value
+that answers a different question. The system that hedged was the more correct
+one, and the metric scored it as a loss.
 
 The layer over-hedges when a true claim has no single edge stating it in the
 drafted phrasing. The five wrongly rejected cases of \Cref{sec:errors} show
@@ -91,16 +88,15 @@ On WebQSP, AGR's Hits@1 of $75.5$ has a $95\%$ interval of $[71.3, 79.7]$
 (\Cref{tab:main}). The interval contains three published figures, StructGPT's
 $72.6$ and the GPT-3.5 figures of Think-on-Graph and GoG at $76.2$ and $78.7$.
 The other six lie above it, from Plan-on-Graph's $82.0$ with GPT-3.5 to its
-$87.3$ with GPT-4.
-On CWQ, AGR's $52.2$ has an interval of $[47.5, 57.0]$. It contains GoG's
-GPT-3.5 figure of $55.7$, and Think-on-Graph's $57.1$ lies $0.1$ above it.
-The other six CWQ figures exceed AGR's by $10.4$ to $23.0$ points. The two
-fine-tuned systems, RoG and KG-Agent, lead AGR on all eight figures they report.
-KBQA-o1, tuned from $100$ annotated questions, reports a WebQSP F1 of $59.8$ and
-$67.0$ on its two backbones, and AGR's $64.2$ falls between them. On this
-placement, AGR is within
-sampling error of three of the four GPT-3.5 systems on WebQSP and one of the
-three on CWQ. It is below the rest of the field.
+$87.3$ with GPT-4. On CWQ, AGR's $52.2$ has an interval of $[47.5, 57.0]$. It
+contains GoG's GPT-3.5 figure of $55.7$, and Think-on-Graph's $57.1$ lies $0.1$
+above it. The other six CWQ figures exceed AGR's by $10.4$ to $23.0$ points. The
+two fine-tuned systems, RoG and KG-Agent, lead AGR on all eight figures they
+report. KBQA-o1, tuned from $100$ annotated questions, reports a WebQSP F1 of
+$59.8$ and $67.0$ on its two backbones, and AGR's $64.2$ falls between them. On
+this placement, AGR is within sampling error of three of the four GPT-3.5
+systems on WebQSP and one of the three on CWQ. It is below the rest of the
+field.
 
 Think-on-Graph is the one system in \Cref{tab:related} that this paper runs
 itself, on AGR's backbone, graph, and budget. Under that protocol AGR leads it
@@ -119,15 +115,14 @@ architecture in either direction. The call cap did not bind on AGR
 Four other differences of protocol separate AGR's figures from the published
 ones. The first is the backbone, whose effect \Cref{tab:related} itself shows.
 Each of the three papers that report both GPT-3.5 and GPT-4 gains $5.3$ to $6.4$
-points
-on WebQSP and $10.5$ to $19.5$ on CWQ from the switch. The larger gains on CWQ
-make it the benchmark where cross-paper distances say least about architecture.
-AGR was run on one backbone (\Cref{sec:backbone}), and how its figures would
-move on another is not measured. The second is training. RoG and KG-Agent are
-fine-tuned on these benchmarks, and RoG's training splits hold $2{,}826$ and
-$27{,}639$ questions in this distribution~\cite{luo2024reasoning}. AGR performs
-no training, and its two free parameters were set on $80$ development questions
-(\Cref{sec:ablation-setup}).
+points on WebQSP and $10.5$ to $19.5$ on CWQ from the switch. The larger gains
+on CWQ make it the benchmark where cross-paper distances say least about
+architecture. AGR was run on one backbone (\Cref{sec:backbone}), and how its
+figures would move on another is not measured. The second is training. RoG and
+KG-Agent are fine-tuned on these benchmarks, and RoG's training splits hold
+$2{,}826$ and $27{,}639$ questions in this distribution~\cite{luo2024reasoning}.
+AGR performs no training, and its two free parameters were set on $80$
+development questions (\Cref{sec:ablation-setup}).
 
 The third difference is the graph, and it cuts both ways. RoG searches each
 question's own subgraph, while AGR searches the union of them all
@@ -163,10 +158,10 @@ model's own knowledge~\cite{chen2024plan}. For AGR the loss is a chosen
 trade-off, since the layer exists to withhold answers drawn from the model's own
 knowledge.
 
-Navigation accounts for AGR's gains. It gives AGR its margin over the
-static baselines and a CWQ accuracy that rises with hop count (\Cref{sec:hops}).
-Against Think-on-Graph, it lets AGR finish within the budget rather than
-resolve answers better (\Cref{sec:margin}).
+Navigation accounts for AGR's gains. It gives AGR its margin over the static
+baselines and a CWQ accuracy that rises with hop count (\Cref{sec:hops}).
+Against Think-on-Graph, it lets AGR finish within the budget rather than resolve
+answers better (\Cref{sec:margin}).
 
 \Cref{tab:related} places AGR without ranking it. AGR needs no training and runs
 on one backbone with a budget of $25$ calls. It is within sampling error of most
@@ -183,30 +178,30 @@ system in \Cref{tab:related} checks the claims of its answer before emitting
 them (\Cref{sec:related}). AGR checks each claim of its draft against the
 traversed triples before the answer is emitted, so that the claim can be
 re-explored or withdrawn. It returns the answer with the triples that support
-it, within the limits of
-\Cref{sec:verification}. Structural groundedness is not what is new, since the
-reimplemented Think-on-Graph reaches the same zero (\Cref{sec:groundedness}).
-The evaluation is the second point of novelty. The field compares systems
-across papers, each on its own backbone and protocol. This paper holds the
-backbone, the graph, and the budget fixed across five systems, tests each
-difference in pairs, and removes one component at a time. That design yields
-three findings that a cross-paper table cannot. The margin over the agentic
-baseline comes from finishing within the budget, not from better search.
-Decomposition helps or hurts depending on the structure of the question. Claim
-verification changes what an answer can show rather than how often it is right.
+it, within the limits of \Cref{sec:verification}. Structural groundedness is not
+what is new, since the reimplemented Think-on-Graph reaches the same zero
+(\Cref{sec:groundedness}). The evaluation is the second point of novelty. The
+field compares systems across papers, each on its own backbone and protocol.
+This paper holds the backbone, the graph, and the budget fixed across five
+systems, tests each difference in pairs, and removes one component at a time.
+That design yields three findings that a cross-paper table cannot. The margin
+over the agentic baseline comes from finishing within the budget, not from
+better search. Decomposition helps or hurts depending on the structure of the
+question. Claim verification changes what an answer can show rather than how
+often it is right.
 
 The same context sets the limits. AGR does not reach the accuracy of the
 strongest published systems. This paper does not measure what it would reach on
-another backbone, with training, or with a larger budget. One
-published system was reimplemented under this paper's protocol, so the
-placement against the other six rests on figures obtained under other
-protocols. The check AGR adds is narrower than a check of correctness. It
-certifies that a claim's entities are connected in the graph, not that the
-claim answers the question, and the echo attractor passes it (\Cref{sec:echo}).
-The rate at which its relation-blind edge test accepts a wrong claim is not
-measured (\Sref{sec:s-failure-modes}). The field's benchmarks score answers
-against gold labels, not against their support. What AGR adds is invisible to
-Hits@1 and F1, and showing it would take a metric that rewards support.
+another backbone, with training, or with a larger budget. One published system
+was reimplemented under this paper's protocol, so the placement against the
+other six rests on figures obtained under other protocols. The check AGR adds is
+narrower than a check of correctness. It certifies that a claim's entities are
+connected in the graph, not that the claim answers the question, and the echo
+attractor passes it (\Cref{sec:echo}). The rate at which its relation-blind edge
+test accepts a wrong claim is not measured (\Sref{sec:s-failure-modes}). The
+field's benchmarks score answers against gold labels, not against their support.
+What AGR adds is invisible to Hits@1 and F1, and showing it would take a metric
+that rewards support.
 
 \subsection{Threats to validity}\label{sec:threats}
 
@@ -219,17 +214,16 @@ where the absolute level is optimistic.
 
 \textbf{An identical environment is not identical access.} The agentic baseline
 sees narrower candidate sets than AGR. The static baseline sees a single logical
-hop under an unordered fanout cap. These asymmetries bound the margins
-in both directions, and re-runs at equal widths would settle them.
+hop under an unordered fanout cap. These asymmetries bound the margins in both
+directions, and re-runs at equal widths would settle them.
 
 \textbf{Every number comes from one run per condition, on one frozen backbone.}
-The intervals and paired
-tests resample questions, so they bound the sampling variance of the draw and
-nothing else. The backbone repeated its trajectory on only $8$ of $12$ probes
-(\Cref{sec:backbone}), and the run-to-run variance this implies was not
-measured. A rank reversal against Think-on-Graph would need decoding noise to
-move $38$ and $35$ questions net in one direction (\Sref{tab:s-mcnemar}). The
-ablation nulls rest on $1$ to $21$ discordant pairs,
+The intervals and paired tests resample questions, so they bound the sampling
+variance of the draw and nothing else. The backbone repeated its trajectory on
+only $8$ of $12$ probes (\Cref{sec:backbone}), and the run-to-run variance this
+implies was not measured. A rank reversal against Think-on-Graph would need
+decoding noise to move $38$ and $35$ questions net in one direction
+(\Sref{tab:s-mcnemar}). The ablation nulls rest on $1$ to $21$ discordant pairs,
 which a few divergent trajectories could create or erase. Freezing the backbone
 holds it constant across systems, but every level belongs to that one snapshot.
 
@@ -239,10 +233,9 @@ reachability and lets a wrong answer verify as grounded. At least $1{,}840$
 nodes are merged (\Cref{sec:environment}). A topic entity or a gold answer sits
 on one in $158$ WebQSP and $103$ CWQ questions, and the census traces three
 failures to a merge (\Sref{sec:s-merges}). The merges are the same for all five
-systems. Structural
-groundedness is a claim about this graph's node identity, not about the world.
-Keying nodes by Freebase identifier would remove the merges, and keying them by
-name and class would split the ones the bound counts.
+systems. Structural groundedness is a claim about this graph's node identity,
+not about the world. Keying nodes by Freebase identifier would remove the
+merges, and keying them by name and class would split the ones the bound counts.
 
 \textbf{Wrongful acceptance is unmeasured.} The verifier logs the claims it
 rejects and not the ones it accepts. Its rejections are reported at census
@@ -264,10 +257,10 @@ publishes triples without them.
 
 \subsection{Implications for generalisability}\label{sec:generalisability}
 
-The threats above bound what holds in this environment. This subsection asks
-how far each finding carries beyond it. Five features limit
-that reach. They are the union of subgraphs, the name-keyed entities, the given
-topic entities, the single backbone, and the two benchmarks over Freebase.
+The threats above bound what holds in this environment. This subsection asks how
+far each finding carries beyond it. Five features limit that reach. They are the
+union of subgraphs, the name-keyed entities, the given topic entities, the
+single backbone, and the two benchmarks over Freebase.
 
 The union of answer-containing subgraphs makes the absolute accuracies
 optimistic. In full Freebase, hub entities keep all their edges, so every

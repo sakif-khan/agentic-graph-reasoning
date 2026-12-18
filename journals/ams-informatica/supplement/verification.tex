@@ -48,7 +48,7 @@ nothing.
 \input{figures/fig_claim_path}
 \caption{The path of one atomic claim through the verification layer, mirroring
   \Cref{alg:s-verify}. A claim leaves at the first test that settles it. Only
-the   first structural route adds to the evidence, which is why some grounded
+  the first structural route adds to the evidence, which is why some grounded
   answers carry supporting triples and others do not. A claim that names an
   entity the agent never traversed skips both structural routes, because the
   name map is built from traversed triples alone.}
@@ -254,13 +254,12 @@ that each entity sits in a claim of its own, or that a claim says what the
 draft says.
 
 Claims can change an answer through one channel, the verifier's verdicts.
-Removing the
-verifier changes the correctness of $2$ of $398$ questions
-(\Mref{sec:ablations}), which bounds what decomposition errors cost in
-accuracy through the layer. The census shows where they cost answers. Five
-failures came from a true claim that no single edge stated in the drafter's
-phrasing (\Cref{sec:s-agent-failures}). A draft that asserts a filtered set
-writes its claims about the filter, which is the composite-claim failure of
+Removing the verifier changes the correctness of $2$ of $398$ questions
+(\Mref{sec:ablations}), which bounds what decomposition errors cost in accuracy
+through the layer. The census shows where they cost answers. Five failures came
+from a true claim that no single edge stated in the drafter's phrasing
+(\Cref{sec:s-agent-failures}). A draft that asserts a filtered set writes its
+claims about the filter, which is the composite-claim failure of
 \Cref{sec:s-failure-modes}.
 
 Measuring both rates needs the accepted claims. A replay of the $800$ test

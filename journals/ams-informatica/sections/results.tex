@@ -166,10 +166,9 @@ Neither gap is resolvable at this sample size. With $60$ judgements per cell,
 the $95\%$ interval has a half-width of about $12$ to $13$ points. Two cells
 would have to differ by about $26$ points to be told apart with $80\%$ power,
 and a $5$-point gap would need about $1{,}570$ judgements per cell
-(\Sref{tab:s-tier2}). What the tier
-does establish is the level. Zero structural hallucination coexists with a third
-to a half of assertions failing a strict test of semantic support
-(\Sref{sec:s-groundedness}).
+(\Sref{tab:s-tier2}). What the tier does establish is the level. Zero structural
+hallucination coexists with a third to a half of assertions failing a strict
+test of semantic support (\Sref{sec:s-groundedness}).
 
 \subsection{Efficiency}\label{sec:efficiency}
 
@@ -213,10 +212,10 @@ AGR & $6{,}818$ & $8.9$ & $17.2$ & $0.0\%$ \\
 \subsection{Ablations}\label{sec:ablations}
 
 \begin{table*}[!t]
-\caption{Ablations on stratified halves ($n = 200$ WebQSP, $n = 198$
-  CWQ). The reference row is the frozen system on the same questions.
-  P is mean per-question precision, and $p$ is the exact McNemar test against
-  the reference.}
+\caption{Ablations on stratified halves ($n = 200$ WebQSP, $n = 198$ CWQ). The
+  reference row is the frozen system on the same questions. P is mean
+  per-question precision, and $p$ is the exact McNemar test against the
+  reference.}
 \label{tab:ablation}
 \centering
 \small
@@ -237,8 +236,7 @@ Embedding-only & $0.740$ & $0.643$ & $0.701$ & $13.5\%$ & $3{,}413$ & $4.4$ & $0
 \end{table*}
 
 \Cref{tab:ablation} gives the four conditions. One reaches significance, and it
-runs against the design's intent
-(\Sref{sec:s-ablations}).
+runs against the design's intent (\Sref{sec:s-ablations}).
 
 \textbf{The planner.} On WebQSP, removing the planner improves every axis at
 once. Hits@1 goes from $0.755$ to $0.830$ and F1 from $0.659$ to $0.742$, while

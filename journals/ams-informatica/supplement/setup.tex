@@ -43,12 +43,12 @@ $97.0\%$ and $99.2\%$ lie within a point of the full splits' $97.3\%$ and
 $99.7\%$ (\Cref{sec:s-gate}). The price is a WebQSP stratum of three or more
 hops that holds four questions, too few to interpret. WebQSP is $64\%$ one-hop,
 and CWQ is mostly two-hop, with a real deep tail of $49$ questions. The
-\textsf{unreachable} stratum is kept. Dropping it would raise
-every score by the same amount and misdescribe the environment. The ceiling is
-the share of questions with a reachable gold answer, and no system can score
-above it on Hits@1. The two benchmarks also differ in their gold answer sets.
-WebQSP averages $7.15$ gold entities per question, with a median of $1.5$ and a
-largest question listing $237$. CWQ averages $1.75$ with a median of $1$.
+\textsf{unreachable} stratum is kept. Dropping it would raise every score by the
+same amount and misdescribe the environment. The ceiling is the share of
+questions with a reachable gold answer, and no system can score above it on
+Hits@1. The two benchmarks also differ in their gold answer sets. WebQSP
+averages $7.15$ gold entities per question, with a median of $1.5$ and a largest
+question listing $237$. CWQ averages $1.75$ with a median of $1$.
 
 \subsection{Gold-label quality control}\label{sec:s-gold}
 
@@ -117,22 +117,22 @@ for them, and \Mref{sec:threats} carries that as a limitation.
 \subsection{Backbone}\label{sec:s-backbone}
 
 Every system runs on the same frozen backbone,
-\textsf{gpt-5.4-mini-2026-03-17}~\cite{openai2026gpt54mini},
-at temperature $0$, with reasoning effort set to \textsf{none} and the response
-cache enabled. A non-reasoning model keeps hidden reasoning tokens out of the
-cost metric. Temperature zero on a hosted API is greedy rather than
-deterministic, and a sequential agent amplifies a single divergent token. In a
-qualification probe, the frozen model repeated its full decision sequence on $8$
-of $12$ probes. The probe compared it with \textsf{gpt-4.1-mini-2025-04-14}, and
-both models carried a persistent ungrounded answer. One asserted the United
-States dollar for a question about the Dominican peso in two of four runs, and
-the other named the wrong Beckham child in all four. Each also carried
-intermittent ones, where the same question on the same graph moved between a
-grounded correct answer and an ungrounded wrong one. Choosing a backbone does
-not remove this class of error. It only moves it around, which is the premise of
-this work. So reproducibility rests on the cache. Every table comes from one
-recorded run per condition, which replays exactly from the cache. Run-to-run
-variance is not measured, and \Mref{sec:threats} carries it as a limitation.
+\textsf{gpt-5.4-mini-2026-03-17}~\cite{openai2026gpt54mini}, at temperature $0$,
+with reasoning effort set to \textsf{none} and the response cache enabled. A
+non-reasoning model keeps hidden reasoning tokens out of the cost metric.
+Temperature zero on a hosted API is greedy rather than deterministic, and a
+sequential agent amplifies a single divergent token. In a qualification probe,
+the frozen model repeated its full decision sequence on $8$ of $12$ probes. The
+probe compared it with \textsf{gpt-4.1-mini-2025-04-14}, and both models carried
+a persistent ungrounded answer. One asserted the United States dollar for a
+question about the Dominican peso in two of four runs, and the other named the
+wrong Beckham child in all four. Each also carried intermittent ones, where the
+same question on the same graph moved between a grounded correct answer and an
+ungrounded wrong one. Choosing a backbone does not remove this class of error.
+It only moves it around, which is the premise of this work. So reproducibility
+rests on the cache. Every table comes from one recorded run per condition, which
+replays exactly from the cache. Run-to-run variance is not measured, and
+\Mref{sec:threats} carries it as a limitation.
 
 \subsection{Baselines}\label{sec:s-baselines}
 
@@ -217,14 +217,13 @@ corrects that agreement for chance,
 0.6995,
 \end{equation}
 where $p_o$ is the observed agreement and $p_e$ the agreement expected by
-chance. That is substantial agreement
-on the conventional scale~\cite{landis1977measurement}. But it falls short of
-the
-pre-specified $0.7$ by $0.0005$, and it is reported as short. Re-judging a fresh
-sample until the bar was cleared was available and was not taken, since
-re-running until a threshold is met is exactly what pre-specification exists to
-prevent. So no conclusion rests on Tier~2 alone. The judge also runs
-on the same backbone as the systems it judges.
+chance. That is substantial agreement on the conventional
+scale~\cite{landis1977measurement}. But it falls short of the pre-specified
+$0.7$ by $0.0005$, and it is reported as short. Re-judging a fresh sample until
+the bar was cleared was available and was not taken, since re-running until a
+threshold is met is exactly what pre-specification exists to prevent. So no
+conclusion rests on Tier~2 alone. The judge also runs on the same backbone as
+the systems it judges.
 
 Tokens and calls are counted by the shared budget meter and are exact. Latency
 is computed over cold-cache records only. Confidence intervals are $95\%$
@@ -233,10 +232,10 @@ resamples. They are read as a sense of scale for a difference, not as a
 hypothesis test, and they make no distributional assumption about per-question
 F1. Paired comparisons use the exact two-sided form of McNemar's
 test~\cite{mcnemar1947note} on per-question correctness, read at the $0.05$
-level. The test looks only at
-the discordant pairs, the questions that one system answers correctly and the
-other does not. Pairing matters here, because every system runs on the same
-questions, and an unpaired test would throw that pairing away.
+level. The test looks only at the discordant pairs, the questions that one
+system answers correctly and the other does not. Pairing matters here, because
+every system runs on the same questions, and an unpaired test would throw that
+pairing away.
 
 \subsection{Ablations and development tuning}\label{sec:s-tuning}
 
@@ -250,33 +249,31 @@ pre-specified response to spending above projection, and they cut the sample
 rather than any condition. Each stratum was halved by floor division, which is
 why the CWQ half holds $198$. The price is statistical power
 (\Cref{sec:s-ablations}). The reference row is the unmodified system restricted
-to the same questions. Accuracy on $400$
-questions and on $198$ are different numbers for the same system, so comparing
-against the full score would be invalid. The planner flag was the only code
-change. It was certified as a no-op on the frozen path, since re-running an
-answered question served every model call from the cache.
+to the same questions. Accuracy on $400$ questions and on $198$ are different
+numbers for the same system, so comparing against the full score would be
+invalid. The planner flag was the only code change. It was certified as a no-op
+on the frozen path, since re-running an answered question served every model
+call from the cache.
 
 The two free parameters were tuned on $80$ development questions, disjoint from
 both test samples. A joint sweep over $\alpha \in \{0.3, 0.5, 0.7, 1.0\}$ and
 $\tau \in \{0, 0.20\}$ peaked at $\alpha = 0.7$, with $64$ of $80$ questions
 correct against $61$, $62$, and $59$ at the other three weights
 (\Cref{tab:s-sweep}). The curve is not clean. The wrong-answer column peaks at
-$\alpha = 0.5$, where the system commits on the most questions. The four
-weights lie
-within five questions of one another, so the optimum is flat rather than sharp.
-At test scale, $\alpha = 1$ ran as the embedding-only ablation. It cost $1.5$
-and $2.0$ points of Hits@1, short of significance (\Cref{sec:s-ablations}).
-The threshold $\tau$ barely
-mattered at the values swept, and it was frozen at $0.20$ anyway. That is stated
-plainly rather than dressed up as a tuned choice. Two further conditions
-switched claim checking off. At the frozen weights the draft-only condition
-scored $66$ hits to $64$. After the answer-entity filter of
-\Cref{sec:s-verification} was corrected, still on development data, the frozen
-condition scored $65$ hits, $11$ hedges, and $4$ wrong answers. So on this set
-the layer cost one correct answer and removed no wrong one. The draft-only
-condition was never re-run after the correction, so this is the closest
-available reading rather than a matched pair. \Mref{sec:ablations} finds the
-same thing at test scale.
+$\alpha = 0.5$, where the system commits on the most questions. The four weights
+lie within five questions of one another, so the optimum is flat rather than
+sharp. At test scale, $\alpha = 1$ ran as the embedding-only ablation. It cost
+$1.5$ and $2.0$ points of Hits@1, short of significance
+(\Cref{sec:s-ablations}). The threshold $\tau$ barely mattered at the values
+swept, and it was frozen at $0.20$ anyway. That is stated plainly rather than
+dressed up as a tuned choice. Two further conditions switched claim checking
+off. At the frozen weights the draft-only condition scored $66$ hits to $64$.
+After the answer-entity filter of \Cref{sec:s-verification} was corrected, still
+on development data, the frozen condition scored $65$ hits, $11$ hedges, and $4$
+wrong answers. So on this set the layer cost one correct answer and removed no
+wrong one. The draft-only condition was never re-run after the correction, so
+this is the closest available reading rather than a matched pair.
+\Mref{sec:ablations} finds the same thing at test scale.
 
 \begin{table}[!t]
 \caption{The development sweep, $n = 80$. Hits, hedges, and wrong answers

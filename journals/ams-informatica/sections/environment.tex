@@ -15,40 +15,38 @@ Distances in this paper are in \emph{raw} hops, which count graph edges
 The environment is the union of every per-question subgraph that the
 Reasoning-on-Graphs
 distribution~\cite{luo2024reasoning,luo2023rogwebqsp,luo2023rogcwq} publishes
-for WebQSP
-and ComplexWebQuestions, across all splits. Each subgraph was extracted to
-contain its own answer, so an agent searching one alone meets almost no
-distractors. Merging every question's neighbourhood into one graph brings the
-distractors back. The result holds $2{,}592{,}892$ entities and $8{,}309{,}194$
-triples (\Sref{tab:s-environment}). Mediators make up $63.7\%$ of its nodes. The
-subgraphs were pre-extracted to guarantee that answers are reachable, which
-makes the environment friendlier than raw Freebase. And the distribution keys
-entities by name rather than by Freebase identifier. So distinct entities that
-share a surface form are merged into one node. At least $1{,}840$ of the
-$940{,}274$ named nodes are merged, since each heads edges of two classes among
-a person, a place, and a creative work (\Sref{sec:s-merges}). Both bound the
-absolute numbers, and \Cref{sec:threats} returns to them.
+for WebQSP and ComplexWebQuestions, across all splits. Each subgraph was
+extracted to contain its own answer, so an agent searching one alone meets
+almost no distractors. Merging every question's neighbourhood into one graph
+brings the distractors back. The result holds $2{,}592{,}892$ entities and
+$8{,}309{,}194$ triples (\Sref{tab:s-environment}). Mediators make up $63.7\%$
+of its nodes. The subgraphs were pre-extracted to guarantee that answers are
+reachable, which makes the environment friendlier than raw Freebase. And the
+distribution keys entities by name rather than by Freebase identifier. So
+distinct entities that share a surface form are merged into one node. At least
+$1{,}840$ of the $940{,}274$ named nodes are merged, since each heads edges of
+two classes among a person, a place, and a creative work (\Sref{sec:s-merges}).
+Both bound the absolute numbers, and \Cref{sec:threats} returns to them.
 
 The graph is stored in Neo4j~\cite{neo4j2026community} and queried in Cypher.
-Entity names and the relation vocabulary are embedded with the sentence
-encoder all-MiniLM-L6-v2~\cite{reimers2019sentence,sbert2021minilm}.
-Embeddings link question phrases to
-entities and pre-rank relation candidates. They never establish that a fact is
-true, a role that belongs to the triples alone. Entity resolution is a
-three-stage cascade of exact, lexical, and vector matching. Over all $7{,}149$
-topic-entity mentions in both test sets, $99.86\%$ resolve at the exact stage
-(\Sref{sec:s-construction}).
+Entity names and the relation vocabulary are embedded with the sentence encoder
+all-MiniLM-L6-v2~\cite{reimers2019sentence,sbert2021minilm}. Embeddings link
+question phrases to entities and pre-rank relation candidates. They never
+establish that a fact is true, a role that belongs to the triples alone. Entity
+resolution is a three-stage cascade of exact, lexical, and vector matching. Over
+all $7{,}149$ topic-entity mentions in both test sets, $99.86\%$ resolve at the
+exact stage (\Sref{sec:s-construction}).
 
-\label{sec:gate}No experiment ran until the environment was certified. For
-every test question we computed whether a gold answer is reachable from a topic
-entity within four raw hops. Reachability is $97.3\%$ on WebQSP and $99.7\%$ on
-CWQ. It is the accuracy ceiling, since no navigating system can find an answer
-it cannot reach. Certifying reachability says nothing about answers that are
-not entities. The import gives every node a single label, with no typed literal.
-And the tool layer exposes no sorting or comparison operator. These gaps define
-a class of questions that are \emph{unanswerable in this environment}, those
-whose answer is a date, a measured quantity, or a superlative selection. Missing
-one is not a reasoning failure, and \Cref{sec:errors} counts how often it
-happens (\Sref{sec:s-gate}).
+\label{sec:gate}No experiment ran until the environment was certified. For every
+test question we computed whether a gold answer is reachable from a topic entity
+within four raw hops. Reachability is $97.3\%$ on WebQSP and $99.7\%$ on CWQ. It
+is the accuracy ceiling, since no navigating system can find an answer it cannot
+reach. Certifying reachability says nothing about answers that are not entities.
+The import gives every node a single label, with no typed literal. And the tool
+layer exposes no sorting or comparison operator. These gaps define a class of
+questions that are \emph{unanswerable in this environment}, those whose answer
+is a date, a measured quantity, or a superlative selection. Missing one is not a
+reasoning failure, and \Cref{sec:errors} counts how often it happens
+(\Sref{sec:s-gate}).
 
 \endinput

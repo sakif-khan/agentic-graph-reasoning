@@ -73,27 +73,26 @@ retrieval-augmented generation, hallucination, claim verification, agents}
 
 \abstract{%
 Large language models that navigate a knowledge graph interleave retrieval with
-reasoning, yet none checks the claims in its answer before emitting it.
-We propose Agentic Graph Reasoning (AGR), a six-node state machine whose agent
+reasoning, yet none checks the claims in its answer before emitting it. We
+propose Agentic Graph Reasoning (AGR), a six-node state machine whose agent
 plans sub-objectives and walks the graph through a constrained, deterministic
 tool API. The agent ranks candidate edges by blending embedding similarity with
 a model rating and backtracks from dead ends. Before the answer is emitted, a
 Structural Verification Layer splits the draft into atomic claims. It checks
 each claim against the traversed triples by edge lookup, with an entailment call
-as a fallback. Claims it cannot ground are re-explored or
-withdrawn. We compare AGR with a no-retrieval control, Vector-RAG, Static
-GraphRAG, and Think-on-Graph on a hop-stratified sample of 400 test questions
-from each of WebQSP and ComplexWebQuestions. All five systems share one frozen
-backbone, the same graph, and a budget of 25 model calls per question. AGR
-reaches a Hits@1 of 0.755 on WebQSP and 0.522 on ComplexWebQuestions. It
-beats every baseline in paired McNemar tests and uses half the calls of
-Think-on-Graph. Think-on-Graph leads on the questions it finishes, so AGR's
-margin comes from the ones it cannot finish within the budget. On
-ComplexWebQuestions, AGR is the only
-system whose accuracy rises with hop count. Removing the planner raises WebQSP
-Hits@1 from 0.755 to 0.830, the one significant effect among four ablations.
-Removing the verification layer changes the correctness of 2 of 398
-questions, so the layer makes answers auditable rather than more accurate.}
+as a fallback. Claims it cannot ground are re-explored or withdrawn. We compare
+AGR with a no-retrieval control, Vector-RAG, Static GraphRAG, and Think-on-Graph
+on a hop-stratified sample of 400 test questions from each of WebQSP and
+ComplexWebQuestions. All five systems share one frozen backbone, the same graph,
+and a budget of 25 model calls per question. AGR reaches a Hits@1 of 0.755 on
+WebQSP and 0.522 on ComplexWebQuestions. It beats every baseline in paired
+McNemar tests and uses half the calls of Think-on-Graph. Think-on-Graph leads on
+the questions it finishes, so AGR's margin comes from the ones it cannot finish
+within the budget. On ComplexWebQuestions, AGR is the only system whose accuracy
+rises with hop count. Removing the planner raises WebQSP Hits@1 from 0.755 to
+0.830, the one significant effect among four ablations. Removing the
+verification layer changes the correctness of 2 of 398 questions, so the layer
+makes answers auditable rather than more accurate.}
 
 \abstractSi{Članek predstavlja AGR, agenta, ki odgovarja na večkoračna
 vprašanja nad grafom znanja in pred oddajo odgovora preveri vsako trditev
@@ -116,26 +115,25 @@ odgovore preverljive, ne da bi povečala njihovo točnost.}
 \subsection*{Data availability}
 
 Code with its configuration, prompts, per-question run records, the setup
-instructions, and the scripts that produce every
-table and figure in this paper are available from Zenodo~\cite{khan2026agrcode}
-and from
+instructions, and the scripts that produce every table and figure in this paper
+are available from Zenodo~\cite{khan2026agrcode} and from
 \url{https://github.com/sakif-khan/agentic-graph-reasoning} under the MIT
 licence. The questions and the Freebase-derived subgraphs come from the public
 Reasoning-on-Graphs
 distribution~\cite{luo2024reasoning,luo2023rogwebqsp,luo2023rogcwq}, used
-unmodified. The
-supplementary material cited with the prefix~S accompanies this paper.
+unmodified. The supplementary material cited with the prefix~S accompanies this
+paper.
 
 \subsection*{Acknowledgement}
 
-This research was done in the Graph Machine Learning and Networks Lab,
-CSE, BUET. This research
-received no specific grant from any funding agency in the public, commercial,
-or not-for-profit sectors. During the preparation of this manuscript
-the authors used Claude (Anthropic) to draft and revise its prose from the
-completed thesis on which it is based. The study design, the experiments, the
-analysis, and the findings are the authors' own and predate the manuscript. The
-authors reviewed and edited the content and take full responsibility for it.
+This research was done in the Graph Machine Learning and Networks Lab, CSE,
+BUET. This research received no specific grant from any funding agency in the
+public, commercial, or not-for-profit sectors. During the preparation of this
+manuscript the authors used Claude (Anthropic) to draft and revise its prose
+from the completed thesis on which it is based. The study design, the
+experiments, the analysis, and the findings are the authors' own and predate the
+manuscript. The authors reviewed and edited the content and take full
+responsibility for it.
 
 \bibliographystyle{informatica}
 \bibliography{references}

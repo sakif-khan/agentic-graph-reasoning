@@ -78,9 +78,8 @@ as on the paths~\cite{chen2024plan}. RoG's answers are grounded because of how
 they are produced, not because anything examined them~\cite{luo2024reasoning}.
 In each system the answer is whatever the final generation call writes from the
 context it is given. The benchmarks score that answer against gold labels, not
-against its support. Hits@1 credits an answer if any entity it names is
-correct, so an unsupported claim beside a correct one costs nothing
-(\Cref{sec:metrics}).
+against its support. Hits@1 credits an answer if any entity it names is correct,
+so an unsupported claim beside a correct one costs nothing (\Cref{sec:metrics}).
 
 The gap matters because an answer carries no sign of how it was reached. A claim
 that a traversed triple supports and a claim that none supports read the same.
@@ -108,12 +107,12 @@ places AGR among the published figures and states what separates the protocols.
 
 \begin{table*}[!t]
 \caption{The closest prior systems and their results as each paper publishes
-  them, in points. No surveyed system checks the claims of its answer
-  against retrieved triples before responding. The results are not comparable
-  with one another or with AGR's, since backbones, tuning, and protocols differ.
-  A dash marks a figure the paper does not report. KBQA-o1 is tuned from $100$
-  annotated WebQSP questions. AGR's row is this
-  paper's measurement on its certified samples (\Cref{sec:testsets}).}
+  them, in points. No surveyed system checks the claims of its answer against
+  retrieved triples before responding. The results are not comparable with one
+  another or with AGR's, since backbones, tuning, and protocols differ. A dash
+  marks a figure the paper does not report. KBQA-o1 is tuned from $100$
+  annotated WebQSP questions. AGR's row is this paper's measurement on its
+  certified samples (\Cref{sec:testsets}).}
 \label{tab:related}
 \centering
 \small

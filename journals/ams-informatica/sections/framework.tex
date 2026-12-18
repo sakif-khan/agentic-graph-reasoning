@@ -16,11 +16,10 @@ supported (\Sref{sec:s-framework}).
 
 AGR is a state machine of six nodes over a shared typed state, built with
 LangGraph~\cite{langchain2026langgraph} (\Cref{fig:statemachine}). The topology
-has cycles. Exploration loops
-until the evaluator is satisfied, and verification can send the agent back to
-explore. The verifier sits between the decision to answer and the answer itself.
-There is no path from the evaluator to the answerer that does not pass through
-verification.
+has cycles. Exploration loops until the evaluator is satisfied, and verification
+can send the agent back to explore. The verifier sits between the decision to
+answer and the answer itself. There is no path from the evaluator to the
+answerer that does not pass through verification.
 
 \begin{figure}[!t]
 \centering
@@ -133,8 +132,8 @@ layer, and \Sref{alg:s-verify} gives the procedure.
 
 \textbf{Repair.} The router after the verifier has three outcomes. With no
 unsupported claim it routes to \textsf{grounded}, and the draft is emitted with
-no further model call. With unsupported claims and budget remaining it routes
-to \textsf{retry}, with a repair objective for the first unsupported claim.
+no further model call. With unsupported claims and budget remaining it routes to
+\textsf{retry}, with a repair objective for the first unsupported claim.
 Anything else routes to \textsf{give\_up}. On that path the final entity list is
 computed deterministically. An entity is kept if it appears in a supported claim
 or in no unsupported claim. One rewrite call then restates the prose around the
@@ -147,9 +146,9 @@ since only traversed adjacency records evidence. Both structural routes ignore
 the relation and the direction. So any edge between two entities certifies any
 claimed relation between them. That is the price of free-text relations, and it
 is the layer's main acceptance risk. The layer establishes that the entity pairs
-a draft relates are connected in the environment. It does not establish that
-the claimed relation is the one the edge records, that an entity absent from
-every claim was grounded, or that the answer is responsive to the question.
+a draft relates are connected in the environment. It does not establish that the
+claimed relation is the one the edge records, that an entity absent from every
+claim was grounded, or that the answer is responsive to the question.
 \Sref{sec:s-failure-modes} lists every way the layer can wrongly reject or
 wrongly accept a claim, and \Sref{sec:s-example} follows one question through
 it.
