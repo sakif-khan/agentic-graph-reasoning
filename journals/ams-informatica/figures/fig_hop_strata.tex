@@ -22,6 +22,8 @@
     column sep=1.8mm},
   legend cell align=left,
   legend image post style={solid},
+  % Added by hand. Dashed marker outlines break up in black and white.
+  every axis plot/.append style={mark options={solid}},
 ]
 \addplot[dashed, mark=o, mark size=2.2pt, color=agrNoRet, very thick]
   coordinates {(0,0.43) (1,0.52) (2,0.25)};
